@@ -1,0 +1,769 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=0.75in, top=0.85in, bottom=0.85in}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage{courier}
+\usepackage{multicol}
+\usepackage[colorlinks=false, pdfborder={0 0 0}]{hyperref}
+
+
+% Define modern colors (GitHub Light Theme inspired)
+\definecolor{backcolour}{HTML}{F6F8FA}
+\definecolor{commentcolor}{HTML}{6A737D}
+\definecolor{keywordcolor}{HTML}{D73A49}
+\definecolor{stringcolor}{HTML}{032F62}
+\definecolor{numbercolor}{HTML}{005CC5}
+\definecolor{textbasestyle}{HTML}{24292E}
+\definecolor{accentcolor}{HTML}{0366D6}
+\definecolor{linenumcolor}{HTML}{959DA5}
+
+% Document structure styling
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{textbasestyle}}
+  {\thesection}{1em}{}
+  [{\color{accentcolor}\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{accentcolor}}
+  {\thesubsection}{1em}{}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{commentcolor} Competitive Programming Template}
+\fancyhead[R]{\sffamily\color{commentcolor} \nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\color{commentcolor} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linenumcolor}\leaders\hrule height \headrulewidth\hfill}}
+
+% TOC Tweaks
+\setlength{\cftbeforesecskip}{0.8em}
+\setlength{\cftbeforesubsecskip}{0.2em}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{15pt}
+\renewcommand{\cftsecleader}{\color{linenumcolor}\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttoctitlefont}{\Huge\sffamily\bfseries\color{textbasestyle}}
+\renewcommand{\cftsecfont}{\sffamily\bfseries\color{textbasestyle}}
+\renewcommand{\cftsubsecfont}{\sffamily\color{textbasestyle}}
+
+% Code styling for listings
+\input{cpp_format.tex}
+
+% Title and headers
+\title{\vspace{-4em}\Huge\sffamily\bfseries Competitive Programming Template}
+\author{\Large\sffamily Tired But Not Retired}
+\date{\large\sffamily\color{commentcolor} July 2025}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\clearpage
+
+\section{String Algorithms}
+
+\subsection{Prefix Function (KMP)}
+\lstinputlisting{String_Algorithms/Prefix_Function_KMP.cpp}
+
+\subsection{KMP}
+\lstinputlisting{String_Algorithms/KMP.cpp}
+
+\subsection{Z Function}
+\lstinputlisting{String_Algorithms/Z_Function.cpp}
+
+\subsection{Manacher}
+\lstinputlisting{String_Algorithms/Manacher.cpp}
+
+\subsection{Trie}
+\lstinputlisting{String_Algorithms/Trie.cpp}
+
+\subsection{Hashing}
+\lstinputlisting{String_Algorithms/Hashing.cpp}
+
+\subsection{2D Hashing}
+\lstinputlisting{String_Algorithms/2D_Hashing.cpp}
+
+\subsection{Hashing With Segment Tree}
+\lstinputlisting{String_Algorithms/Hashing_With_Segment_Tree.cpp}
+
+\subsection{Double Hashing}
+\lstinputlisting{String_Algorithms/Double_Hashing.cpp}
+
+\subsection{Unordered Double Hashing}
+\lstinputlisting{String_Algorithms/Unordered_Double_Hashing.cpp}
+
+\subsection{Suffix Array O(N LOG2(N))}
+\lstinputlisting{String_Algorithms/Suffix_Array_O_N_LOG2_N.cpp}
+
+\subsection{Suffix Array O(N LOG(N))}
+\lstinputlisting{String_Algorithms/Suffix_Array_O_N_LOG_N.cpp}
+
+\subsection{LCP Array}
+\lstinputlisting{String_Algorithms/LCP_Array.cpp}
+
+\subsection{Suffix Automaton}
+\lstinputlisting{String_Algorithms/Suffix_Automaton.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{String_Algorithms/Suffix_Automaton_Usage_example.cpp}
+
+\subsection{Aho-Corasick automaton}
+\lstinputlisting{String_Algorithms/Aho_Corasick_automaton.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{String_Algorithms/Aho_Corasick_automaton_Usage_example.cpp}
+
+\subsection{Binary Trie with XOR}
+\lstinputlisting{String_Algorithms/Binary_Trie_with_XOR.cpp}
+
+\subsection{Max XOR of 2 elements in array}
+\lstinputlisting{String_Algorithms/Max_XOR_of_2_elements_in_array.cpp}
+
+\subsection{Get the L, R of the longest palindrome for many queries}
+\lstinputlisting{String_Algorithms/Get_the_L_R_of_the_longest_palindrome_for_many_queries.cpp}
+
+\section{Graph Algorithms}
+\subsection{Dijkstra}
+\lstinputlisting{Graph_Algorithms/Dijkstra.cpp}
+
+\subsection{Bellman-Ford (Detect Negative Cycles)}
+\lstinputlisting{Graph_Algorithms/Bellman_Ford_Detect_Negative_Cycles.cpp}
+
+\subsection{Floyd}
+\lstinputlisting{Graph_Algorithms/Floyd.cpp}
+
+\subsection{DSU}
+\lstinputlisting{Graph_Algorithms/DSU.cpp}
+
+\subsection{DSU with Rollback}
+\lstinputlisting{Graph_Algorithms/DSU_with_Rollback.cpp}
+
+\subsection{LCA}
+\lstinputlisting{Graph_Algorithms/LCA.cpp}
+
+\subsection{SCC Kosaraju}
+\lstinputlisting{Graph_Algorithms/SCC_Kosaraju.cpp}
+
+\subsection{SCC Tarjan}
+\lstinputlisting{Graph_Algorithms/SCC_Tarjan.cpp}
+
+\subsection{Finding Bridges in Graph}
+\lstinputlisting{Graph_Algorithms/Finding_Bridges_in_Graph.cpp}
+
+\subsection{Finding articulation points}
+\lstinputlisting{Graph_Algorithms/Finding_articulation_points.cpp}
+
+\subsection{Cycle Detection (Undirected Graph)}
+\lstinputlisting{Graph_Algorithms/Cycle_Detection_Undirected_Graph.cpp}
+
+\subsection{Cycle Detection (Directed Graph)}
+\lstinputlisting{Graph_Algorithms/Cycle_Detection_Directed_Graph.cpp}
+
+\subsection{Get cycle in graph}
+\lstinputlisting{Graph_Algorithms/Get_cycle_in_graph.cpp}
+
+\subsection{Tree Diameter}
+\lstinputlisting{Graph_Algorithms/Tree_Diameter.cpp}
+
+\subsection{Topological Sort}
+\lstinputlisting{Graph_Algorithms/Topological_Sort.cpp}
+
+\subsection{2-SAT}
+\lstinputlisting{Graph_Algorithms/2_SAT.cpp}
+
+\subsection{HLD}
+\lstinputlisting{Graph_Algorithms/HLD.cpp}
+
+\section{Range queries}
+
+\subsection{Prefix and Partial 2D}
+\lstinputlisting{Range_queries/Prefix_and_Partial_2D.cpp}
+
+\subsection{Policy Data Structures}
+\lstinputlisting{Range_queries/Policy_Data_Structures.cpp}
+
+
+\subsection{BIT}
+\lstinputlisting{Range_queries/BIT.cpp}
+
+\subsection{BIT 2D}
+\lstinputlisting{Range_queries/BIT_2D.cpp}
+
+\subsection{Sparse Table}
+\lstinputlisting{Range_queries/Sparse_Table.cpp}
+
+\subsection{Segment Tree}
+\lstinputlisting{Range_queries/Segment_Tree.cpp}
+
+\subsection{Segment Tree Lazy}
+\lstinputlisting{Range_queries/Segment_Tree_Lazy.cpp}
+
+\subsection{Merge Sort Segment Tree}
+\lstinputlisting{Range_queries/Merge_Sort_Segment_Tree.cpp}
+
+\subsection{Segment Tree Subarray queries}
+\lstinputlisting{Range_queries/Segment_Tree_Subarray_queries.cpp}
+
+\subsection{Sparse Segment Tree}
+\lstinputlisting{Range_queries/Sparse_Segment_Tree.cpp}
+
+\subsection{Segment Tree 2D}
+\lstinputlisting{Range_queries/Segment_Tree_2D.cpp}
+
+\subsection{ImplicitTreap (range queries + support remove elements)}
+\lstinputlisting{Range_queries/ImplicitTreap_range_queries_support_remove_elements.cpp}
+
+\subsection{Persistent Segment Tree}
+\lstinputlisting{Range_queries/Persistent_Segment_Tree.cpp}
+
+\subsection{Mo}
+\lstinputlisting{Range_queries/Mo.cpp}
+
+\subsection{Sqrt Decomposition}
+\lstinputlisting{Range_queries/Sqrt_Decomposition.cpp}
+
+\subsection{Segment Tree with Hashing}
+\lstinputlisting{Range_queries/Segment_Tree_with_Hashing.cpp}
+
+\subsection{Distinct Elements in range}
+\lstinputlisting{Range_queries/Distinct_Elements_in_range.cpp}
+
+\subsubsection{Usage Example}
+\lstinputlisting{Range_queries/Distinct_Elements_in_range_Usage_Example.cpp}
+
+\subsection{Number of subarrays in intervals with (add \& remove) interval}
+\lstinputlisting{Range_queries/Number_of_subarrays_in_intervals_with_add_remove_interval.cpp}
+
+\subsection{Most frequent element in L, R in array}
+\lstinputlisting{Range_queries/Most_frequent_element_in_L_R_in_array.cpp}
+
+\subsection{MEX Online Queries}
+\lstinputlisting{Range_queries/MEX_Online_Queries.cpp}
+
+\section{Geometry}
+
+\subsection{define some struct}
+\lstinputlisting{Geometry/define_some_struct.cpp}
+
+\subsection{relation between two lines}
+\lstinputlisting{Geometry/relation_between_two_lines.cpp}
+
+\subsection{distance from point to (line | segment)}
+\lstinputlisting{Geometry/distance_from_point_to_line_segment.cpp}
+
+\subsection{Check if point on segment}
+\lstinputlisting{Geometry/Check_if_point_on_segment.cpp}
+
+\subsection{Check if two segments intersect}
+\lstinputlisting{Geometry/Check_if_two_segments_intersect.cpp}
+
+\subsection{Intersection between two lines}
+\lstinputlisting{Geometry/Intersection_between_two_lines.cpp}
+
+\subsection{Angle between two lines}
+\lstinputlisting{Geometry/Angle_between_two_lines.cpp}
+
+\subsection{Find points at dist a from p1 and dist b from p2}
+\lstinputlisting{Geometry/Find_points_at_dist_a_from_p1_and_dist_b_from_p2.cpp}
+
+\subsection{Triangle area}
+\subsubsection{Triangle area from points}
+\lstinputlisting{Geometry/Triangle_area_Triangle_area_from_points.cpp}
+\subsubsection{Triangle area from sides}
+\lstinputlisting{Geometry/Triangle_area_Triangle_area_from_sides.cpp}
+
+\subsection{Classify triangle \& Angle type}
+\lstinputlisting{Geometry/Classify_triangle_Angle_type.cpp}
+
+\subsection{Centroid of triangle}
+\lstinputlisting{Geometry/Centroid_of_triangle.cpp}
+
+\subsection{Circle inside triangle}
+\lstinputlisting{Geometry/Circle_inside_triangle.cpp}
+
+\subsection{Circle outside triangle}
+\lstinputlisting{Geometry/Circle_outside_triangle.cpp}
+
+\subsection{Check if point inside triangle}
+\lstinputlisting{Geometry/Check_if_point_inside_triangle.cpp}
+
+\subsection{Point to circle relation}
+\lstinputlisting{Geometry/Point_to_circle_relation.cpp}
+
+\subsection{Circle to Circle relation}
+\lstinputlisting{Geometry/Circle_to_Circle_relation.cpp}
+
+\subsection{intersection between line \& circle}
+\lstinputlisting{Geometry/intersection_between_line_circle.cpp}
+
+\subsection{Tangents from point to circle}
+\lstinputlisting{Geometry/Tangents_from_point_to_circle.cpp}
+
+\subsection{intersection area between two circles}
+\lstinputlisting{Geometry/intersection_area_between_two_circles.cpp}
+
+\subsection{Polygon area}
+\lstinputlisting{Geometry/Polygon_area.cpp}
+
+\subsection{Polygon perimeter}
+\lstinputlisting{Geometry/Polygon_perimeter.cpp}
+
+\subsection{Check Polygon is convex}
+\lstinputlisting{Geometry/Check_Polygon_is_convex.cpp}
+
+\subsection{Check point in polygon}
+\lstinputlisting{Geometry/Check_point_in_polygon.cpp}
+
+\subsection{Clip convex polygon}
+\lstinputlisting{Geometry/Clip_convex_polygon.cpp}
+
+\subsection{Convex Hull}
+\lstinputlisting{Geometry/Convex_Hull.cpp}
+
+\section{Tricks}
+
+\subsection{XOR from 1 to \( R \) with inc \( X \)}
+\lstinputlisting{Tricks/XOR_from_1_to_R_with_inc_X.cpp}
+
+\subsection{XOR numbers from 1 to R}
+\lstinputlisting{Tricks/XOR_numbers_from_1_to_R.cpp}
+
+\subsection{XOR from 1 to \( R \), skipping numbers where \( N \bmod 2^x \ne y \)}
+\lstinputlisting{Tricks/XOR_from_1_to_R_skipping_numbers_where_N_bmod_2_x_ne_y.cpp}
+
+\subsection{AND For range L to R}
+\lstinputlisting{Tricks/AND_For_range_L_to_R.cpp}
+
+
+\section{Math}
+
+\subsection{Operaions under mod}
+\lstinputlisting{Math/Operaions_under_mod.cpp}
+
+\subsection{is Prime}
+\lstinputlisting{Math/is_Prime.cpp}
+
+\subsection{is Prime Miller-Rabin}
+\lstinputlisting{Math/is_Prime_Miller_Rabin.cpp}
+
+\subsection{Sieve}
+\lstinputlisting{Math/Sieve.cpp}
+
+\subsection{SPF}
+\lstinputlisting{Math/SPF.cpp}
+
+\subsection{Prime factorizations}
+\lstinputlisting{Math/Prime_factorizations.cpp}
+
+\subsection{Prime factorizations + SPF}
+\lstinputlisting{Math/Prime_factorizations_SPF.cpp}
+
+\subsection{Prime factorization (Big numbers)}
+\lstinputlisting{Math/Prime_factorization_Big_numbers.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{Math/Prime_factorization_Big_numbers_Usage_example.cpp}
+
+\subsection{Segmented Sieve}
+\lstinputlisting{Math/Segmented_Sieve.cpp}
+
+\subsection{nCr \& nPr}
+\lstinputlisting{Math/nCr_nPr.cpp}
+
+\subsection{nCr \& nPr with Precompute}
+\lstinputlisting{Math/nCr_nPr_with_Precompute.cpp}
+
+\subsection{nCr with mod – Lucas Theorem}
+\lstinputlisting{Math/nCr_with_mod_Lucas_Theorem.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{Math/nCr_with_mod_Lucas_Theorem_Usage_example.cpp}
+
+\subsection{Mobius Function (M(n))}
+\lstinputlisting{Math/Mobius_Function_M_n.cpp}
+
+\subsection{Matrix Exponentiation}
+\lstinputlisting{Math/Matrix_Exponentiation.cpp}
+
+\subsection{Matrix Exponentiation Many Queries}
+\lstinputlisting{Math/Matrix_Exponentiation_Many_Queries.cpp}
+
+\subsection{Check Primitive Root}
+\lstinputlisting{Math/Check_Primitive_Root.cpp}
+
+\subsection{Solve equation}
+\lstinputlisting{Math/Solve_equation.cpp}
+
+\subsection{Gaussian elimination}
+\lstinputlisting{Math/Gaussian_elimination.cpp}
+
+\subsubsection{Usage example}
+\lstinputlisting{Math/Gaussian_elimination_Usage_example.cpp}
+
+\subsection{Base-K Mask}
+\lstinputlisting{Math/Base_K_Mask.cpp}
+
+\subsection{Generate Formula for $\sum_{i=1}^{n} i^k$}
+\lstinputlisting{Math/Generate_Formula_for_sum_i_1.cpp}
+
+\subsection{Convert from base to another}
+\lstinputlisting{Math/Convert_from_base_to_another.cpp}
+
+
+\subsection{Divisibility Rules}
+
+\begin{itemize}
+
+\item \textbf{1:} Every integer is divisible by 1.
+
+\item \textbf{2:} A number is divisible by 2 if its last digit is even (0, 2, 4, 6, 8).
+
+\item \textbf{3:} A number is divisible by 3 if the sum of its digits is divisible by 3.
+
+\item \textbf{4:} A number is divisible by 4 if its last two digits form a number divisible by 4.
+
+\item \textbf{5:} A number is divisible by 5 if its last digit is 0 or 5.
+
+\item \textbf{6:} A number is divisible by 6 if it is divisible by both 2 and 3.
+
+\item \textbf{7:} A number is divisible by 7 if subtracting twice the last digit from the remaining number results in a multiple of 7 (repeat as needed).
+
+\item \textbf{8:} A number is divisible by 8 if its last three digits form a number divisible by 8.
+
+\item \textbf{9:} A number is divisible by 9 if the sum of its digits is divisible by 9.
+
+\item \textbf{10:} A number is divisible by 10 if its last digit is 0.
+
+\item \textbf{11:} A number is divisible by 11 if the difference between the sum of digits in odd positions and even positions is divisible by 11.
+
+\item \textbf{12:} A number is divisible by 12 if it is divisible by both 3 and 4.
+
+\item \textbf{13:} A number is divisible by 13 if adding four times the last digit to the remaining number results in a multiple of 13 (repeat as needed).
+
+\item \textbf{14:} A number is divisible by 14 if it is divisible by both 2 and 7.
+
+\item \textbf{15:} A number is divisible by 15 if it is divisible by both 3 and 5.
+
+\item \textbf{16:} A number is divisible by 16 if its last four digits form a number divisible by 16.
+
+\item \textbf{18:} A number is divisible by 18 if it is divisible by both 2 and 9.
+
+\item \textbf{20:} A number is divisible by 20 if its last digit is 0 and the second last digit is even.
+
+\end{itemize}
+
+
+\section{Convolution}
+\subsection{FFT}
+\lstinputlisting{Convolution/FFT.cpp}
+
+
+\subsection{NTT with MOD}
+\lstinputlisting{Convolution/NTT_with_MOD.cpp}
+
+\subsection{FWHT (AND, OR, XOR)}
+\lstinputlisting{Convolution/FWHT_AND_OR_XOR.cpp}
+
+\subsection{(LCM , GCD) Convolution}
+\lstinputlisting{Convolution/LCM_GCD_Convolution.cpp}
+
+\subsection{Subset Sum Convolution $G(S) = \sum_{A \uplus B = S} F(A)G(B)$}
+\[
+(S) = \sum_{\substack{A \cup B = S \\ A \cap B = \emptyset}} F(A)\, G(B)
+\]
+\lstinputlisting{Convolution/Subset_Sum_Convolution_G_S_sum_A_uplus_B_S.cpp}
+
+\section{Dynamic Programming}
+\subsection{Longest increasing subsequence}
+\lstinputlisting{Dynamic_Programming/Longest_increasing_subsequence.cpp}
+
+\subsection{Divide and Conquer Optimization}
+\lstinputlisting{Dynamic_Programming/Divide_and_Conquer_Optimization.cpp}
+
+\subsection{SOS DP (Zeta / Möbius Transforms on Submasks and Supermasks)}
+\lstinputlisting{Dynamic_Programming/SOS_DP_Zeta_M_bius_Transforms_on_Submasks_and_Supermasks.cpp}
+
+\section{Game Theory}
+\subsection{Grundy with fixed moves}
+\lstinputlisting{Game_Theory/Grundy_with_fixed_moves.cpp}
+
+
+
+\section{Miscellaneous}
+\subsection{Halazona}
+\lstinputlisting{Miscellaneous/Halazona.cpp}
+
+\subsection{Random number in Range}
+\lstinputlisting{Miscellaneous/Random_number_in_Range.cpp}
+
+\section{Fibonacci Tricks}
+
+\subsection{Definition}
+\[
+F_0=0,\quad F_1=1
+\]
+\[
+F_n = F_{n-1}+F_{n-2}
+\]
+
+% ----------------------------------------------------
+
+\subsection{Binet Formula}
+\[
+F_n = \frac{\phi^n - (1-\phi)^n}{\sqrt5}
+\quad
+\phi=\frac{1+\sqrt5}{2}
+\]
+
+Approx:
+\[
+F_n \approx \frac{\phi^n}{\sqrt5}
+\]
+
+% ----------------------------------------------------
+
+\subsection{Fast Doubling ($\mathcal{O}(\log n)$, BEST)}
+
+\[
+F_{2n}=F_n(2F_{n+1}-F_n)
+\]
+\[
+F_{2n+1}=F_{n+1}^2+F_n^2
+\]
+
+\lstinputlisting{Fibonacci_Tricks/Fast_Doubling_mathcal_O.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Matrix Form}
+
+\[
+\begin{bmatrix}1&1\\1&0\end{bmatrix}^n
+=
+\begin{bmatrix}
+F_{n+1}&F_n\\
+F_n&F_{n-1}
+\end{bmatrix}
+\]
+
+\lstinputlisting{Fibonacci_Tricks/Matrix_Form.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Digits in $F_n$}
+
+\[
+\text{digits}(F_n)=
+\lfloor n\log_{10}\phi-\log_{10}\sqrt5 \rfloor+1
+\]
+
+\lstinputlisting{Fibonacci_Tricks/Digits_in_F_n.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Index From Huge String}
+
+\lstinputlisting{Fibonacci_Tricks/Index_From_Huge_String.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Leading K Digits}
+
+\lstinputlisting{Fibonacci_Tricks/Leading_K_Digits.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Sum Identities}
+
+\[
+\sum_{i=1}^{n}F_i=F_{n+2}-1
+\]
+
+\[
+\sum_{i=1}^{n}F_i^2=F_nF_{n+1}
+\]
+
+\[
+\sum_{i=l}^{r}F_i
+=F_{r+2}-F_{l+1}
+\]
+
+\lstinputlisting{Fibonacci_Tricks/Sum_Identities.cpp}
+
+% ----------------------------------------------------
+
+\subsection{GCD Property}
+
+\[
+\gcd(F_m,F_n)=F_{\gcd(m,n)}
+\]
+
+\lstinputlisting{Fibonacci_Tricks/GCD_Property.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Cassini Identity}
+
+\[
+F_{n-1}F_{n+1}-F_n^2=(-1)^n
+\]
+
+% ----------------------------------------------------
+
+\subsection{Doubling Identities}
+
+\[
+F_{m+n}=F_mF_{n+1}+F_{m-1}F_n
+\]
+
+% ----------------------------------------------------
+
+\subsection{Check if Number is Fibonacci}
+
+\[
+5x^2\pm4
+\]
+must be perfect square.
+
+\lstinputlisting{Fibonacci_Tricks/Check_if_Number_is_Fibonacci.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Pisano Period}
+
+\[
+F_n\bmod m=
+F_{n\bmod\pi(m)}\bmod m
+\]
+
+\lstinputlisting{Fibonacci_Tricks/Pisano_Period.cpp}
+
+% ----------------------------------------------------
+
+\subsection{Modulo Prime Property}
+
+For prime $p$:
+\[
+F_{p-\left(\frac{5}{p}\right)}
+\equiv0\pmod p
+\]
+
+% ----------------------------------------------------
+
+\subsection{Golden Ratio Limits}
+
+\[
+\lim_{n\to\infty}
+\frac{F_{n+1}}{F_n}=\phi
+\]
+
+% ----------------------------------------------------
+
+\subsection{Useful Small Values}
+
+\[
+F_{2n}=F_nL_n
+\]
+
+Where Lucas:
+\[
+L_n=F_{n-1}+F_{n+1}
+\]
+
+\lstinputlisting{Fibonacci_Tricks/Useful_Small_Values.cpp}
+
+
+\section{Big Numbers}
+\subsection{add}
+\lstinputlisting{Big_Numbers/add.cpp}
+
+\subsection{subtract}
+\lstinputlisting{Big_Numbers/subtract.cpp}
+
+\subsection{compare}
+\lstinputlisting{Big_Numbers/compare.cpp}
+
+\subsection{multiply with int}
+\lstinputlisting{Big_Numbers/multiply_with_int.cpp}
+
+\subsection{divide by int}
+\lstinputlisting{Big_Numbers/divide_by_int.cpp}
+
+\subsection{int prime MOD}
+\lstinputlisting{Big_Numbers/int_prime_MOD.cpp}
+
+\subsection{Mod with big number}
+\lstinputlisting{Big_Numbers/Mod_with_big_number.cpp}
+
+\section{Summation Formulas}
+\subsection{Natural Number Sums}
+\begin{align*}
+\sum_{i=1}^{n} 1 &= n \\
+\sum_{i=1}^{n} i &= \frac{n(n+1)}{2} \\
+\sum_{i=1}^{n} i^2 &= \frac{n(n+1)(2n+1)}{6} \\
+\sum_{i=1}^{n} i^3 &= \left( \frac{n(n+1)}{2} \right)^2 \\
+\sum_{i=1}^{n} i^4 &= \frac{n(n+1)(2n+1)(3n^2 + 3n - 1)}{30} \\
+\sum_{i=1}^{n} i^k &= \frac{1}{k+1} \sum_{j=0}^{k} \binom{k+1}{j} B_j n^{k+1-j}
+\end{align*}
+
+\subsection{Even \& Odd Number sums}
+\begin{align*}
+\sum_{i=1}^{n} 2i = n(n+1) \\
+\sum_{i=1}^{n} (2i - 1) = n^2
+\end{align*}
+
+\subsection{Arithmetic Sequence Sum}
+\begin{align*}
+\sum_{i=1}^{n} \left[a + (i-1)d\right] = \frac{n}{2} \left[2a + (n-1)d\right]
+\end{align*}
+
+\subsection{Geometric Sequence Sum}
+\begin{align*}
+\sum_{i=0}^{n-1} ar^i = \frac{a(1 - r^n)}{1 - r} \quad \text{for } r \ne 1 \\
+\sum_{i=0}^{\infty} ar^i = \frac{a}{1 - r} \quad \text{for } |r| < 1
+\end{align*}
+
+\begin{align*}
+\sum_{i=1}^{n} k^i &= 
+\begin{cases}
+\displaystyle \frac{k(k^n - 1)}{k - 1}, & \text{if } k \ne 1 \\
+n, & \text{if } k = 1
+\end{cases} \\[1em]
+\sum_{i=1}^{n} i \cdot k^i &= 
+\begin{cases}
+\displaystyle \frac{k \left(1 - (n+1)k^n + n k^{n+1} \right)}{(1 - k)^2}, & \text{if } k \ne 1 \\
+\displaystyle \frac{n(n+1)}{2}, & \text{if } k = 1
+\end{cases}
+\end{align*}
+
+% Binomial Coefficient Identities and Lucas’s Theorem
+
+\section*{Binomial Coefficients and Lucas’s Theorem}
+
+\subsection*{Lucas’s Theorem}
+If \( p \) is a prime:
+\[
+\binom{n}{r} \bmod p = 
+\binom{n \bmod p}{r \bmod p} \cdot 
+\binom{\left\lfloor \frac{n}{p} \right\rfloor}{\left\lfloor \frac{r}{p} \right\rfloor} 
+\bmod p
+\]
+
+\subsection*{Basic Binomial Identities}
+
+\begin{align*}
+\sum_{r=0}^{n} \binom{n}{r} &= 2^n \\[5pt]
+\sum_{r=0}^{n} (-1)^r \binom{n}{r} &= 0 \\[5pt]
+\sum_{r=0}^{n} \binom{n}{r}^2 &= \binom{2n}{n} \\[5pt]
+\sum_{r=0}^{n} r \binom{n}{r} &= n \cdot 2^{n-1} \\[5pt]
+\sum_{k=0}^{r} \binom{m}{k} \binom{n}{r-k} &= \binom{m+n}{r} \\[5pt]
+\sum_{i=k}^{n} \binom{i}{k} &= \binom{n+1}{k+1}
+\end{align*}
+
+\end{document}
+
+

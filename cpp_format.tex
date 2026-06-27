@@ -1,0 +1,57 @@
+% cpp_format.tex
+% Advanced syntax highlighting rules for C++ in competitive programming
+
+\definecolor{backcolour}{HTML}{F6F8FA}
+\definecolor{commentcolor}{HTML}{6A737D}
+\definecolor{keywordcolor}{HTML}{D73A49}
+\definecolor{stringcolor}{HTML}{032F62}
+\definecolor{numbercolor}{HTML}{005CC5}
+\definecolor{textbasestyle}{HTML}{24292E}
+\definecolor{macrocolor}{HTML}{6F42C1}
+\definecolor{stlcolor}{HTML}{005CC5}
+\definecolor{linenumcolor}{HTML}{959DA5}
+
+\lstdefinelanguage{ModernCpp}{
+    language=C++,
+    % Core Language Keywords
+    morekeywords={alignas, alignof, concept, requires, co_await, co_return, co_yield, consteval, constinit, char8_t},
+    % Standard Library Types and Functions using classoffset to color differently
+    classoffset=1,
+    morekeywords={std, vector, string, map, set, unordered_map, unordered_set, multiset, multimap, pair, tuple, array, deque, queue, priority_queue, stack, bitset, string_view, variant, any, optional, unique_ptr, shared_ptr, weak_ptr, int8_t, int16_t, int32_t, int64_t, uint8_t, uint16_t, uint32_t, uint64_t, size_t, ptrdiff_t, cin, cout, cerr, endl, max, min, sort, swap, reverse, unique, lower_bound, upper_bound, fill, memset, accumulate, ll, ld, vi, pi, vvi},
+    keywordstyle=\color{stlcolor}\bfseries,
+    classoffset=0,
+    % Directives (macros)
+    directivestyle=\color{macrocolor},
+    % Extra configurations
+    sensitive=true,
+    showstringspaces=false,
+}
+
+\lstset{
+    language=ModernCpp,
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\footnotesize\color{textbasestyle},
+    keywordstyle=\color{keywordcolor}\bfseries,
+    stringstyle=\color{stringcolor},
+    commentstyle=\color{commentcolor}\itshape,
+    numberstyle=\scriptsize\sffamily\color{linenumcolor},
+    identifierstyle=\color{textbasestyle},
+    numbers=left,
+    stepnumber=1,
+    numbersep=12pt,
+    showspaces=false,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{backcolour},
+    framesep=4pt,
+    xleftmargin=24pt,
+    framexleftmargin=24pt,
+    framexrightmargin=4pt,
+    framexbottommargin=4pt,
+    framextopmargin=4pt,
+    breaklines=true,
+    breakatwhitespace=true,
+    tabsize=4,
+    captionpos=b,
+    escapeinside={(*@}{@*)},
+}
