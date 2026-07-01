@@ -1,17 +1,20 @@
 % cpp_format.tex
-% Advanced syntax highlighting rules for C++ in competitive programming
+% Loads the selected theme's colours, then applies the shared code style.
+%
+% ═══════════════════════════════════════════════════════════════════
+%  HOW TO SWITCH THEMES:  change the filename on the line below.
+%  Available themes (inside the themes/ folder):
+%
+%    modern_light   – clean off-white   (default)
+%    one_dark_pro   – VS Code dark
+%    github_light   – classic GitHub
+%    monokai        – Monokai vibrant
+%    solarized_light – Solarized Light
+%
+% ═══════════════════════════════════════════════════════════════════
+\input{themes/modern_light}          % ◄── CHANGE THIS LINE TO SWITCH
 
-\definecolor{backcolour}{HTML}{F6F8FA}
-\definecolor{commentcolor}{HTML}{6A737D}
-\definecolor{keywordcolor}{HTML}{D73A49}
-\definecolor{stringcolor}{HTML}{032F62}
-\definecolor{numbercolor}{HTML}{005CC5}
-\definecolor{textbasestyle}{HTML}{24292E}
-\definecolor{macrocolor}{HTML}{6F42C1}
-\definecolor{stlcolor}{HTML}{005CC5}
-\definecolor{linenumcolor}{HTML}{959DA5}
-\definecolor{tabcolor}{HTML}{E1E4E8}
-
+% ── Language definition ─────────────────────────────────────────────
 \lstdefinelanguage{ModernCpp}{
     language=C++,
     % Core Language Keywords
@@ -28,22 +31,20 @@
     showstringspaces=false,
 }
 
-% --- Indent guide helper ---
-% Measure the exact width of 4 monospace spaces in the listing font
+% ── Indent guide helper ─────────────────────────────────────────────
 \newlength{\lstspacew}
-\settowidth{\lstspacew}{\ttfamily\footnotesize{\ \ \ \ }}
+\settowidth{\lstspacew}{\ttfamily\small{\ \ \ \ }}
 
-% Draws a thin vertical rule (indent guide) spanning the full line height.
-% \smash prevents the tall rule from affecting line spacing.
 \newcommand{\indentguide}{%
-    \rlap{\smash{\color{tabcolor}\vrule width 0.2pt height 1.0\baselineskip depth 1.0\baselineskip}}%
+    \rlap{\smash{\color{tabcolor}\vrule width 0.3pt height 1.0\baselineskip depth 1.0\baselineskip}}%
     \hspace*{\lstspacew}%
 }
 
+% ── Shared listing style ────────────────────────────────────────────
 \lstset{
     language=ModernCpp,
     backgroundcolor=\color{backcolour},
-    basicstyle=\ttfamily\footnotesize\color{textbasestyle},
+    basicstyle=\ttfamily\small\color{textbasestyle},
     keywordstyle=\color{keywordcolor}\bfseries,
     stringstyle=\color{stringcolor},
     commentstyle=\color{commentcolor}\itshape,
@@ -55,21 +56,21 @@
     showspaces=false,
     showstringspaces=false,
     showtabs=true,
-    tab={\color{tabcolor}\vrule width 0.2pt\color{textbasestyle}},
+    tab={\color{tabcolor}\vrule width 0.3pt\color{textbasestyle}},
     frame=single,
-    rulecolor=\color{backcolour},
-    framesep=8pt,
-    xleftmargin=28pt,
-    framexleftmargin=28pt,
-    framexrightmargin=4pt,
-    framexbottommargin=4pt,
-    framextopmargin=4pt,
+    rulecolor=\color{framecolor},
+    framesep=10pt,
+    xleftmargin=30pt,
+    framexleftmargin=30pt,
+    framexrightmargin=6pt,
+    framexbottommargin=6pt,
+    framextopmargin=6pt,
     breaklines=true,
     breakatwhitespace=true,
     tabsize=4,
     captionpos=b,
     escapeinside={(*@}{@*)},
-    % VS Code-style indent guides: draw a vertical line at each 4-space indent level
+    % VS Code-style indent guides
     literate=
         {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide\indentguide\indentguide}{20}
         {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide\indentguide}{16}

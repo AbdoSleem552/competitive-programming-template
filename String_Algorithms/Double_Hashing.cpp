@@ -1,10 +1,10 @@
 const int N = 1e5 + 5, MOD1 = 1e9 + 7, MOD2 = 1e9 + 9, LOG = 18;
 int pw1[N], inv1[N], pw2[N], inv2[N], BASE = 8293;
- 
+
 int fix(ll x, int M) {
     return (x % M + M) % M;
 }
- 
+
 int fpow(int a, int b, int mod) {
     if (!b) return 1;
     int ret = fpow(a, b >> 1, mod);
@@ -12,7 +12,7 @@ int fpow(int a, int b, int mod) {
     if (b & 1) ret = fix(1ll * ret * a, mod);
     return ret;
 }
- 
+
 void init() {
     static bool done = false;
     if (done) return;
@@ -27,7 +27,7 @@ void init() {
         inv2[i] = fix(1ll * inv2[i - 1] * iv2, MOD2);
     }
 }
- 
+
 struct Hash {
     vector<pair<int, int>> pre;
     void build(const string &s) {

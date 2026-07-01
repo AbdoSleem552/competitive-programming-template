@@ -16,7 +16,7 @@ void fft(vector<cd> &a, bool invert) {
     for (int len = 2; len <= n; len <<= 1) {
         double angle = 2 * PI / len * (invert ? -1 : 1);
         cd wlen(cos(angle), sin(angle));
- 
+
         for (int i = 0; i < n; i += len) {
             cd w(1);
             for (int j = 0; j < len / 2; ++j) {

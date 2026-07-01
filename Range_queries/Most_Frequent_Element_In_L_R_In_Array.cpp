@@ -46,7 +46,7 @@ pair<int, int> query(Node* rNode, Node* lNode, int l, int r) {
 
     int leftR = rNode && rNode->left ? rNode->left->freq : 0;
     int leftL = lNode && lNode->left ? lNode->left->freq : 0;
-    
+
     int rightR = rNode && rNode->right ? rNode->right->freq : 0;
     int rightL = lNode && lNode->right ? lNode->right->freq : 0;
 
@@ -58,9 +58,9 @@ pair<int, int> query(Node* rNode, Node* lNode, int l, int r) {
 
 int main() {
     ios::sync_with_stdio(false); cin.tie(nullptr);
-    
+
     cin >> n >> q;
-    
+
     for (int i = 1; i <= n; i++) {
         cin >> a[i];
         vals.push_back(a[i]);

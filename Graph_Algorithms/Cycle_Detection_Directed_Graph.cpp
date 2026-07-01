@@ -1,7 +1,7 @@
 bool dfs_cycle(int u, vector<vector<int>>& adj, vector<bool>& visited, vector<bool>& recStack) {
     visited[u] = true;
     recStack[u] = true;
- 
+
     for (int v : adj[u]) {
         if (!visited[v]) {
             if (dfs_cycle(v, adj, visited, recStack))
@@ -10,7 +10,7 @@ bool dfs_cycle(int u, vector<vector<int>>& adj, vector<bool>& visited, vector<bo
             return true; // Back edge -> cycle
         }
     }
- 
+
     recStack[u] = false;
     return false;
 }

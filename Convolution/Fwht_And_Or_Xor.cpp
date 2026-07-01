@@ -1,11 +1,11 @@
 int add(int a, int b) {
     return (a + b);
 }
- 
+
 int sub(int a, int b) {
     return (a - b);
 }
- 
+
 void fwht(vector<int> &a, int inv, int f) {
     int sz = a.size();
     for (int len = 1; 2 * len <= sz; len <<= 1) {
@@ -13,7 +13,7 @@ void fwht(vector<int> &a, int inv, int f) {
             for (int j = 0; j < len; j++) {
                 int x = a[i + j];
                 int y = a[i + j + len];
- 
+
                 if (f == 0) {
                     if (!inv)  a[i + j] = y, a[i + j + len] = add(x,  y);
                     else  a[i + j] = sub(y, x), a[i + j + len] = x;
@@ -30,7 +30,7 @@ void fwht(vector<int> &a, int inv, int f) {
         }
     }
 }
- 
+
 vector<int> mul(vector<int> a, vector<int> b, int f) { // 0:AND, 1:OR, 2:XOR
     int sz = a.size();
     fwht(a, 0, f);  fwht(b, 0, f);

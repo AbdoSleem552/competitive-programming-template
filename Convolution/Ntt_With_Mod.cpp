@@ -1,8 +1,8 @@
 using ll = long long;
- 
+
 const int MOD = 998244353; // Must be prime of the form c*2^k + 1
 const int G = 3;           // Primitive root modulo MOD
- 
+
 int modpow(int base, int exp, int mod) {
     int res = 1;
     while (exp > 0) {
@@ -12,7 +12,7 @@ int modpow(int base, int exp, int mod) {
     }
     return res;
 }
- 
+
 void ntt(vector<int> &a, bool invert) {
     int n = a.size();
     for (int i = 1, j = 0; i < n; ++i) {
@@ -26,7 +26,7 @@ void ntt(vector<int> &a, bool invert) {
         int wlen = modpow(G, (MOD - 1) / len, MOD);
         if (invert)
             wlen = modpow(wlen, MOD - 2, MOD);
- 
+
         for (int i = 0; i < n; i += len) {
             int w = 1;
             for (int j = 0; j < len / 2; ++j) {
@@ -38,14 +38,14 @@ void ntt(vector<int> &a, bool invert) {
             }
         }
     }
- 
+
     if (invert) {
         int inv_n = modpow(n, MOD - 2, MOD);
         for (int &x : a)
             x = 1LL * x * inv_n % MOD;
     }
 }
- 
+
 vector<int> multiply(vector<int> const &a, vector<int> const &b) {
     vector<int> fa(a.begin(), a.end()), fb(b.begin(), b.end());
     int n = 1;

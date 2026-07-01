@@ -6,7 +6,7 @@ struct MEX {
     MEX() : freq(N, 0) {
         mex.set();
     }
- 
+
     void add(int x) {
         x--;
         if (x >= N) return;
@@ -15,7 +15,7 @@ struct MEX {
             mex.reset(x);
         }
     }
- 
+
     void remove(int x) {
         x--;
         if (x >= N) return;
@@ -24,7 +24,7 @@ struct MEX {
             mex.set(x);
         }
     }
- 
+
     int max_perm() {
         return mex._Find_first();
     }

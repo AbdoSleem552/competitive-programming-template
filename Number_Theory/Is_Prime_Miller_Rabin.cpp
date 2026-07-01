@@ -19,7 +19,7 @@ ull powmod(ull a, ull b, ull mod) {
     }
     return res;
 }
- 
+
 bool millerRabin(ull n, ull a) {
     if (n % a == 0) return false;
     ull d = n - 1;
@@ -34,7 +34,7 @@ bool millerRabin(ull n, ull a) {
     }
     return false;
 }
- 
+
 bool isPrime(ull n) {
     if (n < 2) return false;
     if (n < 4) return true;

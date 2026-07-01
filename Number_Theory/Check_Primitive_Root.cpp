@@ -21,7 +21,7 @@ vector<int> factor(int n) {
         res.push_back(n);
     return res;
 }
- 
+
 int find_primitive_root(int mod) {
     int phi = mod - 1;
     vector<int> factors = factor(phi);
@@ -37,7 +37,7 @@ int find_primitive_root(int mod) {
     }
     return -1; // Should never happen if mod is prime
 }
- 
+
 int main() {
     int mod = 998244353;
     int root = find_primitive_root(mod);

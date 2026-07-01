@@ -33,7 +33,7 @@ struct OnlineConvolution {
 void solve() {
 
     int n = 5; 
-    
+
     // 2. Pad the sequences with zeros up to the required size 'n'
     vector<int> a = {1, 2, 3, 0, 0}; 
     vector<int> b = {4, 5, 6, 0, 0};
@@ -49,7 +49,7 @@ void solve() {
         // At step i, we "reveal" a[i] and b[i] to the algorithm.
         // It immediately computes and returns the i-th coefficient of the result.
         int c_i = oc.extend(i, a[i], b[i]);
-        
+
         cout << "Term x^" << i << " coefficient: " << c_i << "\n";
     }
 }

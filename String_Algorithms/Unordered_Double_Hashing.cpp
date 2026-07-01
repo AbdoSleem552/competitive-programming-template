@@ -1,10 +1,10 @@
 const int N = 1e5 + 5, MOD1 = 1e9 + 7, MOD2 = 1e9 + 9, LOG = 18;
 int pw1[N], pw2[N], BASE = 8293;
- 
+
 int fix(ll x, int M) {
     return (x % M + M) % M;
 }
- 
+
 void init() {
     static bool done = false;
     if (done) return;
@@ -15,7 +15,7 @@ void init() {
         pw2[i] = fix(1ll * pw2[i - 1] * BASE, MOD2);
     }
 }
- 
+
 struct UnOrderedHash {
     vector<pair<int, int>> pre;
     void build(const string&s) {

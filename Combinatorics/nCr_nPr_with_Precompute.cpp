@@ -17,7 +17,7 @@ void init_fact() {
     for (int i = N-2; i >= 1; --i)
         invFact[i] = invFact[i+1] * (i+1) % MOD;
 }
- 
+
 ll nCr(int n, int r) {
     if (r < 0 || r > n) return 0;
     return fact[n] * invFact[r] % MOD * invFact[n - r] % MOD;

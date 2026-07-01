@@ -15,21 +15,14 @@
 \usepackage[colorlinks=false, pdfborder={0 0 0}]{hyperref}
 
 
-% Define modern colors (GitHub Light Theme inspired)
-\definecolor{backcolour}{HTML}{F6F8FA}
-\definecolor{commentcolor}{HTML}{6A737D}
-\definecolor{keywordcolor}{HTML}{D73A49}
-\definecolor{stringcolor}{HTML}{032F62}
-\definecolor{numbercolor}{HTML}{005CC5}
-\definecolor{textbasestyle}{HTML}{24292E}
-\definecolor{accentcolor}{HTML}{0366D6}
-\definecolor{linenumcolor}{HTML}{959DA5}
+% Code styling for listings (also loads theme colours)
+\input{cpp_format.tex}
 
 % Document structure styling
 \titleformat{\section}
   {\Large\sffamily\bfseries\color{textbasestyle}}
   {\thesection}{1em}{}
-  [{\color{accentcolor}\titlerule[1.2pt]}]
+  [{\color{sectionrulecolor}\titlerule[1.2pt]}]
 
 \titleformat{\subsection}
   {\large\sffamily\bfseries\color{accentcolor}}
@@ -53,9 +46,6 @@
 \renewcommand{\cfttoctitlefont}{\Huge\sffamily\bfseries\color{textbasestyle}}
 \renewcommand{\cftsecfont}{\sffamily\bfseries\color{textbasestyle}}
 \renewcommand{\cftsubsecfont}{\sffamily\color{textbasestyle}}
-
-% Code styling for listings
-\input{cpp_format.tex}
 
 % Title and headers
 \title{\vspace{-4em}\Huge\sffamily\bfseries Competitive Programming Template}

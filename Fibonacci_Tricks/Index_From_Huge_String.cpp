@@ -5,7 +5,7 @@ ll fibIndex(string &S) {
     int L = S.size();
 
     int take = min(15, L);
-    
+
     long double prefix = stold(S.substr(0, take));
 
     long double logS = (L - take) + log10(prefix);

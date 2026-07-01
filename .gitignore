@@ -6,3 +6,6 @@
 *.out
 *.synctex.gz
 *.toc
+
+# Ignore the temporary build folder
+.temp_build/

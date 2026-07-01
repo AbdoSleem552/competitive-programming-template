@@ -10,16 +10,16 @@ private:
     int64_t res = 0, l = 1, r = 0;
     void addL(int idx) {
     }
- 
+
     void removeL(int idx) {
     }
- 
+
     void addR(int idx) {
     }
- 
+
     void removeR(int idx) {
     }
- 
+
     int64_t cost(int L, int R) {
         while (r < R)
             addR(++r);
@@ -31,25 +31,25 @@ private:
             removeL(l++);
         return res;
     }
- 
+
     // compute dp[i][l..r]
     void compute(int i, int l, int r, int optl, int optr) {
         if (l > r) return;
- 
+
         int mid = (l + r) >> 1;
         pair<int64_t, int> best = {LLONG_MAX, -1};
- 
+
         for (int k = optl; k <= min(mid, optr); k++) {
             best = min(best, {(k ? dp[i - 1][k - 1] : 0) + cost(k, mid), k});
         }
- 
+
         dp[i][mid] = best.first;
         int opt = best.second;
- 
+
         compute(i, l, mid - 1, optl, opt);
         compute(i, mid + 1, r, opt, optr);
     }
- 
+
 public:
     DP_DAC(int n, int m, vector<int>vec) : vec(vec) {
         dp.assign(n, vector<int64_t>(m, 0));

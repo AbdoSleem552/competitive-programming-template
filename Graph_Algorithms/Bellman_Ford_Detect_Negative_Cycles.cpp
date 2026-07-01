@@ -6,11 +6,11 @@ vector<ll> bellman(int n, int src, vector<tuple<int,int,int>>& edges) {
         for (auto [u, v, w] : edges)
             if (dist[u] + w < dist[v])
                 dist[v] = dist[u] + w;
- 
+
     // Negative cycle check
     for (auto [u, v, w] : edges)
         if (dist[u] + w < dist[v])
             throw runtime_error("Negative Cycle");
- 
+
     return dist;
 }
