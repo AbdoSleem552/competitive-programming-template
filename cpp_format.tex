@@ -10,6 +10,7 @@
 \definecolor{macrocolor}{HTML}{6F42C1}
 \definecolor{stlcolor}{HTML}{005CC5}
 \definecolor{linenumcolor}{HTML}{959DA5}
+\definecolor{tabcolor}{HTML}{E1E4E8}
 
 \lstdefinelanguage{ModernCpp}{
     language=C++,
@@ -27,6 +28,18 @@
     showstringspaces=false,
 }
 
+% --- Indent guide helper ---
+% Measure the exact width of 4 monospace spaces in the listing font
+\newlength{\lstspacew}
+\settowidth{\lstspacew}{\ttfamily\footnotesize{\ \ \ \ }}
+
+% Draws a thin vertical rule (indent guide) spanning the full line height.
+% \smash prevents the tall rule from affecting line spacing.
+\newcommand{\indentguide}{%
+    \rlap{\smash{\color{tabcolor}\vrule width 0.2pt height 1.0\baselineskip depth 1.0\baselineskip}}%
+    \hspace*{\lstspacew}%
+}
+
 \lstset{
     language=ModernCpp,
     backgroundcolor=\color{backcolour},
@@ -38,14 +51,16 @@
     identifierstyle=\color{textbasestyle},
     numbers=left,
     stepnumber=1,
-    numbersep=12pt,
+    numbersep=16pt,
     showspaces=false,
     showstringspaces=false,
+    showtabs=true,
+    tab={\color{tabcolor}\vrule width 0.2pt\color{textbasestyle}},
     frame=single,
     rulecolor=\color{backcolour},
-    framesep=4pt,
-    xleftmargin=24pt,
-    framexleftmargin=24pt,
+    framesep=8pt,
+    xleftmargin=28pt,
+    framexleftmargin=28pt,
     framexrightmargin=4pt,
     framexbottommargin=4pt,
     framextopmargin=4pt,
@@ -54,4 +69,11 @@
     tabsize=4,
     captionpos=b,
     escapeinside={(*@}{@*)},
+    % VS Code-style indent guides: draw a vertical line at each 4-space indent level
+    literate=
+        {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide\indentguide\indentguide}{20}
+        {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide\indentguide}{16}
+        {\ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide}{12}
+        {\ \ \ \ \ \ \ \ }{\indentguide\indentguide}{8}
+        {\ \ \ \ }{\indentguide}{4},
 }
