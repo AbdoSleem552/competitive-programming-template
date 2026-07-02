@@ -1,0 +1,9 @@
+[pygments.lexers]
+cp-cpp = pygments_styles.cp_cpp_lexer:CpCppLexer
+
+[pygments.styles]
+cp-github-light = pygments_styles.cp_github_light:CpGithubLightStyle
+cp-modern-light = pygments_styles.cp_modern_light:CpModernLightStyle
+cp-monokai = pygments_styles.cp_monokai:CpMonokaiStyle
+cp-one-dark = pygments_styles.cp_one_dark:CpOneDarkStyle
+cp-solarized-light = pygments_styles.cp_solarized_light:CpSolarizedLightStyle

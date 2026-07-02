@@ -19,8 +19,8 @@ $roboArgs = @(
     $RootDir,
     $TempDir,
     "/MIR",
-    "/XD", ".git", ".temp_build",
-    "/XF", "*.pdf", "*.ps1"
+    "/XD", ".git", ".temp_build", "_minted*", "*.data.minted",
+    "/XF", "*.pdf", "*.ps1", "*.minted"
 )
 & robocopy $roboArgs | Out-Null
 # robocopy exit codes: 0-7 are success statuses. We ignore the output.
@@ -39,33 +39,45 @@ function Fix-EmptyLines {
 
     for ($i = 0; $i -lt $lines.Count; $i++) {
         $line = $lines[$i]
-        if ($line.Trim() -eq '' -or $line.Trim() -eq '(*@{}@*)') {
+        $trimmed = $line.TrimStart(' ')
+        $leadingSpaces = $line.Length - $trimmed.Length
+
+        if ($trimmed.Trim() -eq '' -or $trimmed.Trim() -eq '@{}@') {
             $prevIndent = 0
             for ($p = $i - 1; $p -ge 0; $p--) {
                 $t = $lines[$p].Trim()
-                if ($t -ne '' -and $t -ne '(*@{}@*)') {
+                if ($t -ne '' -and $t -ne '@{}@') {
                     $prevIndent = Get-IndentLevel $lines[$p]; break
                 }
             }
             $nextIndent = 0
             for ($n = $i + 1; $n -lt $lines.Count; $n++) {
                 $t = $lines[$n].Trim()
-                if ($t -ne '' -and $t -ne '(*@{}@*)') {
+                if ($t -ne '' -and $t -ne '@{}@') {
                     $nextIndent = Get-IndentLevel $lines[$n]; break
                 }
             }
             $target = [Math]::Min($prevIndent, $nextIndent)
             $target = $target - ($target % 4)
-
-            if ($target -gt 0) {
-                $newLine = (' ' * $target) + '(*@{}@*)'
+            $numGuides = [int]($target / 4)
+            
+            if ($numGuides -gt 0) {
+                $newLine = ('@\indentguide@' * $numGuides)
             } else {
                 $newLine = ''
             }
             if ($line -ne $newLine) { $modified = $true }
             $result += $newLine
         } else {
-            $result += $line
+            $target = $leadingSpaces - ($leadingSpaces % 4)
+            $numGuides = [int]($target / 4)
+            if ($numGuides -gt 0) {
+                $newLine = ('@\indentguide@' * $numGuides) + (' ' * ($leadingSpaces % 4)) + $trimmed
+            } else {
+                $newLine = $line
+            }
+            if ($line -ne $newLine) { $modified = $true }
+            $result += $newLine
         }
     }
 
@@ -78,16 +90,36 @@ function Fix-EmptyLines {
     }
 }
 
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
 Write-Host "2. Pre-processing .cpp files in temp folder..." -ForegroundColor Cyan
 $cppFiles = Get-ChildItem -Path $TempDir -Recurse -Include "*.cpp"
 foreach ($file in $cppFiles) {
     Fix-EmptyLines -FilePath $file.FullName
 }
+Write-Host "   Pre-processing took $($sw.Elapsed.TotalSeconds.ToString('0.0'))s" -ForegroundColor DarkCyan
 
-Write-Host "3. Building PDF with pdflatex..." -ForegroundColor Cyan
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+Write-Host "3. Building PDF with pdflatex (Pass 1)..." -ForegroundColor Cyan
 Push-Location $TempDir
-# Run pdflatex (you might need to run it twice if TOC gets out of sync, but usually once is fine if auxiliary files were copied)
-& pdflatex -interaction=nonstopmode template.tex | Out-Null
+
+# Required for minted v3 + MiKTeX:
+$env:TEXSYSTEM = "miktex"
+$env:TEXMF_OUTPUT_DIRECTORY = $TempDir
+
+& pdflatex -shell-escape -interaction=nonstopmode template.tex 2>$null | Out-Null
+$p1Time = $sw.Elapsed.TotalSeconds
+Write-Host "   Pass 1 took $($p1Time.ToString('0.0'))s" -ForegroundColor DarkCyan
+
+Write-Host "3. Building PDF with pdflatex (Pass 2)..." -ForegroundColor Cyan
+$sw.Restart()
+& pdflatex -shell-escape -interaction=nonstopmode template.tex 2>$null | Out-Null
+$p2Time = $sw.Elapsed.TotalSeconds
+Write-Host "   Pass 2 took $($p2Time.ToString('0.0'))s" -ForegroundColor DarkCyan
+
+# Clean up env vars so they don't leak into the parent shell session
+Remove-Item Env:TEXSYSTEM -ErrorAction SilentlyContinue
+Remove-Item Env:TEXMF_OUTPUT_DIRECTORY -ErrorAction SilentlyContinue
+
 Pop-Location
 
 Write-Host "4. Copying generated PDF back to root..." -ForegroundColor Cyan

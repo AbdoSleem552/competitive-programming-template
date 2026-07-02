@@ -14,67 +14,61 @@
 % ═══════════════════════════════════════════════════════════════════
 \input{themes/modern_light}          % ◄── CHANGE THIS LINE TO SWITCH
 
-% ── Language definition ─────────────────────────────────────────────
-\lstdefinelanguage{ModernCpp}{
-    language=C++,
-    % Core Language Keywords
-    morekeywords={alignas, alignof, concept, requires, co_await, co_return, co_yield, consteval, constinit, char8_t},
-    % Standard Library Types and Functions using classoffset to color differently
-    classoffset=1,
-    morekeywords={std, vector, string, map, set, unordered_map, unordered_set, multiset, multimap, pair, tuple, array, deque, queue, priority_queue, stack, bitset, string_view, variant, any, optional, unique_ptr, shared_ptr, weak_ptr, int8_t, int16_t, int32_t, int64_t, uint8_t, uint16_t, uint32_t, uint64_t, size_t, ptrdiff_t, cin, cout, cerr, endl, max, min, sort, swap, reverse, unique, lower_bound, upper_bound, fill, memset, accumulate, ll, ld, vi, pi, vvi},
-    keywordstyle=\color{stlcolor}\bfseries,
-    classoffset=0,
-    % Directives (macros)
-    directivestyle=\color{macrocolor},
-    % Extra configurations
-    sensitive=true,
-    showstringspaces=false,
-}
+\usepackage[most, minted]{tcolorbox}
+
+% ── Set Pygments style globally (minted v3 needs this directly) ────
+\begingroup
+\edef\x{\endgroup\noexpand\setminted{style=\mintedtheme}}
+\x
 
 % ── Indent guide helper ─────────────────────────────────────────────
 \newlength{\lstspacew}
 \settowidth{\lstspacew}{\ttfamily\small{\ \ \ \ }}
 
 \newcommand{\indentguide}{%
-    \rlap{\smash{\color{tabcolor}\vrule width 0.3pt height 1.0\baselineskip depth 1.0\baselineskip}}%
+    \rlap{\smash{\color{tabcolor}\vrule width 0.3pt height 1.0\baselineskip depth 0.3\baselineskip}}%
     \hspace*{\lstspacew}%
 }
 
-% ── Shared listing style ────────────────────────────────────────────
-\lstset{
-    language=ModernCpp,
-    backgroundcolor=\color{backcolour},
-    basicstyle=\ttfamily\small\color{textbasestyle},
-    keywordstyle=\color{keywordcolor}\bfseries,
-    stringstyle=\color{stringcolor},
-    commentstyle=\color{commentcolor}\itshape,
-    numberstyle=\scriptsize\sffamily\color{linenumcolor},
-    identifierstyle=\color{textbasestyle},
-    numbers=left,
-    stepnumber=1,
-    numbersep=16pt,
-    showspaces=false,
-    showstringspaces=false,
-    showtabs=true,
-    tab={\color{tabcolor}\vrule width 0.3pt\color{textbasestyle}},
-    frame=single,
-    rulecolor=\color{framecolor},
-    framesep=10pt,
-    xleftmargin=30pt,
-    framexleftmargin=30pt,
-    framexrightmargin=6pt,
-    framexbottommargin=6pt,
-    framextopmargin=6pt,
-    breaklines=true,
-    breakatwhitespace=true,
-    tabsize=4,
-    captionpos=b,
-    escapeinside={(*@}{@*)},
-    % VS Code-style indent guides
-    literate=
-        {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide\indentguide\indentguide}{20}
-        {\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide\indentguide}{16}
-        {\ \ \ \ \ \ \ \ \ \ \ \ }{\indentguide\indentguide\indentguide}{12}
-        {\ \ \ \ \ \ \ \ }{\indentguide\indentguide}{8}
-        {\ \ \ \ }{\indentguide}{4},
+% ── Shared minted style ────────────────────────────────────────────
+\tcbset{
+    cppstyle/.style={
+        enhanced,
+        breakable,
+        listing only,
+        listing engine=minted,
+        minted language=cp-cpp,
+        minted options={
+            escapeinside=@@,
+            linenos=true,
+            numbersep=12pt,
+            tabsize=4,
+            breaklines=true,
+            fontsize=\small
+        },
+        coltext=textbasestyle,
+        colback=backcolour,
+        colframe=framecolor,
+        boxrule=0.5pt,
+        arc=4pt,
+        drop fuzzy shadow=black!8!white,
+        left=26pt,
+        right=8pt,
+        top=8pt,
+        bottom=8pt,
+        underlay={
+            \begin{tcbclipinterior}
+                \fill[framecolor!20!backcolour] (frame.south west) rectangle ([xshift=26pt]frame.north west);
+                \draw[framecolor] ([xshift=26pt]frame.south west) -- ([xshift=26pt]frame.north west);
+            \end{tcbclipinterior}
+        }
+    }
+}
+
+% Style line numbers
+\renewcommand{\theFancyVerbLine}{\scriptsize\sffamily\color{linenumcolor}\arabic{FancyVerbLine}}
+
+% Map lstinputlisting to tcbinputlisting so we don't have to change the main template
+\renewcommand{\lstinputlisting}[2][]{%
+    \tcbinputlisting{cppstyle, listing file={#2}, #1}%
 }

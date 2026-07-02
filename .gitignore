@@ -9,3 +9,5 @@
 
 # Ignore the temporary build folder
 .temp_build/
+*.pyc
+*.minted
