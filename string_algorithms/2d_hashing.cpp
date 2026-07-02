@@ -34,8 +34,7 @@ struct Hashing {
         y1--;
         int dx = x2 - x1, dy = y2 - y1;
         return (1LL * (hs[x2][y2] - 1LL * hs[x2][y1] * PWY[dy] % mod + mod) % mod -
-                1LL * (hs[x1][y2] - 1LL * hs[x1][y1] * PWY[dy] % mod + mod) % mod * PWX[dx] % mod + mod) %
-               mod;
+                1LL * (hs[x1][y2] - 1LL * hs[x1][y1] * PWY[dy] % mod + mod) % mod * PWX[dx] % mod + mod) % mod;
     }
     int get_hash() {
         return get_hash(1, 1, n, m);
