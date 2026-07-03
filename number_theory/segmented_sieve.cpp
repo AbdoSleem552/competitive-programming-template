@@ -1,39 +1,44 @@
-typedef long long ll;
-const int MAX = 1e6 + 1;
-vector<ll> get_base_primes(int limit) {
-    vector<bool> is_prime(limit + 1, true);
-    vector<ll> primes;
-    is_prime[0] = is_prime[1] = false;
+#define ll long long
 
-    for (int i = 2; i <= limit; ++i) {
-        if (is_prime[i]) {
-            primes.push_back(i);
-            for (int j = i * 2; j <= limit; j += i)
-                is_prime[j] = false;
+// Generate all primes up to limit using sieve of eratosthenes
+vector<int> sieve(int limit) {
+    vector<bool> is_prime(limit + 1, true);
+    is_prime[0] = is_prime[1] = false;
+    for (int p = 2; p * p <= limit; ++p) {
+        if (is_prime[p]) {
+            for (int i = p * p; i <= limit; i += p) {
+                is_prime[i] = false;
+            }
+        }
+    }
+    vector<int> primes;
+    for (int p = 2; p <= limit; ++p) {
+        if (is_prime[p]) {
+            primes.push_back(p);
         }
     }
     return primes;
 }
-vector<ll> segmented_sieve(ll L, ll R) {
-    int limit = sqrt(R) + 1;
-    vector<ll> base = get_base_primes(limit);
 
-    int size = R - L + 1;
-    vector<bool> is_prime(size, true);
-
-    for (ll p : base) {
-        ll start = max(p * p, (L + p - 1) / p * p);
-        for (ll j = start; j <= R; j += p) {
-            is_prime[j - L] = false;
+// Generate all primes from l to r using segmented sieve in O((r - l) log (r) + sqrt(r))
+vector<ll> segmented_sieve(ll l, ll r) {
+    if (l == 1) l++;
+    int limit = sqrtl(r);
+    while ((ll) limit * limit <= r) limit++;
+    while ((ll) limit * limit > r) limit--;
+    auto primes = sieve(limit);
+    vector<bool> is_prime(r - l + 1, true);
+    for (ll p : primes) {
+        ll start = max((ll)p * p, (ll)(l + p - 1) / p * p);
+        for (ll j = start; j <= r; j += p) {
+            is_prime[j - l] = false;
         }
     }
-
-    if (L == 1) is_prime[0] = false;
-
-    vector<ll> primes;
-    for (int i = 0; i < size; ++i) {
-        if (is_prime[i])
-            primes.push_back(L + i);
+    vector<ll> vec;
+    for (ll i = l; i <= r; ++i) {
+        if (is_prime[i - l]) {
+            vec.push_back(i);
+        }
     }
-    return primes;
+    return vec;
 }
