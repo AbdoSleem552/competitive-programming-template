@@ -138,12 +138,14 @@
 \subsection{Floyd}
 \lstinputlisting{graph_algorithms/floyd.cpp}
 
-\subsection{DSU}
-\lstinputlisting{graph_algorithms/dsu.cpp}
+\subsection{Hopcroft-Karp (Bipartite Matching)}
+\lstinputlisting{graph_algorithms/hopcroft_karp.cpp}
 
-\subsection{DSU with Rollback}
-\lstinputlisting{graph_algorithms/dsu_with_rollback.cpp}
+\subsection{Randomized Matching (General Graph)}
+\lstinputlisting{graph_algorithms/randomized_matching.cpp}
 
+\subsection{Randomized Max Cost Matching (General Graph)}
+\lstinputlisting{graph_algorithms/randomized_max_cost_matching.cpp}
 
 \subsection{SCC Kosaraju}
 \lstinputlisting{graph_algorithms/scc_kosaraju.cpp}
@@ -184,56 +186,70 @@
 \subsection{HLD}
 \lstinputlisting{trees/hld.cpp}
 
+\section{Data Structures}
+
+\subsection{DSU}
+\lstinputlisting{data_structures/dsu.cpp}
+
+\subsection{DSU with Rollback}
+\lstinputlisting{data_structures/dsu_with_rollback.cpp}
+
+\subsection{Dynamic Connectivity}
+\lstinputlisting{data_structures/dynamic_connectivity.cpp}
+
+\subsection{Policy Data Structures}
+\lstinputlisting{data_structures/policy_data_structures.cpp}
+
+\subsection{BIT}
+\lstinputlisting{data_structures/bit.cpp}
+
+\subsection{BIT 2D}
+\lstinputlisting{data_structures/bit_2d.cpp}
+
+\subsection{Sparse Table}
+\lstinputlisting{data_structures/sparse_table.cpp}
+
+\subsection{Segment Tree}
+\lstinputlisting{data_structures/segment_tree.cpp}
+
+\subsection{Segment Tree Lazy}
+\lstinputlisting{data_structures/segment_tree_lazy.cpp}
+
+\subsection{Merge Sort Segment Tree}
+\lstinputlisting{data_structures/merge_sort_segment_tree.cpp}
+
+\subsection{Segment Tree Subarray queries}
+\lstinputlisting{data_structures/segment_tree_subarray_queries.cpp}
+
+\subsection{Sparse Segment Tree}
+\lstinputlisting{data_structures/sparse_segment_tree.cpp}
+
+\subsection{Segment Tree 2D}
+\lstinputlisting{data_structures/segment_tree_2d.cpp}
+
+\subsection{ImplicitTreap (range queries + support remove elements)}
+\lstinputlisting{data_structures/implicittreap_range_queries_support_remove_elements.cpp}
+
+\subsection{Persistent Segment Tree}
+\lstinputlisting{data_structures/persistent_segment_tree.cpp}
+
+\subsection{Segment Tree with Hashing}
+\lstinputlisting{data_structures/segment_tree_with_hashing.cpp}
+
+\subsection{Segment Tree Beats}
+\lstinputlisting{data_structures/sgtbeats.cpp}
+
+
 \section{Range queries}
 
 \subsection{Prefix and Partial 2D}
 \lstinputlisting{range_queries/prefix_and_partial_2d.cpp}
-
-\subsection{Policy Data Structures}
-\lstinputlisting{range_queries/policy_data_structures.cpp}
-
-
-\subsection{BIT}
-\lstinputlisting{range_queries/bit.cpp}
-
-\subsection{BIT 2D}
-\lstinputlisting{range_queries/bit_2d.cpp}
-
-\subsection{Sparse Table}
-\lstinputlisting{range_queries/sparse_table.cpp}
-
-\subsection{Segment Tree}
-\lstinputlisting{range_queries/segment_tree.cpp}
-
-\subsection{Segment Tree Lazy}
-\lstinputlisting{range_queries/segment_tree_lazy.cpp}
-
-\subsection{Merge Sort Segment Tree}
-\lstinputlisting{range_queries/merge_sort_segment_tree.cpp}
-
-\subsection{Segment Tree Subarray queries}
-\lstinputlisting{range_queries/segment_tree_subarray_queries.cpp}
-
-\subsection{Sparse Segment Tree}
-\lstinputlisting{range_queries/sparse_segment_tree.cpp}
-
-\subsection{Segment Tree 2D}
-\lstinputlisting{range_queries/segment_tree_2d.cpp}
-
-\subsection{ImplicitTreap (range queries + support remove elements)}
-\lstinputlisting{range_queries/implicittreap_range_queries_support_remove_elements.cpp}
-
-\subsection{Persistent Segment Tree}
-\lstinputlisting{range_queries/persistent_segment_tree.cpp}
 
 \subsection{Mo}
 \lstinputlisting{range_queries/mo.cpp}
 
 \subsection{Sqrt Decomposition}
 \lstinputlisting{range_queries/sqrt_decomposition.cpp}
-
-\subsection{Segment Tree with Hashing}
-\lstinputlisting{range_queries/segment_tree_with_hashing.cpp}
 
 \subsection{Distinct Elements in range}
 \lstinputlisting{range_queries/distinct_elements_in_range.cpp}
@@ -249,9 +265,6 @@
 
 \subsection{MEX Online Queries}
 \lstinputlisting{range_queries/mex_online_queries.cpp}
-
-\subsection{Segment Tree Beats}
-\lstinputlisting{range_queries/sgtbeats.cpp}
 
 \section{Geometry}
 
@@ -348,16 +361,6 @@
 \lstinputlisting{tricks/and_for_range_l_to_r.cpp}
 
 
-\section{Math}
-
-\subsection{Operaions under mod}
-\lstinputlisting{math/operations_under_mod.cpp}
-
-\subsection{Linear Recurrence (Berlekamp-Massey)}
-\lstinputlisting{math/berlekamp_massey.cpp}
-\subsubsection{Usage example}
-\lstinputlisting{math/berlekamp_massey_usage_example.cpp}
-
 
 \section{Number Theory}
 \subsection{is Prime}
@@ -394,6 +397,9 @@
 \subsection{Segmented Sieve}
 \lstinputlisting{number_theory/segmented_sieve.cpp}
 
+\subsection{Check Primitive Root}
+\lstinputlisting{number_theory/check_primitive_root.cpp}
+
 \section{Combinatorics}
 \subsection{nCr \& nPr}
 \lstinputlisting{combinatorics/ncr_npr.cpp}
@@ -409,24 +415,33 @@
 \subsection{Mobius Function (M(n))}
 \lstinputlisting{number_theory/mobius_function.cpp}
 
-\section{Linear Algebra}
+\section{Math}
+
+\subsection{Basis Vector}
+\lstinputlisting{math/basis_vector.cpp}
+
+\subsection{Operaions under mod}
+\lstinputlisting{math/operations_under_mod.cpp}
+
+\subsection{Linear Recurrence (Berlekamp-Massey)}
+\lstinputlisting{math/berlekamp_massey.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{math/berlekamp_massey_usage_example.cpp}
+
 \subsection{Matrix Exponentiation}
-\lstinputlisting{linear_algebra/matrix_exponentiation.cpp}
+\lstinputlisting{math/matrix_exponentiation.cpp}
 
 \subsection{Matrix Exponentiation Many Queries}
-\lstinputlisting{linear_algebra/matrix_exponentiation_many_queries.cpp}
-
-\subsection{Check Primitive Root}
-\lstinputlisting{number_theory/check_primitive_root.cpp}
+\lstinputlisting{math/matrix_exponentiation_many_queries.cpp}
 
 \subsection{Solve equation}
-\lstinputlisting{linear_algebra/solve_equation.cpp}
+\lstinputlisting{math/solve_equation.cpp}
 
 \subsection{Gaussian elimination}
-\lstinputlisting{linear_algebra/gaussian_elimination.cpp}
+\lstinputlisting{math/gaussian_elimination.cpp}
 
 \subsubsection{Usage example}
-\lstinputlisting{linear_algebra/gaussian_elimination_usage_example.cpp}
+\lstinputlisting{math/gaussian_elimination_usage_example.cpp}
 
 \subsection{Base-K Mask}
 \lstinputlisting{math/base_k_mask.cpp}
