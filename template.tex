@@ -12,6 +12,9 @@
 \usepackage{inconsolata}
 \usepackage{multicol}
 \usepackage[colorlinks=false, pdfborder={0 0 0}]{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
 
 
 % Code styling for listings (also loads theme colours)
@@ -52,6 +55,12 @@
 \date{\large\sffamily\color{commentcolor} July 2025}
 
 \begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture,overlay]
+        \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{assets/cover.jpg}};
+    \end{tikzpicture}
+\end{titlepage}
 
 \maketitle
 \tableofcontents
