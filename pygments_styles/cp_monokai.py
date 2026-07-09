@@ -26,18 +26,21 @@ class CpMonokaiStyle(Style):
 
         # ── Keywords ────────────────────────────────────────────────────
         Keyword:                   "#F92672",              # magenta-pink
-        Keyword.Type:              "italic #66D9EF",       # italic cyan — types
+        Keyword.Type: "#F92672",       # italic cyan — types
         Keyword.Constant:          "#AE81FF",              # purple — constants
 
         # ── Operators & Punctuation ─────────────────────────────────────
         Operator:                  "#F92672",
         Operator.Word:             "#F92672",
         Punctuation:               "#F8F8F2",
+        Token.Punctuation.Bracket0:     "#FFD700",
+        Token.Punctuation.Bracket1:     "#DA70D6",
+        Token.Punctuation.Bracket2:     "#179FFF",
 
         # ── Names ───────────────────────────────────────────────────────
         Name:                      "#F8F8F2",
         Name.Function:             "#A6E22E",              # green — function names
-        Name.Class:                "bold #A6E22E",         # bold green — class names
+        Name.Class: "italic #66D9EF",         # bold green — class names
         Name.Namespace:            "italic #66D9EF",       # italic cyan — namespaces
         Name.Builtin:              "#AE81FF",              # purple — builtins
         Name.Decorator:            "#A6E22E",

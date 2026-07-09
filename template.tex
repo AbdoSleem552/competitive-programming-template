@@ -4,6 +4,7 @@
 \usepackage{geometry}
 \geometry{margin=0.75in, top=0.85in, bottom=0.85in}
 \usepackage{xcolor}
+\usepackage{pagecolor}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{tocloft}
@@ -11,7 +12,7 @@
 \usepackage{lmodern}
 \usepackage{inconsolata}
 \usepackage{multicol}
-\usepackage[colorlinks=false, pdfborder={0 0 0}]{hyperref}
+\usepackage[colorlinks=true, pdfborder={0 0 0}]{hyperref}
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{calc}
@@ -19,6 +20,18 @@
 
 % Code styling for listings (also loads theme colours)
 \input{cpp_format.tex}
+
+% ── Dark page background & default text colour ─────────────────────
+\pagecolor{backcolour}
+\color{textbasestyle}
+\AtBeginDocument{\color{textbasestyle}}
+
+% ── Hyperlink colours (must come after theme defines accentcolor) ──
+\hypersetup{
+  linkcolor=accentcolor,
+  urlcolor=accentcolor,
+  citecolor=accentcolor
+}
 
 % Document structure styling
 \titleformat{\section}
@@ -33,26 +46,28 @@
 % Header and Footer
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\color{commentcolor} Competitive Programming Template}
-\fancyhead[R]{\sffamily\color{commentcolor} \nouppercase{\leftmark}}
-\fancyfoot[C]{\sffamily\color{commentcolor} \thepage}
+\fancyhead[L]{\sffamily\color{linenumcolor} Competitive Programming Template}
+\fancyhead[R]{\sffamily\color{linenumcolor} \nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\color{linenumcolor} \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{linenumcolor}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{framecolor}\leaders\hrule height \headrulewidth\hfill}}
 
 % TOC Tweaks
 \setlength{\cftbeforesecskip}{0.8em}
 \setlength{\cftbeforesubsecskip}{0.2em}
 \setlength{\cftsecindent}{0pt}
 \setlength{\cftsubsecindent}{15pt}
-\renewcommand{\cftsecleader}{\color{linenumcolor}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\color{framecolor}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecpagefont}{\color{textbasestyle}}
+\renewcommand{\cftsubsecpagefont}{\color{textbasestyle}}
 \renewcommand{\cfttoctitlefont}{\Huge\sffamily\bfseries\color{textbasestyle}}
 \renewcommand{\cftsecfont}{\sffamily\bfseries\color{textbasestyle}}
 \renewcommand{\cftsubsecfont}{\sffamily\color{textbasestyle}}
 
 % Title and headers
-\title{\vspace{-4em}\Huge\sffamily\bfseries Competitive Programming Template}
-\author{\Large\sffamily Tired But Not Retired}
-\date{\large\sffamily\color{commentcolor} July 2025}
+\title{\vspace{-4em}\Huge\sffamily\bfseries\color{textbasestyle} Competitive Programming Template}
+\author{\Large\sffamily\color{textbasestyle} Tired But Not Retired}
+\date{\large\sffamily\color{linenumcolor} July 2025}
 
 \begin{document}
 
@@ -250,6 +265,9 @@
 
 \subsection{Segment Tree Beats}
 \lstinputlisting{data_structures/sgtbeats.cpp}
+
+\subsection{Median Finder (Two heaps)}
+\lstinputlisting{data_structures/median_finder.cpp}
 
 
 \section{Range queries}
@@ -540,6 +558,12 @@
 
 \subsection{SOS DP (Zeta / Möbius Transforms on Submasks and Supermasks)}
 \lstinputlisting{dynamic_programming/sos_dp_zeta_m_bius_transforms_on_submasks_and_supermasks.cpp}
+
+\subsection{Digit DP}
+\lstinputlisting{dynamic_programming/digit_dp.cpp}
+
+\subsection{Bitset DP + Binary Splitting (Subset Sum)}
+\lstinputlisting{dynamic_programming/bitset_with_binary_splitting.cpp}
 
 \section{Game Theory}
 \subsection{Grundy with fixed moves}

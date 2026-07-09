@@ -44,20 +44,23 @@ class CpModernDarkStyle(Style):
         Keyword.Namespace:              "bold #C586C0",     # import/using/include
         Keyword.Pseudo:                 "#7AA2F7",
         Keyword.Reserved:               "bold #7AA2F7",
-        Keyword.Type:                   "#4EC9B0",          # int/void/char/bool
+        Keyword.Type: "bold #7AA2F7",          # int/void/char/bool
 
         # ── Operators & Punctuation ─────────────────────────────────────
         Operator:                       "#D97993",          # =, +, -, <, >, etc.
         Operator.Word:                  "bold #7AA2F7",     # and/or/not/in
         Punctuation:                    "#B8BCC6",
         Punctuation.Marker:             "#B8BCC6",
+        Token.Punctuation.Bracket0:     "#FFD700",
+        Token.Punctuation.Bracket1:     "#DA70D6",
+        Token.Punctuation.Bracket2:     "#179FFF",
 
         # ── Names ───────────────────────────────────────────────────────
         Name:                           "#D4D8E0",
         Name.Attribute:                 "#E8A25C",          # tag/prop attrs
         Name.Builtin:                   "#4EC9B0",          # STL / builtin funcs
         Name.Builtin.Pseudo:            "bold #7AA2F7",     # self / this
-        Name.Class:                     "bold #4EC9B0",     # class/struct names
+        Name.Class: "#4EC9B0",     # class/struct names
         Name.Constant:                  "#7AA2F7",
         Name.Decorator:                 "#C586C0",
         Name.Entity:                    "#E5C07B",

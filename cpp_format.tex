@@ -5,14 +5,15 @@
 %  HOW TO SWITCH THEMES:  change the filename on the line below.
 %  Available themes (inside the themes/ folder):
 %
-%    modern_light   – clean off-white   (default)
-%    one_dark_pro   – VS Code dark
-%    github_light   – classic GitHub
-%    monokai        – Monokai vibrant
-%    solarized_light – Solarized Light
+%    modern_light        – clean off-white
+%    one_dark_pro        – VS Code One Dark Pro
+%    github_light        – classic GitHub
+%    monokai             – Monokai vibrant
+%    solarized_light     – Solarized Light
+%    vscode_dark_modern  – VS Code Dark Modern (default)
 %
 % ═══════════════════════════════════════════════════════════════════
-\input{themes/modern_light}          % ◄── CHANGE THIS LINE TO SWITCH
+\input{themes/light_high_contrast}    % ◄── CHANGE THIS LINE TO SWITCH
 
 \usepackage[most, minted]{tcolorbox}
 
@@ -28,6 +29,18 @@
 \newcommand{\indentguide}{%
     \rlap{\smash{\color{tabcolor}\vrule width 0.3pt height 1.0\baselineskip depth 0.3\baselineskip}}%
     \hspace*{\lstspacew}%
+}
+
+% ── Bracket pair colorization (VS Code style) ─────────────────────
+\definecolor{bracketA}{HTML}{FFD700}   % Gold   (depth 0, 3, 6, …)
+\definecolor{bracketB}{HTML}{DA70D6}   % Orchid (depth 1, 4, 7, …)
+\definecolor{bracketC}{HTML}{179FFF}   % Blue   (depth 2, 5, 8, …)
+
+\newcommand{\brc}[2]{%
+  \ifcase#1\relax\textcolor{bracketA}{#2}%
+  \or\textcolor{bracketB}{#2}%
+  \or\textcolor{bracketC}{#2}%
+  \fi
 }
 
 % ── Shared minted style ────────────────────────────────────────────
@@ -51,7 +64,7 @@
         colframe=framecolor,
         boxrule=0.5pt,
         arc=4pt,
-        drop fuzzy shadow=black!8!white,
+        drop fuzzy shadow=black!40!backcolour,
         left=26pt,
         right=8pt,
         top=8pt,

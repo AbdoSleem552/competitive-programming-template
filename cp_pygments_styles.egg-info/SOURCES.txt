@@ -6,8 +6,11 @@ cp_pygments_styles.egg-info/entry_points.txt
 cp_pygments_styles.egg-info/top_level.txt
 pygments_styles/__init__.py
 pygments_styles/cp_cpp_lexer.py
+pygments_styles/cp_dark_high_contrast.py
 pygments_styles/cp_github_light.py
+pygments_styles/cp_light_high_contrast.py
 pygments_styles/cp_modern_light.py
 pygments_styles/cp_monokai.py
 pygments_styles/cp_one_dark.py
 pygments_styles/cp_solarized_light.py
+pygments_styles/cp_vscode_dark_modern.py

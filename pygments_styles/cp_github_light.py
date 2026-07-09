@@ -26,18 +26,21 @@ class CpGithubLightStyle(Style):
 
         # ── Keywords ────────────────────────────────────────────────────
         Keyword:                   "bold #CF222E",         # if / for / while / return / struct
-        Keyword.Type:              "#0550AE",              # int / void / char / bool / long
+        Keyword.Type: "bold #CF222E",              # int / void / char / bool / long
         Keyword.Constant:          "bold #0550AE",         # true / false
 
         # ── Operators & Punctuation ─────────────────────────────────────
         Operator:                  "#24292F",
         Operator.Word:             "bold #CF222E",
         Punctuation:               "#24292F",
+        Token.Punctuation.Bracket0:     "#FFD700",
+        Token.Punctuation.Bracket1:     "#DA70D6",
+        Token.Punctuation.Bracket2:     "#179FFF",
 
         # ── Names ───────────────────────────────────────────────────────
         Name:                      "#24292F",
         Name.Function:             "#8250DF",              # function declarations
-        Name.Class:                "bold #953800",         # class / struct names
+        Name.Class: "#0550AE",         # class / struct names
         Name.Namespace:            "#0550AE",              # std, etc.
         Name.Builtin:              "#0550AE",              # nullptr, false, true
         Name.Decorator:            "#CF222E",

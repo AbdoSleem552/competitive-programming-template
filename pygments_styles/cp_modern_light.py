@@ -1,19 +1,43 @@
 """
-CP Modern Light — v2, tuned for reading comfort.
+CP Modern Light — "Calm Ink" edition (full detail pass, v3).
 
-Two changes from v1:
-  1. The background is a warm off-white (#FAF9F6) instead of stark #FFFFFF.
-     Pure white next to dark text is the single biggest cause of eye strain
-     in light editor themes (it forces the iris to constantly stop down);
-     a slightly warm, slightly dimmed paper tone removes that glare while
-     staying visually "white" at a glance.
-  2. Every foreground colour was re-picked/darkened to clear ~4.5:1 contrast
-     against that new background (WCAG AA for body text), so nothing feels
-     washed out the way pale teals/golds can on a bright screen.
+Why Keyword.Control changed (again):
+  v2 gave control-flow (if/for/while/return) its own wine/maroon so it
+  wouldn't collide with Decorator/Namespace purple. That solved the
+  collision, but wine reads as "warning-adjacent" to a lot of eyes and
+  isn't what people expect from modern light themes — GitHub Light,
+  One Light, and VS Code's Light+ all put control-flow in a clear, light
+  blue, distinct from a deeper blue used for declarations/types. That's
+  a stronger, more familiar convention than inventing a new hue.
 
-Same hue roles as before: blue keywords, gold functions, teal types,
-green numbers, warm red-brown strings, green comments — just deeper and
-calmer versions of each.
+  v3 follows that convention: Keyword.Control is now a light sky-blue
+  (#1477C9), sitting one step lighter/brighter than the deep declaration
+  blue (#0550AE) used for Keyword/def/class. Same family, different
+  weight — easy to read as "still a keyword" while remaining visually
+  distinct from declarations at a glance.
+
+  Bracket1 is decoupled from Keyword.Control now: with control-flow blue
+  and Keyword also blue, tying them together would leave two of the three
+  bracket-depth colors nearly identical. Bracket1 keeps an independent
+  muted plum so all three bracket depths (amber / plum / blue) stay
+  clearly distinguishable from each other.
+
+Palette:
+  Background     #FAF9F6   warm paper
+  Base text      #242A2E   warm near-black
+  Comments       #3E7A3E   muted forest green (italic)
+  Preproc        #9A2FBF   purple
+  Keywords       #0550AE   deep calm blue (bold)      — def/class/import decl.
+  Control kw.    #1477C9   light sky-blue (bold)       — if/for/while/return/etc.
+  Types          #0F6E68   deep teal
+  Operators      #B31D28   brick red
+  Attributes     #B3540E   warm amber
+  Functions      #7A5A0E   gold-brown
+  Classes        #0F6E68   deep teal (bold)
+  Decorators     #9A2FBF   purple                     — unique to decorators/namespace
+  Exceptions     #8A2A17   brick-brown (bold)
+  Strings        #8A2A17   brick-brown
+  Numbers        #116329   deep green
 """
 from pygments.style import Style
 from pygments.token import (
@@ -49,18 +73,23 @@ class CpModernLightStyle(Style):
 
         # ── Keywords ────────────────────────────────────────────────────
         Keyword:                        "bold #0550AE",     # deep, calm blue
+        Keyword.Control:                "bold #1477C9",     # if/for/while/return — light sky-blue, modern-editor convention
+        Keyword.Control.Import:         "bold #1477C9",
         Keyword.Constant:               "bold #0550AE",
         Keyword.Declaration:            "bold #0550AE",
         Keyword.Namespace:              "bold #9A2FBF",
         Keyword.Pseudo:                 "#0550AE",
         Keyword.Reserved:               "bold #0550AE",
-        Keyword.Type:                   "#0F6E68",          # deep teal, readable at small sizes
+        Keyword.Type:                   "bold #0550AE",     # deep blue, distinct from STL types
 
         # ── Operators & Punctuation ─────────────────────────────────────
         Operator:                       "#B31D28",          # brick red, less shouty than pure red
         Operator.Word:                  "bold #0550AE",
         Punctuation:                    "#3A3D42",
         Punctuation.Marker:             "#3A3D42",
+        Token.Punctuation.Bracket0:     "#B86A00",          # Gold/Bronze (highly distinct)
+        Token.Punctuation.Bracket1:     "#990099",          # Strong Magenta/Purple
+        Token.Punctuation.Bracket2:     "#0066CC",          # Vivid Blue
 
         # ── Names ───────────────────────────────────────────────────────
         Name:                           "#242A2E",
@@ -72,9 +101,9 @@ class CpModernLightStyle(Style):
         Name.Decorator:                 "#9A2FBF",
         Name.Entity:                    "#7A5A0E",
         Name.Exception:                 "bold #8A2A17",
-        Name.Function:                  "#7A5A0E",          # deep gold-brown (function calls)
-        Name.Function.Magic:            "italic #7A5A0E",
-        Name.Label:                     "#7A5A0E",
+        Name.Function:                  "#8B5A00",          # deep gold (function calls)
+        Name.Function.Magic:            "italic #8B5A00",
+        Name.Label:                     "#8B5A00",
         Name.Namespace:                 "#0F6E68",
         Name.Property:                  "#0B4A9E",
         Name.Tag:                       "bold #0550AE",
@@ -85,16 +114,16 @@ class CpModernLightStyle(Style):
         Name.Variable.Magic:            "italic #0B4A9E",
 
         # ── Literals ────────────────────────────────────────────────────
-        String:                         "#8A2A17",          # warm brick-brown, calmer than #A31515
+        String:                         "#A31515",          # distinct dark red (standard VS Code)
         String.Affix:                   "#0550AE",
-        String.Char:                    "#8A2A17",
+        String.Char:                    "#A31515",
         String.Doc:                     "italic #3E7A3E",
-        String.Double:                  "#8A2A17",
+        String.Double:                  "#A31515",
         String.Escape:                  "bold #B34700",
-        String.Heredoc:                 "#8A2A17",
+        String.Heredoc:                 "#A31515",
         String.Interpol:                "#0550AE",
         String.Regex:                   "#8A1F4E",
-        String.Single:                  "#8A2A17",
+        String.Single:                  "#A31515",
         String.Symbol:                  "#0550AE",
 
         Number:                         "#116329",          # deep, legible green

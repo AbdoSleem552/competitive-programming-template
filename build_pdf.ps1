@@ -3,10 +3,44 @@
 # modifies the .cpp files to fix the empty-line indent guides, builds the PDF,
 # and copies the final PDF back to the root folder.
 # This prevents modifying your tracked .cpp files.
+#
+# USAGE:
+#   .\build_pdf.ps1                          # build with current theme
+#   .\build_pdf.ps1 -Theme modern_light      # build with a specific theme
+#   .\build_pdf.ps1 -Theme list              # show available themes
+#
+# AVAILABLE THEMES:
+#   modern_light, github_light, solarized_light,
+#   one_dark_pro, monokai, vscode_dark_modern
 
-param([string]$RootDir = $PSScriptRoot)
+param(
+    [string]$RootDir = $PSScriptRoot,
+    [string]$Theme = ""
+)
 
 $TempDir = Join-Path $RootDir ".temp_build"
+$ThemesDir = Join-Path $RootDir "themes"
+
+# ── Theme validation ────────────────────────────────────────────────
+$availableThemes = (Get-ChildItem "$ThemesDir\*.tex" | ForEach-Object { $_.BaseName })
+
+if ($Theme -eq "list") {
+    Write-Host "`nAvailable themes:" -ForegroundColor Yellow
+    foreach ($t in $availableThemes) {
+        # Read the first line comment for a description
+        $desc = (Get-Content "$ThemesDir\$t.tex" -Head 1) -replace '^%\s*themes/\S+\s*—?\s*', ''
+        Write-Host "  • $t" -ForegroundColor Cyan -NoNewline
+        if ($desc) { Write-Host "  $desc" -ForegroundColor DarkGray } else { Write-Host "" }
+    }
+    Write-Host ""
+    return
+}
+
+if ($Theme -and $Theme -notin $availableThemes) {
+    Write-Host "Error: Unknown theme '$Theme'." -ForegroundColor Red
+    Write-Host "Available themes: $($availableThemes -join ', ')" -ForegroundColor Yellow
+    return
+}
 
 Write-Host "1. Copying project to $TempDir..." -ForegroundColor Cyan
 # Create temp dir if not exists
@@ -24,6 +58,23 @@ $roboArgs = @(
 )
 & robocopy $roboArgs | Out-Null
 # robocopy exit codes: 0-7 are success statuses. We ignore the output.
+
+# ── Apply theme override (patches the temp copy only) ───────────────
+if ($Theme) {
+    $cppFmt = Join-Path $TempDir "cpp_format.tex"
+    $content = [System.IO.File]::ReadAllText($cppFmt)
+    $content = $content -replace '\\input\{themes/[^}]+\}', "\input{themes/$Theme}"
+    [System.IO.File]::WriteAllText($cppFmt, $content)
+    Write-Host "   Theme: $Theme" -ForegroundColor Magenta
+} else {
+    # Show which theme is currently set in cpp_format.tex
+    $cppFmt = Join-Path $TempDir "cpp_format.tex"
+    $match = Select-String -Path $cppFmt -Pattern '\\input\{themes/([^}]+)\}'
+    if ($match) {
+        $currentTheme = $match.Matches[0].Groups[1].Value
+        Write-Host "   Theme: $currentTheme (default)" -ForegroundColor DarkMagenta
+    }
+}
 
 function Get-IndentLevel {
     param([string]$Line)

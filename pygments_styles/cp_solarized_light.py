@@ -26,18 +26,21 @@ class CpSolarizedLightStyle(Style):
 
         # ── Keywords ────────────────────────────────────────────────────
         Keyword:                   "bold #859900",         # green — control flow
-        Keyword.Type:              "#B58900",              # yellow — types
+        Keyword.Type: "bold #859900",              # yellow — types
         Keyword.Constant:          "bold #268BD2",         # blue — constants
 
         # ── Operators & Punctuation ─────────────────────────────────────
         Operator:                  "#657B83",
         Operator.Word:             "bold #859900",
-        Punctuation:               "#586E75",              # base01
+        Punctuation:               "#586E75",
+        Token.Punctuation.Bracket0:     "#FFD700",
+        Token.Punctuation.Bracket1:     "#DA70D6",
+        Token.Punctuation.Bracket2:     "#179FFF",              # base01
 
         # ── Names ───────────────────────────────────────────────────────
         Name:                      "#657B83",
         Name.Function:             "#268BD2",              # blue — functions
-        Name.Class:                "bold #B58900",         # bold yellow — classes
+        Name.Class: "#B58900",         # bold yellow — classes
         Name.Namespace:            "#6C71C4",              # violet — namespaces
         Name.Builtin:              "#268BD2",              # blue — builtins
         Name.Decorator:            "#CB4B16",
