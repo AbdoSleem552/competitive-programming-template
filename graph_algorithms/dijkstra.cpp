@@ -11,6 +11,8 @@ vector<ll> dijkstra(int start) {
         ll cost = cur.first;
         int node = cur.second;
 
+        if (dist[node] < cost) continue;
+
         for (auto edge : adj[node]) {
             int nextNode = edge.first;
             ll nextCost = cost + edge.second;
@@ -21,4 +23,5 @@ vector<ll> dijkstra(int start) {
             }
         }
     }
+    return dist;
 }

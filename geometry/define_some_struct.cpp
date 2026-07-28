@@ -27,6 +27,7 @@ struct Line {
     }
     Line(double A, double B, double C) : A(A), B(B), C(C) {}
 };
+
 struct Circle {
     Point center;
     double r;
