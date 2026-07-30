@@ -167,6 +167,12 @@ $sw.Restart()
 $p2Time = $sw.Elapsed.TotalSeconds
 Write-Host "   Pass 2 took $($p2Time.ToString('0.0'))s" -ForegroundColor DarkCyan
 
+Write-Host "3. Building PDF with pdflatex (Pass 3 - Final TOC resolution)..." -ForegroundColor Cyan
+$sw.Restart()
+& pdflatex -shell-escape -interaction=nonstopmode template.tex 2>$null | Out-Null
+$p3Time = $sw.Elapsed.TotalSeconds
+Write-Host "   Pass 3 took $($p3Time.ToString('0.0'))s" -ForegroundColor DarkCyan
+
 # Clean up env vars so they don't leak into the parent shell session
 Remove-Item Env:TEXSYSTEM -ErrorAction SilentlyContinue
 Remove-Item Env:TEXMF_OUTPUT_DIRECTORY -ErrorAction SilentlyContinue

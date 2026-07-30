@@ -1,30 +1,43 @@
-struct grundy {
-    private:
+struct GrundyGame {
+private:
     int prefix = -1, cycle = -1;
     int size;
     vector<int> Grundy;
 
-    void computeGrundy(vector<int>&moves) {
+    void computeGrundy(const vector<int>& moves) {
+        vector<int> seen(moves.size() + 2, -1);
+        
         for (int i = 0; i < size; i++) {
-            set<int> next;
             for (int m : moves) {
-                if (i >= m)
-                    next.insert(Grundy[i - m]);
+                if (i >= m) {
+                    int g = Grundy[i - m];
+                    if (g < seen.size()) {
+                        seen[g] = i; 
+                    }
+                }
             }
             int g = 0;
-            while (next.count(g)) g++;
+            while (g < seen.size() && seen[g] == i) g++;
             Grundy[i] = g;
         }
     }
+
     void find_cycle() {
-        static bool done = false;
-        if (done) return;
-        done = true;
-        for (int len = 2; len <= size; len++) {
-            for (int start = 2; start < size - len; start++) {
+        if (cycle != -1) return; 
+
+        // CRITICAL FIX: We must require the pattern to successfully repeat 
+        // for a large number of elements to avoid false positives.
+        // Verifying over at least 1/3rd of the array is extremely safe.
+        int required_matches = size / 3; 
+
+        for (int len = 1; len <= size / 2; len++) {
+            // We restrict 'start' so that the verification loop (start+len to size)
+            // is FORCED to check at least 'required_matches' elements.
+            for (int start = 0; start <= size - len - required_matches; start++) {
                 bool found = true;
-                for (int i = 0; i < len; i++) {
-                    if (Grundy[start + i] != Grundy[start + len + i]) {
+                
+                for (int i = start + len; i < size; i++) {
+                    if (Grundy[i] != Grundy[i - len]) {
                         found = false;
                         break;
                     }
@@ -37,16 +50,27 @@ struct grundy {
             }
         }
     }
-    public:
-    grundy(int max, vector<int>moves) {
-        size = max;
-        Grundy.resize(max);
+
+public:
+    GrundyGame(int limit, const vector<int>& moves) {
+        size = limit;
+        Grundy.resize(size);
         computeGrundy(moves);
-    }
-    int compute(ll val) {
-        if (val < prefix + cycle) return Grundy[val];
         find_cycle();
-        return Grundy[prefix + (val - prefix) % cycle];
     }
 
+    int compute(ll val) {
+        if (val < size) return Grundy[val];
+        assert(cycle != -1 && "Cycle not found! Increase the limit.");
+        return Grundy[prefix + (val - prefix) % cycle];
+    }
+    
+    // Helper to print cycle info for debugging
+    void debug_info() {
+        if (cycle != -1) {
+            cout << "Found pattern! Prefix length: " << prefix << ", Cycle length: " << cycle << "\n";
+        } else {
+            cout << "No cycle found within limit " << size << "\n";
+        }
+    }
 };

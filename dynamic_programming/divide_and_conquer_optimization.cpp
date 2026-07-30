@@ -1,7 +1,7 @@
 // dp_cur[i] = min_{k < i} (dp_prev[k] + C(k, i))
 // cost(l, r) is the cost function, must satisfy quadrangle inequality
 // C(a, c) + C(b, d) <= C(a, d) + C(b, c) for a <= b <= c <= d
-
+// Time O(N * M * log M)
 class DP_DAC {
 private:
     vector<vector<int64_t>> dp;

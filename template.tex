@@ -53,10 +53,13 @@
 \renewcommand{\headrule}{\hbox to\headwidth{\color{framecolor}\leaders\hrule height \headrulewidth\hfill}}
 
 % TOC Tweaks
+% \setcounter{tocdepth}{2} % Hide subsubsections (like Usage example) from the TOC
 \setlength{\cftbeforesecskip}{0.8em}
 \setlength{\cftbeforesubsecskip}{0.2em}
 \setlength{\cftsecindent}{0pt}
 \setlength{\cftsubsecindent}{15pt}
+% \setlength{\cftsecnumwidth}{2em} % Give more space for double-digit section numbers
+% \setlength{\cftsubsecnumwidth}{3em} % Give more space for double-digit subsection numbers
 \renewcommand{\cftsecleader}{\color{framecolor}\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsecpagefont}{\color{textbasestyle}}
 \renewcommand{\cftsubsecpagefont}{\color{textbasestyle}}
@@ -222,6 +225,12 @@
 \subsection{DSU on Trees (Sack)}
 \lstinputlisting{trees/dsu_on_trees.cpp}
 
+\subsection{Unrooted Tree Isomorphism (Tree Hashing)}
+\lstinputlisting{trees/tree_isomorphism.cpp}
+
+\subsection{Rooted Tree Isomorphism (Tree Hashing)}
+\lstinputlisting{trees/rooted_tree_isomorphism.cpp}
+
 \section{Data Structures}
 
 \subsection{DSU}
@@ -272,6 +281,11 @@
 \subsection{ImplicitTreap (range queries + support remove elements)}
 \lstinputlisting{data_structures/implicittreap_range_queries_support_remove_elements.cpp}
 
+\subsection{Wavelet Tree}
+\lstinputlisting{data_structures/wavelet_tree.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/wavelet_tree_usage_example.cpp}
+
 \subsection{Persistent Segment Tree}
 \lstinputlisting{data_structures/persistent_segment_tree.cpp}
 
@@ -284,6 +298,19 @@
 \subsection{Median Finder (Two heaps)}
 \lstinputlisting{data_structures/median_finder.cpp}
 
+\subsection{Li-Chao Tree (Convex Hull Trick)}
+\lstinputlisting{data_structures/li_chao_tree.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/li_chao_tree_usage_example.cpp}
+
+
+\subsection{Link-Cut Tree}
+\lstinputlisting{data_structures/link_cut_tree.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/link_cut_tree_usage_example.cpp}
+
+\subsection{Custom Hash for Unordered Map/Set}
+\lstinputlisting{data_structures/custom_hash.cpp}
 
 \section{Range queries}
 
@@ -292,6 +319,16 @@
 
 \subsection{Mo}
 \lstinputlisting{range_queries/mo.cpp}
+
+\subsection{Mo with Updates (3D Mo)}
+\lstinputlisting{range_queries/mos_updates.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{range_queries/mos_updates_usage_example.cpp}
+
+\subsection{Mo on Trees}
+\lstinputlisting{range_queries/mos_on_trees.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{range_queries/mos_on_trees_usage_example.cpp}
 
 \subsection{Sqrt Decomposition}
 \lstinputlisting{range_queries/sqrt_decomposition.cpp}
@@ -411,6 +448,46 @@
 \subsection{Cyclic Median}
 \lstinputlisting{tricks/cyclic_median.cpp}
 
+\subsection{Get K-th Permutation}
+\lstinputlisting{tricks/get_kth_permutation.cpp}
+
+\subsection{Get K-th Permutation (Optimized - PBDS) for hudge K}
+\lstinputlisting{tricks/get_kth_permutation_optimized.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{tricks/get_kth_permutation_optimized_usage_example.cpp}
+
+\subsection{Get Permutation Rank (PBDS)}
+\lstinputlisting{tricks/get_permutation_rank.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{tricks/get_permutation_rank_usage_example.cpp}
+
+\subsection{Get Next M Permutation (Lehmer Code)}
+\lstinputlisting{tricks/get_next_m_permutation.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{tricks/get_next_m_permutation_usage_example.cpp}
+
+\subsection{Sum of Remainders $\sum_{i=1}^n (n \bmod i)$}
+
+\[
+\sum_{i=1}^{N} (N \bmod i) = \sum_{i=1}^{N} \left( N - i \cdot \left\lfloor \frac{N}{i} \right\rfloor \right) = N^2 - \sum_{i=1}^{N} i \cdot \left\lfloor \frac{N}{i} \right\rfloor
+\]
+
+\textbf{How the trick solves it:} \\
+We need to calculate $\sum i \cdot \lfloor \frac{N}{i} \rfloor$. Inside a block from $L$ to $R$, the value $\lfloor \frac{N}{i} \rfloor$ is a constant $V$. So, for that block, we just need to calculate:
+\[
+V \cdot \sum_{i=L}^{R} i
+\]
+
+\lstinputlisting{tricks/sum_of_remainders.cpp}
+
+\subsection{Total Divisors $\sum_{i=1}^n d(i) = \sum_{i=1}^n \lfloor \frac{n}{i} \rfloor$}
+\lstinputlisting{tricks/total_divisors.cpp}
+
+\subsection{GCC Pragma Optimizations}
+\lstinputlisting{tricks/pragma_optimizations.cpp}
+
+
+
 
 
 
@@ -476,7 +553,11 @@
 \subsection{Stars and Bars}
 \lstinputlisting{combinatorics/stars_and_bars.cpp}
 
+
 \section{Math}
+
+\subsection{Floor Sum (Blocks \& AtCoder Library)}
+\lstinputlisting{math/floor_sum.cpp}
 
 \subsection{Basis Vector}
 \lstinputlisting{math/basis_vector.cpp}
@@ -668,6 +749,27 @@
 
 \subsection{Divide and Conquer Optimization}
 \lstinputlisting{dynamic_programming/divide_and_conquer_optimization.cpp}
+\subsubsection{Usage example (Make It M / Codeforces 868F)}
+
+\textbf{Problem Statement:} \\
+You are given an array $A$ of $N$ elements. You need to divide the array into exactly $K$ contiguous segments. 
+The cost of a segment is defined as the number of pairs $(i, j)$ such that $i < j$ and $A[i] = A[j]$ within that segment.
+Find the minimum possible total cost to divide the array into $K$ segments.
+
+\textbf{DP Formulation:} \\
+Let $dp[i][j]$ be the minimum cost to divide the prefix of length $j$ into $i$ segments.
+\[ dp[i][j] = \min_{k < j} \{ dp[i-1][k] + \text{cost}(k+1, j) \} \]
+Where $\text{cost}(k+1, j)$ is the number of identical pairs in $A[k+1 \dots j]$.
+
+\textbf{Checking conditions for Divide and Conquer DP:}
+\begin{itemize}
+    \item \textbf{Quadrangle Inequality:} $\text{cost}(a, c) + \text{cost}(b, d) \le \text{cost}(a, d) + \text{cost}(b, c)$ for $a \le b \le c \le d$. 
+    For counting identical pairs, expanding the range by adding elements to both ends grows superlinearly, meaning the cross-terms satisfy the inequality.
+    \item \textbf{Sliding Window Cost:} We can maintain the cost of the interval using a frequency array and sliding window (Mo's like transitions) in $\mathcal{O}(1)$ per move.
+\end{itemize}
+Using Divide and Conquer DP, we can optimize the $\mathcal{O}(K \cdot N^2)$ DP to $\mathcal{O}(K \cdot N \log N)$!
+
+\lstinputlisting{dynamic_programming/divide_and_conquer_optimization_usage_example.cpp}
 
 \subsection{SOS DP (Zeta / Möbius Transforms on Submasks and Supermasks)}
 \lstinputlisting{dynamic_programming/sos_dp_zeta_m_bius_transforms_on_submasks_and_supermasks.cpp}
@@ -677,6 +779,60 @@
 
 \subsection{Bitset DP + Binary Splitting (Subset Sum)}
 \lstinputlisting{dynamic_programming/bitset_with_binary_splitting.cpp}
+\subsection{Alien's Trick (WQS Binary Search)}
+\lstinputlisting{dynamic_programming/aliens_trick.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{dynamic_programming/aliens_trick_usage_example.cpp}
+\subsection{Deque-Based Convex Hull Trick (CHT)}
+\lstinputlisting{dynamic_programming/convex_hull_trick.cpp}
+\subsubsection{Usage example (Frog 3)}
+
+\textbf{Problem Statement:} \\
+There are $N$ stones, the $i$-th stone has height $h_i$ ($h_1 < h_2 < \dots < h_n$).
+A frog can jump from stone $i$ to stone $j$ ($i < j$).
+The cost to jump from $i$ to $j$ is $(h_j - h_i)^2 + C$.
+Find the minimum cost to reach stone $N$ starting from stone 1.
+
+\textbf{DP Formulation:} \\
+\[ dp[i] = \min_{j < i} \{ dp[j] + (h_i - h_j)^2 + C \} \]
+\[ dp[i] = \min_{j < i} \{ dp[j] + h_i^2 - 2h_i h_j + h_j^2 + C \} \]
+\[ dp[i] = h_i^2 + C + \min_{j < i} \{ (-2h_j) \cdot h_i + (dp[j] + h_j^2) \} \]
+
+\textbf{Line Equation:} $y = mx + c$ \\
+Here: $x = h_i$, $m = -2 h_j$, $c = dp[j] + h_j^2$
+
+\textbf{Checking conditions for Deque CHT:}
+\begin{itemize}
+    \item \textbf{Queries (x):} $h_i$ is strictly increasing. (Condition MET)
+    \item \textbf{Slopes (m):} $-2 h_j$ is strictly decreasing since $h_j$ is increasing. (Condition MET)
+\end{itemize}
+Since both conditions are met, standard Deque CHT is perfect!
+
+\lstinputlisting{dynamic_programming/convex_hull_trick_usage_example.cpp}
+
+\subsection{Knuth Optimization}
+\lstinputlisting{dynamic_programming/knuth_optimization.cpp}
+\subsubsection{Usage example (Optimal Stone Merge / Slimes)}
+
+\textbf{Problem Statement:} \\
+There are $N$ slimes in a row. The $i$-th slime has size $a_i$.
+You want to combine all slimes into one.
+In each step, you can combine two adjacent slimes into a new slime. The cost of this operation is the sum of the sizes of the two slimes being combined.
+Find the minimum total cost to combine all slimes into one.
+
+\textbf{DP Formulation:} \\
+Let $dp[i][j]$ be the minimum cost to combine slimes from index $i$ to $j$.
+\[ dp[i][j] = \min_{i \le k < j} \{ dp[i][k] + dp[k+1][j] \} + \text{cost}(i, j) \]
+Where $\text{cost}(i, j) = \sum_{x=i}^{j} a_x$ (the sum of sizes in the range $[i, j]$).
+
+\textbf{Checking conditions for Knuth Optimization:}
+\begin{itemize}
+    \item \textbf{Quadrangle Inequality:} $\text{cost}(a, c) + \text{cost}(b, d) \le \text{cost}(a, d) + \text{cost}(b, c)$ for $a \le b \le c \le d$. Here, it satisfies equality, so it holds.
+    \item \textbf{Monotonicity:} $\text{cost}(b, c) \le \text{cost}(a, d)$ for $a \le b \le c \le d$. Since all sizes are non-negative, a subsegment sum is always $\le$ a larger segment sum containing it.
+\end{itemize}
+Since the conditions are met, we can optimize the $\mathcal{O}(N^3)$ DP to $\mathcal{O}(N^2)$ using Knuth Optimization!
+
+\lstinputlisting{dynamic_programming/knuth_optimization_usage_example.cpp}
 
 \section{Game Theory}
 \subsection{Grundy with fixed moves}
@@ -838,6 +994,9 @@ F_{n\bmod\pi(m)}\bmod m
 \]
 
 \lstinputlisting{fibonacci_tricks/pisano_period.cpp}
+
+\subsubsection{Fast Pisano Period for Prime}
+\lstinputlisting{fibonacci_tricks/get_pisano_prime.cpp}
 
 % ----------------------------------------------------
 

@@ -2,6 +2,7 @@ const int N = 1e5 + 9;
 struct aho_corasick_static {
     int cnt[N], link[N], psz;
     map<char, int> to[N];
+    // int to[N][26];  // you can optimize it use array insted of map
 
     void clear() {
         for(int i = 0; i < psz; i++)
