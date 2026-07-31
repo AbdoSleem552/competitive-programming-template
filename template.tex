@@ -133,6 +133,23 @@
 \subsubsection{Usage example}
 \lstinputlisting{string_algorithms/suffix_automaton_usage_example.cpp}
 
+\subsection{Palindromic Tree (Eertree)}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} $\mathcal{O}(N)$ for small alphabets (like English letters) because each node has an array of size 26.
+    \item \textbf{Usage:} Powerful data structure specifically designed for palindrome problems.
+\end{itemize}
+\lstinputlisting{string_algorithms/palindromic_tree.cpp}
+\subsubsection{Usage example}
+
+\textbf{Important Use Cases:}
+\begin{itemize}
+    \item \textbf{Distinct Palindrome Count:} The total number of unique palindromic substrings is exactly \texttt{sz - 2} (subtracting the two dummy roots).
+    \item \textbf{Occurrence Count:} Calling \texttt{count\_occurrences()} propagates the frequency of each palindrome down the suffix links, allowing you to answer "how many times does this palindrome appear?" in $\mathcal{O}(1)$.
+\end{itemize}
+
+\lstinputlisting{string_algorithms/palindromic_tree_usage_example.cpp}
+
 \subsection{Aho-Corasick automaton}
 \lstinputlisting{string_algorithms/aho_corasick_automaton.cpp}
 \subsubsection{Usage example}
@@ -171,14 +188,55 @@
 \subsection{Floyd}
 \lstinputlisting{graph_algorithms/floyd.cpp}
 
+\subsection{Dinic Max Flow}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{General Graph:} $\mathcal{O}(V^2 E)$. Extremely fast in practice. Works for $V \le 10^4, E \le 10^5$.
+    \item \textbf{Bipartite Matching (Unit Capacity):} $\mathcal{O}(E \sqrt{V})$. Works for $V, E \le 2 \cdot 10^5$.
+\end{itemize}
+\lstinputlisting{graph_algorithms/dinic_max_flow.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{graph_algorithms/dinic_max_flow_usage_example.cpp}
+
+\subsection{Min Cost Max Flow (SPFA)}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} $\mathcal{O}(F \cdot V \cdot E)$ where $F$ is the maximum flow.
+    \item \textbf{Usage:} Works for $V, E \le 2000$. Negative costs are allowed, but no negative weight cycles!
+\end{itemize}
+\lstinputlisting{graph_algorithms/mcmf.cpp}
+\subsubsection{Usage example (Assignment Problem)}
+\lstinputlisting{graph_algorithms/mcmf_usage_example.cpp}
+
 \subsection{Hopcroft-Karp (Bipartite Matching)}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} $\mathcal{O}(E \sqrt{V})$.
+    \item \textbf{Usage:} Fastest for unweighted Maximum Bipartite Matching. Works easily for $V, E \le 5 \cdot 10^5$.
+\end{itemize}
 \lstinputlisting{graph_algorithms/hopcroft_karp.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{graph_algorithms/hopcroft_karp_usage_example.cpp}
 
 \subsection{Randomized Matching (General Graph)}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} $\mathcal{O}(V^3)$ (Tutte matrix + Gaussian Elimination).
+    \item \textbf{Usage:} For matching on general (non-bipartite) graphs. Works for $V \le 500$.
+\end{itemize}
 \lstinputlisting{graph_algorithms/randomized_matching.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{graph_algorithms/randomized_matching_usage_example.cpp}
 
 \subsection{Randomized Max Cost Matching (General Graph)}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} $\mathcal{O}(V^3)$ (Randomized algebra).
+    \item \textbf{Usage:} Max cost matching on general graphs. Works for $V \le 500$.
+\end{itemize}
 \lstinputlisting{graph_algorithms/randomized_max_cost_matching.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{graph_algorithms/randomized_max_cost_matching_usage_example.cpp}
 
 \subsection{SCC Kosaraju}
 \lstinputlisting{graph_algorithms/scc_kosaraju.cpp}
@@ -547,10 +605,70 @@ V \cdot \sum_{i=L}^{R} i
 \subsubsection{Usage example}
 \lstinputlisting{combinatorics/lucas_theorem_usage_example.cpp}
 
-\subsection{Mobius Function (M(n))}
+\subsection{Mobius Function ($\mu(n)$)}
+
+The M\"obius function, denoted as $\mu(n)$, has the following properties:
+\begin{itemize}
+    \item $\mu(n) = 1$ if $n$ is a square-free positive integer with an \textbf{even} number of prime factors.
+    \item $\mu(n) = -1$ if $n$ is a square-free positive integer with an \textbf{odd} number of prime factors.
+    \item $\mu(n) = 0$ if $n$ has a squared prime factor.
+\end{itemize}
+
+It is widely used in \textbf{M\"obius Inversion}, which states that for two arithmetic functions $f$ and $g$:
+\[ g(n) = \sum_{d|n} f(d) \iff f(n) = \sum_{d|n} \mu(d) g\left(\frac{n}{d}\right) \]
+It is also useful for calculating sums over coprime pairs using the identity:
+\[ \sum_{d|\gcd(i, j)} \mu(d) = \begin{cases} 1 & \text{if } \gcd(i, j) = 1 \\ 0 & \text{otherwise} \end{cases} \]
+
 \lstinputlisting{number_theory/mobius_function.cpp}
 
+\subsection{Euler's Totient Function ($\phi(n)$)}
+
+Euler's Totient Function, denoted as $\phi(n)$, counts the number of integers between $1$ and $n$ that are coprime to $n$ (i.e., $\gcd(n, k) = 1$). For example, $\phi(10) = 4$ for $\{1, 3, 7, 9\}$.
+
+In competitive programming, $\phi(n)$ is a cornerstone of Number Theory. It is heavily used in:
+\begin{itemize}
+    \item \textbf{1. Modular Multiplicative Inverse (Non-Prime Modulo):} If $\gcd(a, m) = 1$, Euler's Theorem states $a^{\phi(m)} \equiv 1 \pmod m$, which yields $a^{-1} \equiv a^{\phi(m) - 1} \pmod m$.
+    \item \textbf{2. Fast GCD Sums:} $\sum_{i=1}^n \gcd(i, n) = \sum_{d|n} d \cdot \phi\left(\frac{n}{d}\right)$. Reduces $O(N \log N)$ to $O(\sqrt{N})$.
+    \item \textbf{3. Combinatorics \& Burnside's Lemma:} Group rotations by GCD to optimize Burnside's: $\frac{1}{N} \sum_{d|N} \phi\left(\frac{N}{d}\right) \cdot C^d$.
+    \item \textbf{4. Irreducible Fractions (Farey Sequences):} The number of irreducible fractions with denominator $Y$ is exactly $\phi(Y)$.
+\end{itemize}
+
+\subsubsection{Three Phi Templates}
+\textbf{1. Single Query (Standard):} $O(\sqrt{N})$ per query. Works up to $N = 10^{14}$.
+\lstinputlisting{number_theory/phi_standard.cpp}
+
+\textbf{2. Linear Sieve (Multiple Queries):} Computes from $1$ to $N$ in strict $O(N)$. For $N$ up to $10^7$.
+\lstinputlisting{number_theory/phi_linear_sieve.cpp}
+
+\textbf{3. Du-Sieve / Dirichlet Prefix Sum:} Sum of $\phi(i)$ from $1$ to $N$ in sublinear time $O(N^{2/3})$. For $N$ up to $10^{11}$.
+\lstinputlisting{number_theory/phi_du_sieve.cpp}
+
+\subsection{Power Tower \& Extended Euler's Theorem}
+Extended Euler's Theorem handles cases where the base and modulo are \textbf{not} coprime:
+$$A^B \pmod M = \begin{cases} A^B \pmod M & \text{if } B < \phi(M) \\ A^{(B \bmod \phi(M)) + \phi(M)} \pmod M & \text{if } B \ge \phi(M) \end{cases}$$
+This allows calculating power towers $A_1^{A_2^{A_3^{\dots}}} \pmod M$ in $O(\log M)$ recursive steps, because $\phi(\phi(\dots(M)\dots))$ hits $1$ extremely fast. We implement a custom \texttt{ext\_mod} to handle the $+\phi(M)$ flag automatically.
+
+\lstinputlisting{number_theory/power_tower.cpp}
+
+\subsubsection{Usage example}
+\lstinputlisting{number_theory/power_tower_usage.cpp}
+
 \subsection{Stars and Bars}
+
+These formulas assume you have a pre-computed \texttt{nCr(n, k)} function that handles modulo arithmetic, and a global \texttt{MOD} constant. The base function assumes $x_i \ge 0$.
+
+\begin{itemize}
+    \item \textbf{1. Distribute items into bins (non-negative):} $x_1 + \dots + x_k = n$ (where $x_i \ge 0$). Math: $\binom{n + k - 1}{k - 1}$
+    \item \textbf{2. Distribute items into bins (positive):} $x_1 + \dots + x_k = n$ (where $x_i \ge 1$). Math: $\binom{n - 1}{k - 1}$
+    \item \textbf{3. Sum is at most N (non-negative):} $x_1 + \dots + x_k \le n$ (where $x_i \ge 0$). Introduce a dummy bin. Math: $\binom{n + k}{k}$
+    \item \textbf{4. Sum is at most N (positive):} $x_1 + \dots + x_k \le n$ (where $x_i \ge 1$). Dummy bin takes $\ge 0$.
+    \item \textbf{5. Strict Inequalities ($< n$):} Reduce $n$ by 1 and use $\le n$.
+    \item \textbf{6. Sum in range [L, R]:} Find answer for $\le R$ and subtract answer for $\le L - 1$.
+    \item \textbf{7. General Lower Bounds:} Pre-allocate minimum required items to each bin, then distribute normally.
+    \item \textbf{8. General Upper Bounds:} Use Principle of Inclusion-Exclusion (PIE) with bitmask to subtract violations. $O(k \cdot 2^k)$.
+    \item \textbf{9. Full Bounds:} Satisfy lower bounds first (reduces upper bounds), then use PIE.
+\end{itemize}
+
 \lstinputlisting{combinatorics/stars_and_bars.cpp}
 
 

@@ -1,5 +1,9 @@
 //maximum matching on a general graph
 //O(n * m * it) but faster
+
+// 1. DEFINE N: The maximum possible number of nodes + 1
+const int N = 1005;
+
 mt19937 rnd(chrono::steady_clock::now().time_since_epoch().count());
 struct RandomizedMatching {
     vector<int> g[N];
