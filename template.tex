@@ -128,10 +128,60 @@
 \subsection{LCP Array}
 \lstinputlisting{string_algorithms/lcp_array.cpp}
 
+\subsection{Suffix Array V2 (Feature-Rich + Sparse Table LCP)}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Build:} $\mathcal{O}(N \log N)$ suffix array + $\mathcal{O}(N)$ Kasai LCP + $\mathcal{O}(N \log N)$ sparse table. All built automatically in the constructor.
+    \item \textbf{Memory:} $\mathcal{O}(N \log N)$ for sparse table.
+    \item \textbf{Note:} Appends \texttt{'\$'} sentinel automatically. 0-based indexing on the original string.
+\end{itemize}
+
+\textbf{Built-in Functions:}
+\begin{itemize}
+    \item \texttt{get\_lcp(i, j)} -- $\mathcal{O}(1)$. LCP of two suffixes starting at positions $i$ and $j$.
+    \item \texttt{compare\_substrings(a, la, b, lb)} -- $\mathcal{O}(1)$. Compares $s[a \dots a{+}la{-}1]$ vs $s[b \dots b{+}lb{-}1]$. Returns $-1, 0, 1$.
+    \item \texttt{count\_distinct\_substrings()} -- $\mathcal{O}(N)$. Total number of distinct substrings.
+    \item \texttt{find\_pattern\_range(P)} -- $\mathcal{O}(|P| \log N)$. Returns SA range $[lo, hi]$ of all occurrences, or $\{-1,-1\}$.
+    \item \texttt{count\_pattern\_occurrences(P)} -- $\mathcal{O}(|P| \log N)$. Number of times $P$ appears.
+    \item \texttt{longest\_repeated\_substring()} -- $\mathcal{O}(N)$. Longest substring appearing $\ge 2$ times.
+\end{itemize}
+
+\lstinputlisting{string_algorithms/suffix_array_v2.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{string_algorithms/suffix_array_v2_usage_example.cpp}
+
 \subsection{Suffix Automaton}
 \lstinputlisting{string_algorithms/suffix_automaton.cpp}
 \subsubsection{Usage example}
 \lstinputlisting{string_algorithms/suffix_automaton_usage_example.cpp}
+
+\subsection{Suffix Automaton V2 (Feature-Rich + Generalized SAM)}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Build:} $\mathcal{O}(N \cdot |\Sigma|)$ where $|\Sigma| = 26$. Uses array-based transitions for speed.
+    \item \textbf{States:} At most $2N$ states. Memory: $\mathcal{O}(N \cdot |\Sigma|)$.
+    \item \textbf{Generalized SAM:} Call \texttt{reset\_last()} before each new string.
+\end{itemize}
+
+\textbf{Functions that do NOT need \texttt{build\_helpers()}:}
+\begin{itemize}
+    \item \texttt{get\_lcs(T)} -- $\mathcal{O}(|T|)$. Longest Common Substring. Only traverses \texttt{next} and \texttt{link}.
+    \item \texttt{get\_first\_occurrence(P)} -- $\mathcal{O}(|P|)$. \texttt{first\_pos} is set during \texttt{extend()}.
+    \item \texttt{get\_shortest\_non\_appearing()} -- $\mathcal{O}(N \cdot |\Sigma|)$. BFS on the \texttt{next} array.
+    \item \texttt{get\_smallest\_cyclic\_shift(n)} -- $\mathcal{O}(n \cdot |\Sigma|)$. Greedily follows smallest character. Build SAM with $S+S$.
+\end{itemize}
+
+\textbf{Functions that NEED \texttt{build\_helpers()} (call once after all inserts):}
+\begin{itemize}
+    \item \texttt{get\_occurrence\_count(P)} -- $\mathcal{O}(|P|)$. Needs \texttt{cnt} propagated through suffix link tree.
+    \item \texttt{get\_all\_occurrences(P)} -- $\mathcal{O}(|P| + \text{occ})$. Needs \texttt{link\_tree} adjacency list for DFS.
+    \item \texttt{get\_longest\_repeating\_substring(k)} -- $\mathcal{O}(N)$. Relies on \texttt{cnt} values.
+    \item \texttt{get\_kth\_substring(k)} -- $\mathcal{O}(|\text{ans}| \cdot |\Sigma|)$. Needs \texttt{paths} DP array for counting distinct substrings.
+\end{itemize}
+
+\lstinputlisting{string_algorithms/suffix_automaton_v2.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{string_algorithms/suffix_automaton_v2_usage_example.cpp}
 
 \subsection{Palindromic Tree (Eertree)}
 \textbf{Complexity \& Constraints:}
@@ -577,6 +627,9 @@ V \cdot \sum_{i=L}^{R} i
 \subsection{Prime factorizations + SPF}
 \lstinputlisting{number_theory/prime_factorizations_spf.cpp}
 
+\subsection{Get Divisors from Prime Factorization up to 1e9}
+\lstinputlisting{number_theory/divisors_from_factorization.cpp}
+
 \subsection{Prime factorization (Big numbers)}
 \lstinputlisting{number_theory/prime_factorization_big_numbers.cpp}
 \subsubsection{Usage example}
@@ -592,6 +645,37 @@ V \cdot \sum_{i=L}^{R} i
 
 \subsection{Check Primitive Root}
 \lstinputlisting{number_theory/check_primitive_root.cpp}
+
+\subsection{Baby Step Giant Step (BSGS)}
+
+Solves the \textbf{Discrete Logarithm Problem}: given $a$, $b$, $m$, find the smallest non-negative $x$ such that:
+\[ a^x \equiv b \pmod{m} \]
+
+\textbf{The Core Trick:} Write $x = i \cdot S - j$ where $S = \lceil\sqrt{m}\rceil$, $1 \le i \le S$, $0 \le j < S$. Then:
+\[ a^{iS} \equiv b \cdot a^j \pmod{m} \]
+Precompute all RHS values (\textbf{baby steps}), then check each LHS value (\textbf{giant steps}) via hash map lookup.
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Standard BSGS:} $\mathcal{O}(\sqrt{m})$ time and space. Requires $\gcd(a, m) = 1$.
+    \item \textbf{Extended BSGS:} $\mathcal{O}(\sqrt{m} \cdot \log m)$. No coprimality requirement. Extracts common factors first.
+\end{itemize}
+
+\textbf{When to Use:}
+\begin{itemize}
+    \item ``Find the smallest $x$ such that $a^x \equiv b \pmod{m}$'' (direct discrete log).
+    \item Finding the \textbf{order} of an element modulo $m$ (use with primitive root).
+    \item Problems involving cyclic groups or modular exponentiation inversions.
+\end{itemize}
+
+\textbf{When NOT to Use:}
+\begin{itemize}
+    \item If $m$ is small enough for brute force ($m \le 10^6$), just iterate.
+    \item If the problem only needs $a^x \bmod m$ (forward direction), use fast exponentiation instead.
+    \item If $m$ is composite and you need \textbf{all} solutions, BSGS gives only the smallest.
+\end{itemize}
+
+\lstinputlisting{number_theory/bsgs.cpp}
 
 \section{Combinatorics}
 \subsection{nCr \& nPr}
