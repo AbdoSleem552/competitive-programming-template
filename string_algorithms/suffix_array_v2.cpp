@@ -7,6 +7,9 @@ struct SuffixArray {
     vector<vector<int>> sparse;
     vector<int> lg;
 
+    vector<vector<int>> sparse_sa;       // For Range Min (First Occurrence)
+    vector<vector<int>> sparse_sa_max;   // For Range Max (Last Occurrence)
+
     SuffixArray(const string& text) : s(text + "$"), n(text.size() + 1) {
         build_sa();
         build_lcp();
@@ -73,15 +76,30 @@ struct SuffixArray {
 
         int LOG = lg[n] + 1;
         sparse.assign(LOG, vector<int>(n));
+        sparse_sa.assign(LOG, vector<int>(n));
+        sparse_sa_max.assign(LOG, vector<int>(n));
+
         sparse[0] = lcp;
-        for (int j = 1; j < LOG; j++)
-            for (int i = 0; i + (1 << j) <= n; i++)
+        sparse_sa[0] = sa;
+        sparse_sa_max[0] = sa;
+
+        for (int j = 1; j < LOG; j++) {
+            for (int i = 0; i + (1 << j) <= n; i++) {
                 sparse[j][i] = min(sparse[j-1][i], sparse[j-1][i + (1 << (j-1))]);
+                sparse_sa[j][i] = min(sparse_sa[j-1][i], sparse_sa[j-1][i + (1 << (j-1))]);
+                sparse_sa_max[j][i] = max(sparse_sa_max[j-1][i], sparse_sa_max[j-1][i + (1 << (j-1))]);
+            }
+        }
     }
 
     int query_min(int l, int r) {
         int k = lg[r - l + 1];
         return min(sparse[k][l], sparse[k][r - (1 << k) + 1]);
+    }
+
+    int query_sa_max(int l, int r) {
+        int k = lg[r - l + 1];
+        return max(sparse_sa_max[k][l], sparse_sa_max[k][r - (1 << k) + 1]);
     }
 
     // =========================================================
@@ -169,5 +187,82 @@ struct SuffixArray {
             }
         }
         return best == 0 ? "" : s.substr(idx, best);
+    }
+
+    int query_sa_min(int l, int r) {
+        int k = lg[r - l + 1];
+        return min(sparse_sa[k][l], sparse_sa[k][r - (1 << k) + 1]);
+    }
+
+    pair<int, int> get_sa_range(int l, int r) {
+        int len = r - l + 1;
+        int rank_pos = rnk[l];
+        
+        int left_bound = rank_pos;
+        int low = 1, high = rank_pos - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (query_min(mid + 1, rank_pos) >= len) {
+                left_bound = mid;
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        
+        int right_bound = rank_pos;
+        low = rank_pos + 1, high = n - 1;
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            if (query_min(rank_pos + 1, mid) >= len) {
+                right_bound = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return {left_bound, right_bound};
+    }
+
+    // =========================================================
+    // 7. Get First Occurrence of Substring S[l..r]
+    //    O(log N) using Binary Search + RMQ
+    // =========================================================
+    int get_first_occurrence(int l, int r) {
+        auto [left, right] = get_sa_range(l, r);
+        return query_sa_min(left, right);
+    }
+
+    // =========================================================
+    // 8. Get Last Occurrence of Substring S[l..r]
+    //    O(log N) using Binary Search + Max RMQ
+    // =========================================================
+    int get_last_occurrence(int l, int r) {
+        auto [left, right] = get_sa_range(l, r);
+        return query_sa_max(left, right);
+    }
+
+    // =========================================================
+    // 9. Get Occurrence Count of Substring S[l..r]
+    //    O(log N)
+    // =========================================================
+    int get_occurrence_count(int l, int r) {
+        auto [left, right] = get_sa_range(l, r);
+        return right - left + 1;
+    }
+
+    // =========================================================
+    // 10. Get ALL starting positions of S[l..r]
+    //    O(log N + C) where C is the number of occurrences.
+    // =========================================================
+    vector<int> get_all_occurrences(int l, int r) {
+        auto [left, right] = get_sa_range(l, r);
+        vector<int> occs;
+        occs.reserve(right - left + 1);
+        for (int i = left; i <= right; i++) {
+            occs.push_back(sa[i]);
+        }
+        // Optional: sort(occs.begin(), occs.end()) if you need them in text order
+        return occs;
     }
 };

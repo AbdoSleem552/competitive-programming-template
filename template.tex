@@ -12,6 +12,7 @@
 \usepackage{lmodern}
 \usepackage{inconsolata}
 \usepackage{multicol}
+\usepackage{enumitem}
 \usepackage[colorlinks=true, pdfborder={0 0 0}]{hyperref}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -131,19 +132,23 @@
 \subsection{Suffix Array V2 (Feature-Rich + Sparse Table LCP)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Build:} $\mathcal{O}(N \log N)$ suffix array + $\mathcal{O}(N)$ Kasai LCP + $\mathcal{O}(N \log N)$ sparse table. All built automatically in the constructor.
-    \item \textbf{Memory:} $\mathcal{O}(N \log N)$ for sparse table.
+    \item \textbf{Build:} \cpx{O(N \log N)} suffix array + \cpx{O(N)} Kasai LCP + \cpx{O(N \log N)} sparse table. All built automatically in the constructor.
+    \item \textbf{Memory:} \cpx{O(N \log N)} for sparse table.
     \item \textbf{Note:} Appends \texttt{'\$'} sentinel automatically. 0-based indexing on the original string.
 \end{itemize}
 
 \textbf{Built-in Functions:}
 \begin{itemize}
-    \item \texttt{get\_lcp(i, j)} -- $\mathcal{O}(1)$. LCP of two suffixes starting at positions $i$ and $j$.
-    \item \texttt{compare\_substrings(a, la, b, lb)} -- $\mathcal{O}(1)$. Compares $s[a \dots a{+}la{-}1]$ vs $s[b \dots b{+}lb{-}1]$. Returns $-1, 0, 1$.
-    \item \texttt{count\_distinct\_substrings()} -- $\mathcal{O}(N)$. Total number of distinct substrings.
-    \item \texttt{find\_pattern\_range(P)} -- $\mathcal{O}(|P| \log N)$. Returns SA range $[lo, hi]$ of all occurrences, or $\{-1,-1\}$.
-    \item \texttt{count\_pattern\_occurrences(P)} -- $\mathcal{O}(|P| \log N)$. Number of times $P$ appears.
-    \item \texttt{longest\_repeated\_substring()} -- $\mathcal{O}(N)$. Longest substring appearing $\ge 2$ times.
+    \item \fn{get\_lcp(i, j)} \quad \cpx{O(1)} \quad -- LCP of two suffixes starting at positions $i$ and $j$.
+    \item \fn{compare\_substrings(a, la, b, lb)} \quad \cpx{O(1)} \quad -- Compares $s[a \dots a{+}la{-}1]$ vs $s[b \dots b{+}lb{-}1]$. Returns $-1, 0, 1$.
+    \item \fn{count\_distinct\_substrings()} \quad \cpx{O(N)} \quad -- Total number of distinct substrings.
+    \item \fn{find\_pattern\_range(P)} \quad \cpx{O(|P| \log N)} \quad -- Returns SA range $[lo, hi]$ of all occurrences, or $\{-1,-1\}$.
+    \item \fn{count\_pattern\_occurrences(P)} \quad \cpx{O(|P| \log N)} \quad -- Number of times $P$ appears.
+    \item \fn{longest\_repeated\_substring()} \quad \cpx{O(N)} \quad -- Longest substring appearing $\ge 2$ times.
+    \item \fn{get\_first\_occurrence(l, r)} \quad \cpx{O(\log N)} \quad -- Earliest start of $s[l..r]$ in the original string.
+    \item \fn{get\_last\_occurrence(l, r)} \quad \cpx{O(\log N)} \quad -- Latest start of $s[l..r]$ in the original string.
+    \item \fn{get\_occurrence\_count(l, r)} \quad \cpx{O(\log N)} \quad -- Number of times $s[l..r]$ appears.
+    \item \fn{get\_all\_occurrences(l, r)} \quad \cpx{O(\log N + C)} \quad -- Vector of all starting positions of $s[l..r]$.
 \end{itemize}
 
 \lstinputlisting{string_algorithms/suffix_array_v2.cpp}
@@ -158,26 +163,50 @@
 \subsection{Suffix Automaton V2 (Feature-Rich + Generalized SAM)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Build:} $\mathcal{O}(N \cdot |\Sigma|)$ where $|\Sigma| = 26$. Uses array-based transitions for speed.
-    \item \textbf{States:} At most $2N$ states. Memory: $\mathcal{O}(N \cdot |\Sigma|)$.
-    \item \textbf{Generalized SAM:} Call \texttt{reset\_last()} before each new string.
+    \item \textbf{Build:} \cpx{O(N·|\(\Sigma\)|)} where $|\Sigma| = 26$. Array-based transitions for speed.
+    \item \textbf{States:} At most $2N$ states. Memory: \cpx{O(N·|\(\Sigma\)|)}.
+    \item \textbf{Generalized SAM:} Call \fn{reset\_last()} before each new independent string.
 \end{itemize}
 
-\textbf{Functions that do NOT need \texttt{build\_helpers()}:}
+\textbf{Functions that do NOT need \fn{build\_helpers()}:}
 \begin{itemize}
-    \item \texttt{get\_lcs(T)} -- $\mathcal{O}(|T|)$. Longest Common Substring. Only traverses \texttt{next} and \texttt{link}.
-    \item \texttt{get\_first\_occurrence(P)} -- $\mathcal{O}(|P|)$. \texttt{first\_pos} is set during \texttt{extend()}.
-    \item \texttt{get\_shortest\_non\_appearing()} -- $\mathcal{O}(N \cdot |\Sigma|)$. BFS on the \texttt{next} array.
-    \item \texttt{get\_smallest\_cyclic\_shift(n)} -- $\mathcal{O}(n \cdot |\Sigma|)$. Greedily follows smallest character. Build SAM with $S+S$.
+    \item \fn{get\_lcs(T)} \quad \cpx{O(|T|)} \quad -- Longest Common Substring with $T$. Traverses \fn{next} and \fn{link} only.
+    \item \fn{get\_first\_occurrence(P)} \quad \cpx{O(|P|)} \quad -- Earliest 0-indexed start of $P$. \fn{first\_pos} is set during \fn{extend()}.
+    \item \fn{get\_shortest\_non\_appearing()} \quad \cpx{O(N·|\(\Sigma\)|)} \quad -- BFS on \fn{next} to find the shortest absent string.
+    \item \fn{get\_smallest\_cyclic\_shift(n)} \quad \cpx{O(n·|\(\Sigma\)|)} \quad -- Greedily follows smallest edge. Build SAM on $S+S$.
 \end{itemize}
 
-\textbf{Functions that NEED \texttt{build\_helpers()} (call once after all inserts):}
+\textbf{Functions that NEED \fn{build\_helpers()} (call once after all inserts):}
 \begin{itemize}
-    \item \texttt{get\_occurrence\_count(P)} -- $\mathcal{O}(|P|)$. Needs \texttt{cnt} propagated through suffix link tree.
-    \item \texttt{get\_all\_occurrences(P)} -- $\mathcal{O}(|P| + \text{occ})$. Needs \texttt{link\_tree} adjacency list for DFS.
-    \item \texttt{get\_longest\_repeating\_substring(k)} -- $\mathcal{O}(N)$. Relies on \texttt{cnt} values.
-    \item \texttt{get\_kth\_substring(k)} -- $\mathcal{O}(|\text{ans}| \cdot |\Sigma|)$. Needs \texttt{paths} DP array for counting distinct substrings.
+    \item \fn{get\_occurrence\_count(P)} \quad \cpx{O(|P|)} \quad -- Exact count. Needs \fn{cnt} propagated through suffix-link tree.
+    \item \fn{get\_all\_occurrences(P)} \quad \cpx{O(|P|+occ)} \quad -- All positions. DFS on \fn{link\_tree}.
+    \item \fn{get\_longest\_repeating\_substring(k)} \quad \cpx{O(N)} \quad -- Longest substring with $\ge k$ occurrences.
+    \item \fn{get\_kth\_substring(k)} \quad \cpx{O(|ans|·|\(\Sigma\)|)} \quad -- Lex $k$-th distinct substring. Needs \fn{paths} DP.
+    \item \fn{get\_distinct\_counts\_per\_frequency()} \quad \cpx{O(N)} \quad -- Returns \texttt{vector<pair<ll,ll>>} of (frequency, \#distinct) pairs. Each state $i$ holds $\fn{st}[i].\fn{len} - \fn{st}[\fn{st}[i].\fn{link}].\fn{len}$ distinct substrings all with count $\fn{st}[i].\fn{cnt}$. For \texttt{"abab"}: \{(2,3),(1,4)\}.
 \end{itemize}
+
+\textbf{Functions that NEED \fn{build\_lifting()} (independent of \fn{build\_helpers()}):} \\
+\fn{build\_lifting()} does a lazy recursive DFS on the suffix-link tree. Fills \fn{pref\_state[i]}, \fn{up[u][j]}, \fn{depth[u]} in \cpx{O(N log N)}.
+
+\textbf{Core primitive:} \fn{get\_state(l, r)} \quad \cpx{O(log N)} \quad -- Returns the canonical SAM state for $s[l..r]$ by binary-lifting from \fn{pref\_state[r]} upward. All functions below call this first. Returns $-1$ for invalid input.
+\begin{itemize}
+    \item \fn{get\_first\_occurrence(l, r)} \quad \cpx{O(log N)} \quad -- Earliest start of $s[l..r]$ via \fn{first\_pos}.
+    \item \fn{get\_occurrence\_count(l, r)} \quad \cpx{O(log N)} \quad -- Reads \fn{cnt}. \textit{Also needs \fn{build\_helpers()}.}
+    \item \fn{get\_all\_occurrences(l, r)} \quad \cpx{O(log N + occ)} \quad -- DFS on subtree. \textit{Also needs \fn{build\_helpers()}.}
+    \item \fn{are\_substrings\_equal(l1,r1,l2,r2)} \quad \cpx{O(log N)} \quad -- True iff both map to the same canonical state.
+    \item \fn{get\_lca(u, v)} \quad \cpx{O(log N)} \quad -- LCA in suffix-link tree; \fn{st[lca].len} = longest common substring length.
+    \item \fn{get\_lcs\_of\_prefixes(r1, r2)} \quad \cpx{O(log N)} \quad -- LCS length of $s[0..r_1]$ and $s[0..r_2]$ via \fn{st[lca].len}.
+    \item \fn{get\_lcs\_of\_substrings(l1,r1,l2,r2)} \quad \cpx{O(log N)} \quad -- Caps \fn{get\_lcs\_of\_prefixes} by both substring lengths.
+    \item \fn{get\_lcp(l1,r1,l2,r2)} \quad \cpx{O(log\textsuperscript{2} N)} \quad -- Binary search on length using \fn{are\_substrings\_equal}.
+    \item \fn{compare\_substrings(l1,r1,l2,r2)} \quad \cpx{O(log\textsuperscript{2} N)} \quad -- Lex compare via LCP then first differing char. Returns $-1$, $0$, $1$.
+\end{itemize}
+
+\textbf{Typical call order:}
+\begin{enumerate}
+    \item \fn{extend()} all characters.
+    \item \fn{build\_helpers()} -- for \fn{cnt}, \fn{paths}, \fn{link\_tree}. Skip if unneeded.
+    \item \fn{build\_lifting()} -- for index-based queries. Skip if unneeded.
+\end{enumerate}
 
 \lstinputlisting{string_algorithms/suffix_automaton_v2.cpp}
 \subsubsection{Usage example}
@@ -186,7 +215,7 @@
 \subsection{Palindromic Tree (Eertree)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Time Complexity:} $\mathcal{O}(N)$ for small alphabets (like English letters) because each node has an array of size 26.
+    \item \textbf{Time Complexity:} \cpx{O(N)} for small alphabets (like English letters) because each node has an array of size 26.
     \item \textbf{Usage:} Powerful data structure specifically designed for palindrome problems.
 \end{itemize}
 \lstinputlisting{string_algorithms/palindromic_tree.cpp}
@@ -194,8 +223,8 @@
 
 \textbf{Important Use Cases:}
 \begin{itemize}
-    \item \textbf{Distinct Palindrome Count:} The total number of unique palindromic substrings is exactly \texttt{sz - 2} (subtracting the two dummy roots).
-    \item \textbf{Occurrence Count:} Calling \texttt{count\_occurrences()} propagates the frequency of each palindrome down the suffix links, allowing you to answer "how many times does this palindrome appear?" in $\mathcal{O}(1)$.
+    \item \textbf{Distinct Palindrome Count:} The total number of unique palindromic substrings is exactly \fn{sz - 2} (subtracting the two dummy roots).
+    \item \textbf{Occurrence Count:} Calling \fn{count\_occurrences()} propagates the frequency of each palindrome down the suffix links, allowing you to answer "how many times does this palindrome appear?" in \cpx{O(1)}.
 \end{itemize}
 
 \lstinputlisting{string_algorithms/palindromic_tree_usage_example.cpp}
@@ -228,6 +257,56 @@
 \subsection{Bitset String Matching}
 \lstinputlisting{string_algorithms/bitset_string_matching.cpp}
 
+\subsection{Lyndon Factorization (Duval's Algorithm)}
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} \cpx{O(N)} for factoring the string.
+    \item \textbf{Space Complexity:} \cpx{O(1)} auxiliary space.
+    \item \textbf{Usage:} Factoring a string $S$ into a sequence of Lyndon words $w_1 \ge w_2 \ge \dots \ge w_k$ such that $w_1 w_2 \dots w_k = S$.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item \textbf{Lyndon Word:} A string that is strictly smaller in lexicographical order than all of its proper suffixes (e.g., \texttt{"a"}, \texttt{"b"}, \texttt{"ab"}, \texttt{"aab"}). The Chen-Fox-Lyndon theorem states this factorization is unique.
+    \item \textbf{Duval's Algorithm:} Maintains a pre-simple string (a Lyndon word followed by a number of its repetitions and a prefix of it). When the pattern breaks lexicographically, it greedily cuts off the completed Lyndon words.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item \textbf{Minimal String Rotation:} Finding the lexicographically smallest cyclic shift of a string in \cpx{O(N)}. By concatenating $S+S$ and running Duval's, the starting position of the first factor that crosses or touches index $N$ is the start of the minimal rotation.
+\end{itemize}
+
+\lstinputlisting{string_algorithms/lyndon_factorization.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{string_algorithms/lyndon_factorization_usage_example.cpp}
+
+\subsection{Main-Lorentz (Find all squares)}
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} \cpx{O(N \log N)} to find the total number of exact square occurrences (or enumerate all repetitions).
+    \item \textbf{Definition of Square:} A contiguous substring consisting of two identical halves (e.g., \texttt{"abab"}, \texttt{"nana"}).
+\end{itemize}
+
+\textbf{How it works (Divide and Conquer):}
+\begin{itemize}
+    \item \textbf{Divide:} Split the string into two halves $U$ and $V$.
+    \item \textbf{Recursion:} Recursively count squares completely inside $U$ and completely inside $V$.
+    \item \textbf{Crossing Squares:} Count squares that start in $U$ and end in $V$. This is achieved by computing the Z-function on concatenations of the prefixes/suffixes of $U$ and $V$ in linear time relative to the size of the current substring.
+\end{itemize}
+
+\textbf{Example Test Cases:}
+\begin{itemize}
+    \item \texttt{"abb"} $\rightarrow 1$ square (\texttt{"bb"}).
+    \item \texttt{"abxb"} $\rightarrow 0$ squares.
+    \item \texttt{"banana"} $\rightarrow 2$ squares (\texttt{"anan"}, \texttt{"nana"}).
+\end{itemize}
+
+\lstinputlisting{string_algorithms/main_lorentz.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{string_algorithms/main_lorentz_usage_example.cpp}
+
 \section{Graph Algorithms}
 \subsection{Dijkstra}
 \lstinputlisting{graph_algorithms/dijkstra.cpp}
@@ -241,8 +320,8 @@
 \subsection{Dinic Max Flow}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{General Graph:} $\mathcal{O}(V^2 E)$. Extremely fast in practice. Works for $V \le 10^4, E \le 10^5$.
-    \item \textbf{Bipartite Matching (Unit Capacity):} $\mathcal{O}(E \sqrt{V})$. Works for $V, E \le 2 \cdot 10^5$.
+    \item \textbf{General Graph:} \cpx{O(V^2 E)}. Extremely fast in practice. Works for $V \le 10^4, E \le 10^5$.
+    \item \textbf{Bipartite Matching (Unit Capacity):} \cpx{O(E \sqrt{V})}. Works for $V, E \le 2 \cdot 10^5$.
 \end{itemize}
 \lstinputlisting{graph_algorithms/dinic_max_flow.cpp}
 \subsubsection{Usage example}
@@ -251,7 +330,7 @@
 \subsection{Min Cost Max Flow (SPFA)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Time Complexity:} $\mathcal{O}(F \cdot V \cdot E)$ where $F$ is the maximum flow.
+    \item \textbf{Time Complexity:} \cpx{O(F \cdot V \cdot E)} where $F$ is the maximum flow.
     \item \textbf{Usage:} Works for $V, E \le 2000$. Negative costs are allowed, but no negative weight cycles!
 \end{itemize}
 \lstinputlisting{graph_algorithms/mcmf.cpp}
@@ -261,7 +340,7 @@
 \subsection{Hopcroft-Karp (Bipartite Matching)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Time Complexity:} $\mathcal{O}(E \sqrt{V})$.
+    \item \textbf{Time Complexity:} \cpx{O(E \sqrt{V})}.
     \item \textbf{Usage:} Fastest for unweighted Maximum Bipartite Matching. Works easily for $V, E \le 5 \cdot 10^5$.
 \end{itemize}
 \lstinputlisting{graph_algorithms/hopcroft_karp.cpp}
@@ -271,7 +350,7 @@
 \subsection{Randomized Matching (General Graph)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Time Complexity:} $\mathcal{O}(V^3)$ (Tutte matrix + Gaussian Elimination).
+    \item \textbf{Time Complexity:} \cpx{O(V^3)} (Tutte matrix + Gaussian Elimination).
     \item \textbf{Usage:} For matching on general (non-bipartite) graphs. Works for $V \le 500$.
 \end{itemize}
 \lstinputlisting{graph_algorithms/randomized_matching.cpp}
@@ -281,7 +360,7 @@
 \subsection{Randomized Max Cost Matching (General Graph)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Time Complexity:} $\mathcal{O}(V^3)$ (Randomized algebra).
+    \item \textbf{Time Complexity:} \cpx{O(V^3)} (Randomized algebra).
     \item \textbf{Usage:} Max cost matching on general graphs. Works for $V \le 500$.
 \end{itemize}
 \lstinputlisting{graph_algorithms/randomized_max_cost_matching.cpp}
@@ -313,12 +392,15 @@
 \subsection{2-SAT}
 \lstinputlisting{graph_algorithms/2_sat.cpp}
 
+\subsection{Bron-Kerbosch (Maximal Cliques)}
+\lstinputlisting{graph_algorithms/bron_kerbosch.cpp}
+
 \section{Trees}
 
 \subsection{LCA}
 \lstinputlisting{trees/lca.cpp}
 
-\subsection{LCA in $\mathcal{O}(1)$}
+\subsection{LCA in \cpx{O(1)}}
 \lstinputlisting{trees/lca_o1.cpp}
 
 \subsection{Tree Diameter}
@@ -352,6 +434,112 @@
 
 \subsection{Policy Data Structures}
 \lstinputlisting{data_structures/policy_data_structures.cpp}
+
+\subsection{PBDS Priority Queue (Heaps)}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l c c c c c c}
+\hline
+\textbf{\textcolor{blue!80!black}{Feature}} & \textbf{\textcolor{blue!80!black}{\texttt{std::priority\_queue}}} & \textbf{\textcolor{blue!80!black}{\texttt{binary\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{pairing\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{thin\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{binomial\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{rc\_binomial}}} \\
+\hline
+\textbf{push()} & \cpx{O(\log N)} & \cpx{O(\log N)} & \textcolor{green!60!black}{\cpx{O(1)}} & \textcolor{green!60!black}{\cpx{O(1)}} & \cpx{O(\log N)} worst & \textcolor{green!60!black}{\cpx{O(1)}} amort. \\
+\textbf{pop()} & \cpx{O(\log N)} & \cpx{O(\log N)} & \cpx{O(\log N)} amort. & \cpx{O(\log N)} worst & \cpx{O(\log N)} worst & \cpx{O(\log N)} amort. \\
+\textbf{join()} & \cpx{O(N)} & \cpx{O(N)} & \textcolor{green!60!black}{\cpx{O(1)}} & \cpx{O(N)} & \cpx{O(\log N)} worst & \cpx{O(\log N)} worst \\
+\textbf{modify()} & \textcolor{gray}{N/A} & \cpx{O(\log N)} & \textcolor{green!60!black}{\cpx{O(1)}} amort. & \textcolor{green!60!black}{\cpx{O(1)}} amort. & \cpx{O(\log N)} worst & \cpx{O(\log N)} worst \\
+\textbf{Iterator Validity} & \textcolor{gray}{N/A} & \textcolor{red!80!black}{Invalidates} & \textcolor{green!60!black}{Safe} & \textcolor{green!60!black}{Safe} & \textcolor{green!60!black}{Safe} & \textcolor{green!60!black}{Safe} \\
+\textbf{Cache Locality} & \textcolor{green!60!black}{Excellent} & \textcolor{green!60!black}{Excellent} & \textcolor{red!80!black}{Terrible} & \textcolor{red!80!black}{Terrible} & \textcolor{red!80!black}{Terrible} & \textcolor{red!80!black}{Terrible} \\
+\textbf{Persistence} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} \\
+\textbf{Memory ($10^6$ ints)} & \textcolor{green!60!black}{$\sim 3.8$ MB} & \textcolor{green!60!black}{$\sim 3.8$ MB} & \textcolor{red!80!black}{$\sim 30.5$ MB} & \textcolor{red!80!black}{$\sim 45.7$ MB} & \textcolor{red!80!black}{$\sim 34$ MB} & \textcolor{red!80!black}{$\sim 34$ MB} \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\lstinputlisting{data_structures/pbds_heap.cpp}
+
+\subsection{Indexed Min Heap}
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} \cpx{O(\log N)} for push, pop, and modify.
+    \item \textbf{Space Complexity:} \cpx{O(N)} auxiliary space where $N$ is the maximum node ID.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item Maintains a standard binary heap in a 1-indexed array.
+    \item Additionally maintains a \texttt{pos} array that maps each unique node \texttt{id} to its current index in the binary heap array.
+    \item When elements swap during \texttt{heapify\_up} or \texttt{heapify\_down}, their corresponding entries in \texttt{pos} are swapped.
+    \item This enables \cpx{O(1)} lookup of any element by ID, allowing its value to be modified in \cpx{O(\log N)} time.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item Highly optimized implementations of Dijkstra's Algorithm or Prim's MST Algorithm.
+    \item When the number of value updates is extremely high, standard \texttt{std::priority\_queue} (with lazy deletion) grows to $O(E)$ memory and takes $O(\log E)$ time per operation. An Indexed Min Heap keeps the heap size bounded to $O(V)$, ensuring strict $O(\log V)$ operations and $O(V)$ memory.
+\end{itemize}
+
+\lstinputlisting{data_structures/indexed_min_heap.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/indexed_min_heap_usage_example.cpp}
+
+\subsection{Persistent Heap (Randomized Meldable Heap)}
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} Expected \cpx{O(\log N)} for push, pop, and merge.
+    \item \textbf{Space Complexity:} \cpx{O(\log N)} extra nodes created per operation.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item Implements a min-heap where operations (like push and pop) do not destroy the old version.
+    \item Every operation returns a new root identifier.
+    \item When merging two heaps, it recursively merges one heap into either the left or right child of the other, chosen at random. This randomization guarantees an expected tree height of \cpx{O(\log N)}.
+    \item During a merge, only the path to the modified child is copied, leaving previous structures intact.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item K-th shortest path problems (like Eppstein's Algorithm).
+    \item Problems requiring you to branch off past states of a priority queue efficiently (time travel).
+\end{itemize}
+
+\lstinputlisting{data_structures/persistent_heap.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/persistent_heap_usage_example.cpp}
+
+\subsection{Generalized KD-Tree}
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Build Time Complexity:} \cpx{O(N \log N)} to partition the space recursively.
+    \item \textbf{Query Time Complexity:} \cpx{O(\log N)} on average for Nearest Neighbor Search. \cpx{O(\sqrt{N})} worst-case for 2D.
+    \item \textbf{Space Complexity:} \cpx{O(N)} to store the tree nodes.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item A KD-Tree is a binary space partitioning tree that recursively divides points in $k$-dimensional space. 
+    \item At each depth, the splitting hyperplane alternates axes (e.g., X at even depths, Y at odd depths). 
+    \item \texttt{nth\_element} is used to find the median point in \cpx{O(N)} time to ensure a perfectly balanced tree.
+    \item \textbf{Generics:} This implementation is generalized using C++ templates. You can pass in different distance metric structs (\texttt{EuclideanSquared}, \texttt{Manhattan}, \texttt{Chebyshev}) to effortlessly change the behavior of the tree.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item Finding the nearest neighbor to a query point in 2D or 3D space.
+    \item Range searches (finding all points within a specific bounding box or radius).
+\end{itemize}
+
+\lstinputlisting{data_structures/kd_tree.cpp}
+\subsubsection{Distances}
+\lstinputlisting{data_structures/kd_tree_distances.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/kd_tree_usage_example.cpp}
 
 \subsection{BIT}
 \lstinputlisting{data_structures/bit.cpp}
@@ -657,8 +845,8 @@ Precompute all RHS values (\textbf{baby steps}), then check each LHS value (\tex
 
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
-    \item \textbf{Standard BSGS:} $\mathcal{O}(\sqrt{m})$ time and space. Requires $\gcd(a, m) = 1$.
-    \item \textbf{Extended BSGS:} $\mathcal{O}(\sqrt{m} \cdot \log m)$. No coprimality requirement. Extracts common factors first.
+    \item \textbf{Standard BSGS:} \cpx{O(\sqrt{m})} time and space. Requires $\gcd(a, m) = 1$.
+    \item \textbf{Extended BSGS:} \cpx{O(\sqrt{m} \cdot \log m)}. No coprimality requirement. Extracts common factors first.
 \end{itemize}
 
 \textbf{When to Use:}
@@ -676,6 +864,40 @@ Precompute all RHS values (\textbf{baby steps}), then check each LHS value (\tex
 \end{itemize}
 
 \lstinputlisting{number_theory/bsgs.cpp}
+
+\subsection{Tonelli-Shanks (Modular Square Root)}
+
+The Tonelli-Shanks algorithm solves the congruence $x^2 \equiv n \pmod p$ for a prime $p$.
+First, we check if $n$ is a quadratic residue modulo $p$ using Euler's criterion: $n^{(p-1)/2} \equiv 1 \pmod p$.
+\begin{itemize}
+    \item \textbf{Fast path for $p \equiv 3 \pmod 4$:} The solution is simply $x \equiv n^{(p+1)/4} \pmod p$.
+    \item \textbf{General case:} Factor $p-1 = Q \cdot 2^S$ with $Q$ odd.
+\end{itemize}
+Find a quadratic non-residue $z$ and initialize:
+\[ M = S, \quad c = z^Q \bmod p, \quad t = n^Q \bmod p, \quad R = n^{(Q+1)/2} \bmod p \]
+The algorithm maintains the loop invariant $R^2 \equiv t \cdot n \pmod p$.
+While $t \neq 1$, find the smallest $0 < i < M$ such that $t^{2^i} \equiv 1 \pmod p$. Then update:
+\[ b = c^{2^{M-i-1}} \bmod p \]
+\[ R = R \cdot b \bmod p, \quad t = t \cdot b^2 \bmod p, \quad c = b^2 \bmod p, \quad M = i \]
+The variable $M$ strictly decreases, guaranteeing termination. The final answer is $R$.
+
+\lstinputlisting{number_theory/tonelli_shanks.cpp}
+
+\subsection{K-th Root Modulo P}
+
+This algorithm finds all solutions to the congruence $x^k \equiv n \pmod p$ for a prime $p$.
+If $n = 0$, the only solution is $x = 0$. Otherwise, the process is:
+\begin{enumerate}
+    \item Find a primitive root $g$ modulo $p$.
+    \item Find the discrete logarithm $b$ such that $g^b \equiv n \pmod p$ using the Baby-step Giant-step algorithm.
+    \item Let the solution be $x = g^a \pmod p$. Substituting this into the original congruence gives $(g^a)^k \equiv g^b \pmod p$, which reduces to the linear congruence $k \cdot a \equiv b \pmod{p-1}$.
+    \item Let $d = \gcd(k, p-1)$. By Bézout's identity, the congruence has solutions if and only if $d$ divides $b$. If so, there are exactly $d$ solutions modulo $p-1$.
+    \item Use the Extended Euclidean Algorithm to solve $k \cdot X + (p-1) \cdot Y = d$ for $X$. A base solution is $a_0 = X \cdot (b / d) \pmod{p-1}$.
+    \item The $d$ solutions for $a$ are given by $a_i = (a_0 + i \cdot \frac{p-1}{d}) \bmod{p-1}$ for $i = 0, 1, \dots, d-1$.
+    \item The final roots are $x_i = g^{a_i} \pmod p$.
+\end{enumerate}
+
+\lstinputlisting{number_theory/kth_roots_mod_p.cpp}
 
 \section{Combinatorics}
 \subsection{nCr \& nPr}
@@ -755,6 +977,27 @@ These formulas assume you have a pre-computed \texttt{nCr(n, k)} function that h
 
 \lstinputlisting{combinatorics/stars_and_bars.cpp}
 
+\subsection{Catalan Numbers}
+
+\textbf{Mathematical Formulas:}
+\begin{itemize}
+    \item \textbf{Direct Formula:} $C_n = \frac{1}{n+1}\binom{2n}{n} = \frac{(2n)!}{(n+1)!n!} = \binom{2n}{n} - \binom{2n}{n+1}$
+    \item \textbf{Recurrence Relation:} $C_0 = 1, \quad C_{n} = \frac{2(2n-1)}{n+1} C_{n-1} \quad \text{for } n \ge 1$
+    \item \textbf{Convolution / DP:} $C_0 = 1, \quad C_{n} = \sum_{i=0}^{n-1} C_i C_{n-1-i} \quad \text{for } n \ge 1$
+\end{itemize}
+
+\textbf{When to Use / Combinatorial Interpretations (The ``Ideas''):} \\
+Many standard problems secretly map to the $n$-th Catalan number $C_n$. Look for:
+\begin{enumerate}
+    \item \textbf{Balanced Bracket Sequences:} Number of valid expressions containing $n$ pairs of parentheses.
+    \item \textbf{Dyck Paths:} Number of paths on a grid from $(0,0)$ to $(n,n)$ moving only Right and Up, without ever crossing the diagonal $y = x$.
+    \item \textbf{Polygon Triangulation:} Number of ways to cut a convex $(n+2)$-sided polygon into triangles using non-intersecting diagonals.
+    \item \textbf{Binary Search Trees (BST):} Number of unique structurally different BSTs that can be formed using $n$ distinct nodes.
+    \item \textbf{Handshakes / Chords:} Number of ways $2n$ points on a circle can be joined by $n$ non-intersecting chords (e.g., people shaking hands across a table).
+    \item \textbf{Mountain Ranges:} Number of mountain ranges formed with $n$ upstrokes and $n$ downstrokes that never dip below the horizon.
+\end{enumerate}
+
+\lstinputlisting{combinatorics/catalan_numbers.cpp}
 
 \section{Math}
 
@@ -803,6 +1046,11 @@ These formulas assume you have a pre-computed \texttt{nCr(n, k)} function that h
 
 \subsection{Convert from base to another}
 \lstinputlisting{math/convert_from_base_to_another.cpp}
+
+\subsection{Exact Integer and Real $x$-th Roots}
+\lstinputlisting{math/kth_root_binary_search.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{math/kth_root_binary_search_usage_example.cpp}
 
 
 \subsection{Divisibility Rules}
@@ -946,7 +1194,7 @@ These formulas assume you have a pre-computed \texttt{nCr(n, k)} function that h
 \lstinputlisting{convolution/min_plus_convolution.cpp}
 
 \section{Dynamic Programming}
-\subsection{Longest increasing subsequence}
+\subsection{Longest Increasing / Non-Decreasing Subsequence (LIS / LNDS)}
 \lstinputlisting{dynamic_programming/longest_increasing_subsequence.cpp}
 
 \subsection{Divide and Conquer Optimization}
@@ -967,9 +1215,9 @@ Where $\text{cost}(k+1, j)$ is the number of identical pairs in $A[k+1 \dots j]$
 \begin{itemize}
     \item \textbf{Quadrangle Inequality:} $\text{cost}(a, c) + \text{cost}(b, d) \le \text{cost}(a, d) + \text{cost}(b, c)$ for $a \le b \le c \le d$. 
     For counting identical pairs, expanding the range by adding elements to both ends grows superlinearly, meaning the cross-terms satisfy the inequality.
-    \item \textbf{Sliding Window Cost:} We can maintain the cost of the interval using a frequency array and sliding window (Mo's like transitions) in $\mathcal{O}(1)$ per move.
+    \item \textbf{Sliding Window Cost:} We can maintain the cost of the interval using a frequency array and sliding window (Mo's like transitions) in \cpx{O(1)} per move.
 \end{itemize}
-Using Divide and Conquer DP, we can optimize the $\mathcal{O}(K \cdot N^2)$ DP to $\mathcal{O}(K \cdot N \log N)$!
+Using Divide and Conquer DP, we can optimize the \cpx{O(K \cdot N^2)} DP to \cpx{O(K \cdot N \log N)}!
 
 \lstinputlisting{dynamic_programming/divide_and_conquer_optimization_usage_example.cpp}
 
@@ -1032,7 +1280,7 @@ Where $\text{cost}(i, j) = \sum_{x=i}^{j} a_x$ (the sum of sizes in the range $[
     \item \textbf{Quadrangle Inequality:} $\text{cost}(a, c) + \text{cost}(b, d) \le \text{cost}(a, d) + \text{cost}(b, c)$ for $a \le b \le c \le d$. Here, it satisfies equality, so it holds.
     \item \textbf{Monotonicity:} $\text{cost}(b, c) \le \text{cost}(a, d)$ for $a \le b \le c \le d$. Since all sizes are non-negative, a subsegment sum is always $\le$ a larger segment sum containing it.
 \end{itemize}
-Since the conditions are met, we can optimize the $\mathcal{O}(N^3)$ DP to $\mathcal{O}(N^2)$ using Knuth Optimization!
+Since the conditions are met, we can optimize the \cpx{O(N^3)} DP to \cpx{O(N^2)} using Knuth Optimization!
 
 \lstinputlisting{dynamic_programming/knuth_optimization_usage_example.cpp}
 
@@ -1081,7 +1329,7 @@ F_n \approx \frac{\phi^n}{\sqrt5}
 
 % ----------------------------------------------------
 
-\subsection{Fast Doubling ($\mathcal{O}(\log n)$, BEST)}
+\subsection{Fast Doubling (\cpx{O(\log n)}, BEST)}
 
 \[
 F_{2n}=F_n(2F_{n+1}-F_n)
@@ -1261,6 +1509,18 @@ L_n=F_{n-1}+F_{n+1}
 \lstinputlisting{big_numbers/big_numeric_base.cpp}
 
 \section{Summation Formulas}
+
+\subsection{Binomial Expansion of $(i+1)^k$}
+Useful for Matrix Exponentiation state transitions:
+\begin{align*}
+(i + 1)^1 &= i + 1 \\
+(i + 1)^2 &= i^2 + 2i + 1 \\
+(i + 1)^3 &= i^3 + 3i^2 + 3i + 1 \\
+(i + 1)^4 &= i^4 + 4i^3 + 6i^2 + 4i + 1 \\
+(i + 1)^5 &= i^5 + 5i^4 + 10i^3 + 10i^2 + 5i + 1 \\
+(i + 1)^6 &= i^6 + 6i^5 + 15i^4 + 20i^3 + 15i^2 + 6i + 1 
+\end{align*}
+
 \subsection{Natural Number Sums}
 \begin{align*}
 \sum_{i=1}^{n} 1 &= n \\

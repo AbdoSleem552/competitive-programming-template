@@ -16,6 +16,12 @@ struct SuffixAutomaton {
     vector<vector<int>> link_tree; 
     string processed_text; // Stores the concatenated text as we build
 
+    // for depend on build_lifting
+    vector<int> pref_state;        // Stores the state ID for each prefix of the string
+    vector<vector<int>> up;        // Binary lifting table
+    vector<int> depth;             // Depth in the suffix-link tree (root = 0)
+    const int LOG = 20;            // Enough for strings up to length 10^6
+
     SuffixAutomaton(int max_len) {
         st.assign(max_len * 2, State());
         link_tree.assign(max_len * 2, vector<int>());
@@ -256,5 +262,223 @@ struct SuffixAutomaton {
             }
         }
         return res;
+    }
+
+    // =========================================================
+    // 9. Distinct Counts Per Frequency
+    // =========================================================
+    vector<pair<ll, ll>> get_distinct_counts_per_frequency() {
+        unordered_map<ll, ll> freq;
+        vector<pair<ll, ll>> res;
+        for (int i = 1; i < sz; i++) {
+            ll distinct_in_state = st[i].len - st[st[i].link].len;
+            ll occurrences = st[i].cnt;
+            freq[occurrences] += distinct_in_state;
+        }
+        for (auto &it : freq) res.emplace_back(it.first, it.second);
+        return res;
+    }
+    // =========================================================
+    // 10. Build Binary Lifting (independent of build_helpers)
+    // =========================================================
+    // pref_state[i] = the SAM state that represents the prefix s[0..i]
+    // Only requires that all characters have been extended via extend().
+    // Does NOT require build_helpers() to be called first.
+
+    // Recursive helper: fills up[u][*] and depth[u] lazily.
+    void compute_lifting(int u, vector<bool>& vis) {
+        if (vis[u]) return; // Already computed
+
+        int p = max(0, st[u].link); // Parent is the suffix link (root's link becomes 0)
+        compute_lifting(p, vis);    // Recursively ensure parent is built first
+
+        depth[u] = depth[p] + 1;
+        up[u][0] = p;
+        for (int i = 1; i < LOG; i++) {
+            up[u][i] = up[up[u][i-1]][i-1];
+        }
+
+        vis[u] = true;
+    }
+
+    void build_lifting() {
+        // Build pref_state by replaying the string through the automaton
+        pref_state.resize(processed_text.size());
+        int v = 0;
+        for (int i = 0; i < (int)processed_text.size(); i++) {
+            v = st[v].next[processed_text[i] - 'a'];
+            pref_state[i] = v;
+        }
+
+        up.assign(sz, vector<int>(LOG, 0));
+        depth.assign(sz, 0);
+        vector<bool> vis(sz, false);
+
+        vis[0] = true; // Base case: the root node is fully computed
+
+        // Compute lifting tables for every state lazily
+        for (int i = 1; i < sz; i++) {
+            compute_lifting(i, vis);
+        }
+    }
+
+    // =========================================================
+    // 11. Get canonical SAM state for substring s[l..r]
+    // Requires: build_lifting()
+    // Returns -1 if indices are invalid.
+    // =========================================================
+    int get_state(int l, int r) {
+        if (l > r || r >= (int)pref_state.size() || l < 0) return -1;
+
+        int len = r - l + 1;
+        int u = pref_state[r];
+
+        for (int i = LOG - 1; i >= 0; i--) {
+            if (st[up[u][i]].len >= len) {
+                u = up[u][i];
+            }
+        }
+        return u;
+    }
+
+    // =========================================================
+    // 12. First Occurrence of Substring s[l..r]
+    // Requires: build_lifting()
+    // =========================================================
+    int get_first_occurrence(int l, int r) {
+        int u = get_state(l, r);
+        if (u == -1) return -1;
+        return st[u].first_pos - (r - l + 1) + 1;
+    }
+
+    // =========================================================
+    // 13. Occurrence Count of Substring s[l..r]
+    // Requires: build_lifting() + build_helpers() (for cnt)
+    // =========================================================
+    long long get_occurrence_count(int l, int r) {
+        int u = get_state(l, r);
+        if (u == -1) return 0;
+        return st[u].cnt;
+    }
+
+    // DFS helper for get_all_occurrences(int, int)
+    void dfs_occ(int u, int len, vector<int>& res) {
+        if (!st[u].is_clone) res.push_back(st[u].first_pos - len + 1);
+        for (int v : link_tree[u]) dfs_occ(v, len, res);
+    }
+
+    // =========================================================
+    // 14. All Occurrences of Substring s[l..r]
+    // Requires: build_lifting() + build_helpers() (for link_tree)
+    // =========================================================
+    vector<int> get_all_occurrences(int l, int r) {
+        int u = get_state(l, r);
+        if (u == -1) return {};
+        vector<int> res;
+        dfs_occ(u, r - l + 1, res);
+        sort(res.begin(), res.end());
+        return res;
+    }
+
+    // =========================================================
+    // 15. Equality Check: s[l1..r1] == s[l2..r2]
+    // Requires: build_lifting()
+    // =========================================================
+    bool are_substrings_equal(int l1, int r1, int l2, int r2) {
+        int len1 = r1 - l1 + 1;
+        int len2 = r2 - l2 + 1;
+        if (len1 != len2) return false;
+        if (len1 <= 0) return true;
+        return get_state(l1, r1) == get_state(l2, r2);
+    }
+
+    // =========================================================
+    // 16. LCA in the Suffix-Link Tree
+    // Requires: build_lifting()
+    // =========================================================
+    int get_lca(int u, int v) {
+        if (depth[u] < depth[v]) swap(u, v);
+        int diff = depth[u] - depth[v];
+
+        for (int i = 0; i < LOG; i++) {
+            if ((diff >> i) & 1) u = up[u][i];
+        }
+        if (u == v) return u;
+
+        for (int i = LOG - 1; i >= 0; i--) {
+            if (up[u][i] != up[v][i]) {
+                u = up[u][i];
+                v = up[v][i];
+            }
+        }
+        return up[u][0];
+    }
+
+    // =========================================================
+    // 17. LCS of two prefixes s[0..r1] and s[0..r2]
+    // Requires: build_lifting()
+    // Returns st[lca].len where lca is the LCA of the two states.
+    // =========================================================
+    int get_lcs_of_prefixes(int r1, int r2) {
+        if (r1 < 0 || r2 < 0) return 0;
+        int u = pref_state[r1];
+        int v = pref_state[r2];
+        int lca = get_lca(u, v);
+        return st[lca].len;
+    }
+
+    // =========================================================
+    // 18. LCS of two substrings s[l1..r1] and s[l2..r2]
+    // Requires: build_lifting()
+    // =========================================================
+    int get_lcs_of_substrings(int l1, int r1, int l2, int r2) {
+        int max_possible_lcs = get_lcs_of_prefixes(r1, r2);
+        int len1 = r1 - l1 + 1;
+        int len2 = r2 - l2 + 1;
+        return min({max_possible_lcs, len1, len2});
+    }
+
+    // =========================================================
+    // 19. LCP of Two Substrings s[l1..r1] and s[l2..r2]
+    // Requires: build_lifting()
+    // =========================================================
+    int get_lcp(int l1, int r1, int l2, int r2) {
+        int len1 = r1 - l1 + 1;
+        int len2 = r2 - l2 + 1;
+        int min_len = min(len1, len2);
+
+        int low = 0, high = min_len, lcp = 0;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (mid == 0 || are_substrings_equal(l1, l1 + mid - 1, l2, l2 + mid - 1)) {
+                lcp = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return lcp;
+    }
+
+    // =========================================================
+    // 20. Compare Two Substrings Lexicographically
+    // Requires: build_lifting()
+    // Returns -1, 0, or 1.
+    // =========================================================
+    int compare_substrings(int l1, int r1, int l2, int r2) {
+        int len1 = r1 - l1 + 1;
+        int len2 = r2 - l2 + 1;
+
+        int lcp = get_lcp(l1, r1, l2, r2);
+
+        if (lcp == min(len1, len2)) {
+            if (len1 == len2) return 0;
+            return len1 < len2 ? -1 : 1;
+        }
+
+        char c1 = processed_text[l1 + lcp];
+        char c2 = processed_text[l2 + lcp];
+        return c1 < c2 ? -1 : 1;
     }
 };

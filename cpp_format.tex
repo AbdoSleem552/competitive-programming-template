@@ -13,7 +13,7 @@
 %    vscode_dark_modern  – VS Code Dark Modern (default)
 %
 % ═══════════════════════════════════════════════════════════════════
-\input{themes/light_high_contrast}    % ◄── CHANGE THIS LINE TO SWITCH
+\input{themes/vscode_dark_modern}    % ◄── CHANGE THIS LINE TO SWITCH
 
 \usepackage[most, minted]{tcolorbox}
 
@@ -85,3 +85,9 @@
 \renewcommand{\lstinputlisting}[2][]{%
     \tcbinputlisting{cppstyle, listing file={#2}, #1}%
 }
+
+% ── Text helpers for documentation sections ─────────────────────────
+% \fn{name}  — function / field name (rendered as a markdown-style inline badge)
+% \cpx{expr} — complexity expression (rendered as an inline badge)
+\newtcbox{\fn}{on line, arc=2pt, colback=backcolour!95!textbasestyle, colframe=backcolour!85!textbasestyle, boxrule=0.5pt, boxsep=0pt, left=3pt, right=3pt, top=2pt, bottom=2pt, fontupper=\color{keywordcolor}\ttfamily}
+\newtcbox{\cpx}{on line, arc=2pt, colback=backcolour!95!textbasestyle, colframe=backcolour!85!textbasestyle, boxrule=0.5pt, boxsep=0pt, left=3pt, right=3pt, top=2pt, bottom=2pt, fontupper=\color{accentcolor}\ttfamily\bfseries}
