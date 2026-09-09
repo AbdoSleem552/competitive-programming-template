@@ -1,51 +1,76 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <cstring>
+
+using namespace std;
+
 /*
- * Digit DP Template
+ * Single-Pass Digit DP Template
  * 
- * General structure for problems asking for the number of integers in [L, R]
- * that satisfy a certain property based on their digits.
+ * Computes the answer for [L, R] directly. 
+ * We pad the string L with leading zeros so it matches the length of R.
  * 
- * 1. Convert R and L-1 to strings.
- * 2. Define memoization table (initialize with -1).
- *    Dimensions usually: [index][tight][is_leading_zero][other_properties...]
- * 3. solve(idx, tight, is_leading_zero, ...) recursively builds the number.
+ * The two flags:
+ * 1. f1: Are we constrained by the lower bound (L)?
+ * 2. f2: Are we constrained by the upper bound (R)?
  */
 
-string s;
-long long memo[20][2][2]; // adjust dimensions as needed
+string L, R;
+ll dp[20][2][2][2]; // [idx][f1][f2][st]
 
-long long solve(int idx, bool tight, bool is_leading_zero /*, other states */) {
-    if (idx == s.size()) {
-        // Base case: Return 1 if property is satisfied, else 0
-        return 1;
+ll solve(int idx, bool f1, bool f2, bool st) {
+    // Base Case: We've successfully built a valid number of length R.size()
+    if (idx == R.size()) {
+        return 1; // Return 1 if property is satisfied, else 0
     }
     
-    if (memo[idx][tight][is_leading_zero] != -1) {
-        return memo[idx][tight][is_leading_zero];
+
+    if (dp[idx][f1][f2][st] != -1) {
+        return dp[idx][f1][f2][st];
     }
     
-    int limit = tight ? (s[idx] - '0') : 9;
-    long long ans = 0;
+    // The "two flags" dictate our loop boundaries (down and up)
+    int down = f1 ? (L[idx] - '0') : 0;
+    int up = f2 ? (R[idx] - '0') : 9;
     
-    for (int digit = 0; digit <= limit; digit++) {
-        bool new_tight = tight && (digit == limit);
-        bool new_is_leading_zero = is_leading_zero && (digit == 0);
+    ll ans = 0;
+    
+    for (int d = down; d <= up; d++) {
         
-        // Example: If we only care about non-leading zeros
-        // if (new_is_leading_zero) { ... } else { ... }
+        // Update flags for the next recursive step
+        bool new_f1 = f1 && (d == down);
+        bool new_f2 = f2 && (d == up);
+        bool new_st = st && (d == 0);
         
-        ans += solve(idx + 1, new_tight, new_is_leading_zero);
+        // Example: Track properties here
+        // if (new_st) { ... } else { ... }
+        
+        ans += solve(idx + 1, new_f1, new_f2, new_st);
     }
     
-    return memo[idx][tight][is_leading_zero] = ans;
+    return dp[idx][f1][f2][st] = ans;
 }
 
-long long get_ans(long long R) {
-    if (R < 0) return 0;
-    s = to_string(R);
-    memset(memo, -1, sizeof(memo));
-    return solve(0, true, true);
-}
-
-long long query(long long L, long long R) {
-    return get_ans(R) - get_ans(L - 1);
+ll query(ll left, ll right) {
+    L = to_string(left);
+    R = to_string(right);
+    
+    // Pad L with leading zeros so it matches the length of R
+    // Example: L="7", R="120" -> L="007", R="120"
+    string pad = "";
+    for (int i = 0; i < R.size() - L.size(); i++) {
+        pad += '0';
+    }
+    L = pad + L;
+    
+    // Initialize dp table with -1
+    memset(dp, -1, sizeof(dp));
+    
+    // Start recursion:
+    // idx = 0
+    // f1 = true (we cannot pick digits below L's first digit)
+    // f2 = true (we cannot pick digits above R's first digit)
+    // st = true (we haven't placed any non-zero digits yet)
+    return solve(0, true, true, true);
 }

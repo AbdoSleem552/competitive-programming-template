@@ -212,6 +212,16 @@
 \subsubsection{Usage example}
 \lstinputlisting{string_algorithms/suffix_automaton_v2_usage_example.cpp}
 
+\subsection{Suffix Tree}
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Build:} \cpx{O(N)} using Ukkonen's algorithm.
+    \item \textbf{Memory:} Dynamic allocation based on input string size, up to $2 \times |S| + 1$ nodes.
+\end{itemize}
+\lstinputlisting{string_algorithms/suffix_tree.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{string_algorithms/suffix_tree_usage_example.cpp}
+
 \subsection{Palindromic Tree (Eertree)}
 \textbf{Complexity \& Constraints:}
 \begin{itemize}
@@ -397,11 +407,20 @@
 
 \section{Trees}
 
+\subsection{Centroid Decomposition}
+\textbf{Complexity:} \cpx{O(N \log N)} to build. Maximum depth of the centroid tree is $\log_2(N)$.
+\lstinputlisting{trees/centroid_decomposition.cpp}
 \subsection{LCA}
 \lstinputlisting{trees/lca.cpp}
 
 \subsection{LCA in \cpx{O(1)}}
 \lstinputlisting{trees/lca_o1.cpp}
+
+\subsection{Path Intersection}
+\lstinputlisting{trees/path_intersection.cpp}
+
+\subsection{Tree Path Hash}
+\lstinputlisting{trees/tree_path_hash.cpp}
 
 \subsection{Tree Diameter}
 \lstinputlisting{trees/tree_diameter.cpp}
@@ -429,11 +448,35 @@
 \subsection{DSU with Rollback}
 \lstinputlisting{data_structures/dsu_with_rollback.cpp}
 
+\subsection{Persistent DSU}
+\textbf{Complexity:} \cpx{O(\log^2 N)} time and \cpx{O(\log N)} memory per union operation. Find is \cpx{O(\log^2 N)}.
+\lstinputlisting{data_structures/persistent_dsu.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/persistent_dsu_usage_example.cpp}
 \subsection{Dynamic Connectivity}
 \lstinputlisting{data_structures/dynamic_connectivity.cpp}
 
 \subsection{Policy Data Structures}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l c c c l}
+\hline
+\textbf{\textcolor{blue!80!black}{Tag}} & \textbf{\textcolor{blue!80!black}{Insert / Erase}} & \textbf{\textcolor{blue!80!black}{Find (Random)}} & \textbf{\textcolor{blue!80!black}{Find (Locality)}} & \textbf{\textcolor{blue!80!black}{Notes}} \\
+\hline
+\textbf{\texttt{rb\_tree\_tag}} & \cpx{O(\log N)} & \cpx{O(\log N)} & \cpx{O(\log N)} & Default. Best overall performance. \\
+\textbf{\texttt{splay\_tree\_tag}} & \cpx{O(\log N)} amort. & \cpx{O(\log N)} amort. & \textcolor{green!60!black}{\cpx{O(1)}} amort. & Fast if elements are accessed repeatedly. \\
+\textbf{\texttt{ov\_tree\_tag}} & \textcolor{red!80!black}{\cpx{O(N)}} & \textcolor{green!60!black}{\cpx{O(\log N)}} & \cpx{O(\log N)} & Ordered Vector. Very fast for static data, terrible for updates. \\
+\hline
+\end{tabular}
+}
+\end{table}
+
 \lstinputlisting{data_structures/policy_data_structures.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{data_structures/policy_data_structures_usage_example.cpp}
 
 \subsection{PBDS Priority Queue (Heaps)}
 
@@ -616,6 +659,11 @@
 \subsection{Mo}
 \lstinputlisting{range_queries/mo.cpp}
 
+\subsection{Mo with Hilbert Curve}
+\lstinputlisting{range_queries/mo_with_hilbert_curve.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{range_queries/mo_with_hilbert_curve_usage_example.cpp}
+
 \subsection{Mo with Updates (3D Mo)}
 \lstinputlisting{range_queries/mos_updates.cpp}
 \subsubsection{Usage example}
@@ -648,6 +696,9 @@
 
 \subsection{define some struct}
 \lstinputlisting{geometry/define_some_struct.cpp}
+
+\subsection{Maximum Manhattan Distance}
+\lstinputlisting{geometry/manhattan_distance.cpp}
 
 \subsection{relation between two lines}
 \lstinputlisting{geometry/relation_between_two_lines.cpp}
@@ -1001,11 +1052,13 @@ Many standard problems secretly map to the $n$-th Catalan number $C_n$. Look for
 
 \section{Math}
 
+\subsection{Dinkelbach's Algorithm (Fractional Programming)}
+\lstinputlisting{math/dinkelbach.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{math/dinkelbach_usage_example.cpp}
+
 \subsection{Floor Sum (Blocks \& AtCoder Library)}
 \lstinputlisting{math/floor_sum.cpp}
-
-\subsection{Basis Vector}
-\lstinputlisting{math/basis_vector.cpp}
 
 \subsection{Operaions under mod}
 \lstinputlisting{math/operations_under_mod.cpp}
@@ -1017,26 +1070,6 @@ Many standard problems secretly map to the $n$-th Catalan number $C_n$. Look for
 
 \subsection{Recursive Formula (Fast Precomputation) for mod inverse}
 \lstinputlisting{math/recursive_mod_inverse.cpp}
-
-\subsection{Linear Recurrence (Berlekamp-Massey)}
-\lstinputlisting{math/berlekamp_massey.cpp}
-\subsubsection{Usage example}
-\lstinputlisting{math/berlekamp_massey_usage_example.cpp}
-
-\subsection{Matrix Exponentiation}
-\lstinputlisting{math/matrix_exponentiation.cpp}
-
-\subsection{Matrix Exponentiation Many Queries}
-\lstinputlisting{math/matrix_exponentiation_many_queries.cpp}
-
-\subsection{Solve equation}
-\lstinputlisting{math/solve_equation.cpp}
-
-\subsection{Gaussian elimination}
-\lstinputlisting{math/gaussian_elimination.cpp}
-
-\subsubsection{Usage example}
-\lstinputlisting{math/gaussian_elimination_usage_example.cpp}
 
 \subsection{Base-K Mask}
 \lstinputlisting{math/base_k_mask.cpp}
@@ -1483,6 +1516,36 @@ L_n=F_{n-1}+F_{n+1}
 \lstinputlisting{fibonacci_tricks/useful_small_values.cpp}
 
 
+\section{Linear Algebra}
+
+\subsection{Basis Vector}
+\lstinputlisting{linear_algebra/basis_vector.cpp}
+
+\subsection{Linear Recurrence (Berlekamp-Massey)}
+\lstinputlisting{linear_algebra/berlekamp_massey.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{linear_algebra/berlekamp_massey_usage_example.cpp}
+
+\subsection{Matrix Exponentiation}
+\lstinputlisting{linear_algebra/matrix_exponentiation.cpp}
+
+\subsection{Matrix Exponentiation Many Queries}
+\lstinputlisting{linear_algebra/matrix_exponentiation_many_queries.cpp}
+
+\subsection{Solve equation}
+\lstinputlisting{linear_algebra/solve_equation.cpp}
+
+\subsection{Gaussian elimination}
+\lstinputlisting{linear_algebra/gaussian_elimination.cpp}
+
+\subsubsection{Usage example}
+\lstinputlisting{linear_algebra/gaussian_elimination_usage_example.cpp}
+
+\subsection{Gaussian Elimination GF(2)}
+\lstinputlisting{linear_algebra/gaussian_elimination_gf2.cpp}
+\subsubsection{Usage example}
+\lstinputlisting{linear_algebra/gaussian_elimination_gf2_usage_example.cpp}
+
 \section{Big Numbers}
 \subsection{add}
 \lstinputlisting{big_numbers/add.cpp}
@@ -1561,11 +1624,20 @@ n, & \text{if } k = 1
 \end{cases}
 \end{align*}
 
+\subsection{Bitwise Identities}
+\begin{align*}
+a + b &= (a \oplus b) + 2(a \mathbin{\&} b) \\
+a + b &= (a \mid b) + (a \mathbin{\&} b) \\
+a \oplus b &= (a \mid b) - (a \mathbin{\&} b) \\
+a \mid b &= (a \oplus b) + (a \mathbin{\&} b) \\
+a \mathbin{\&} b &= (a \mid b) - (a \oplus b)
+\end{align*}
+
 % Binomial Coefficient Identities and Lucas’s Theorem
 
-\section*{Binomial Coefficients and Lucas’s Theorem}
+\section{Binomial Coefficients and Lucas’s Theorem}
 
-\subsection*{Lucas’s Theorem}
+\subsection{Lucas’s Theorem}
 If \( p \) is a prime:
 \[
 \binom{n}{r} \bmod p = 
@@ -1574,13 +1646,16 @@ If \( p \) is a prime:
 \bmod p
 \]
 
-\subsection*{Basic Binomial Identities}
+\subsection{Basic Binomial Identities}
 
 \begin{align*}
 \sum_{r=0}^{n} \binom{n}{r} &= 2^n \\[5pt]
 \sum_{r=0}^{n} (-1)^r \binom{n}{r} &= 0 \\[5pt]
 \sum_{r=0}^{n} \binom{n}{r}^2 &= \binom{2n}{n} \\[5pt]
 \sum_{r=0}^{n} r \binom{n}{r} &= n \cdot 2^{n-1} \\[5pt]
+\sum_{r=0}^{n} r^2 \binom{n}{r} &= n(n+1)2^{n-2} \\[5pt]
+\sum_{k \ge 0} \binom{n}{2k} = \sum_{k \ge 0} \binom{n}{2k+1} &= 2^{n-1} \\[5pt]
+\sum_{r=0}^{k} (-1)^r \binom{n}{r} &= (-1)^k \binom{n-1}{k} \\[5pt]
 \sum_{k=0}^{r} \binom{m}{k} \binom{n}{r-k} &= \binom{m+n}{r} \\[5pt]
 \sum_{i=k}^{n} \binom{i}{k} &= \binom{n+1}{k+1}
 \end{align*}
