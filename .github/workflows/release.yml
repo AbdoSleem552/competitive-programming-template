@@ -15,8 +15,27 @@ permissions:
   contents: write
 
 jobs:
-  build-and-release:
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      themes: ${{ steps.discover.outputs.themes }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Discover themes
+        id: discover
+        run: |
+          THEMES=$(python3 -c 'import json, pathlib; print(json.dumps(sorted(p.stem for p in pathlib.Path("themes").glob("*.tex"))))')
+          echo "themes=$THEMES" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: ${{ fromJson(needs.prepare.outputs.themes) }}
 
     steps:
       - name: Checkout repository
@@ -44,27 +63,32 @@ jobs:
             texlive-pictures \
             texlive-luatex
 
-      - name: Build Dark PDF (vscode_dark_modern)
-        run: python .github/scripts/build_pdf.py --theme vscode_dark_modern --out dist/template.pdf
+      - name: Build PDF (${{ matrix.theme }})
+        run: python .github/scripts/build_pdf.py --theme "${{ matrix.theme }}" --out "dist/template_${{ matrix.theme }}.pdf"
 
-      - name: Build Print-Friendly Light PDF (modern_light)
-        run: python .github/scripts/build_pdf.py --theme modern_light --out dist/template_light.pdf
-
-      - name: Upload PDFs as workflow artifacts
+      - name: Upload PDF artifact (${{ matrix.theme }})
         uses: actions/upload-artifact@v4
         with:
-          name: template-pdfs
-          path: |
-            dist/template.pdf
-            dist/template_light.pdf
+          name: template-${{ matrix.theme }}
+          path: dist/template_${{ matrix.theme }}.pdf
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all built PDFs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: template-*
+          merge-multiple: true
+          path: dist
 
       - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
-          files: |
-            dist/template.pdf
-            dist/template_light.pdf
+          files: dist/*.pdf

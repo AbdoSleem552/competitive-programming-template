@@ -122,9 +122,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build competitive programming template PDF.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--theme", default="", help="Theme name inside themes/ (e.g. modern_light)")
-    parser.add_argument("--out", type=Path, required=True, help="Destination PDF path")
+    parser.add_argument("--out", type=Path, help="Destination PDF path (used with --theme)")
+    parser.add_argument("--all-themes", action="store_true", help="Build all themes inside themes/")
+    parser.add_argument("--out-dir", type=Path, default=Path("dist"), help="Output directory for --all-themes")
     parser.add_argument("--dry-run", action="store_true", help="Only run copy and preprocessing")
     args = parser.parse_args()
+
+    if args.all_themes:
+        themes = sorted(p.stem for p in (args.root / "themes").glob("*.tex"))
+        for theme in themes:
+            out_path = args.out_dir / f"template_{theme}.pdf"
+            build_pdf(args.root, theme, out_path, dry_run=args.dry_run)
+        return
+
+    if not args.out:
+        parser.error("--out is required unless --all-themes is specified")
 
     build_pdf(args.root, args.theme, args.out, dry_run=args.dry_run)
 
