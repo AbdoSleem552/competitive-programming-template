@@ -453,6 +453,22 @@
 \lstinputlisting{data_structures/persistent_dsu.cpp}
 \subsubsection{Usage example}
 \lstinputlisting{data_structures/persistent_dsu_usage_example.cpp}
+
+\subsection{Partially Persistent DSU}
+
+Supports querying connectivity and component sizes at any historical version $0 \le \text{ver} \le \text{cur}$ when updates only append to the latest version (linear history). Uses union by size without path compression, storing edge creation timestamps in \fn{versions} and root size snapshots in \fn{sz\_history}.
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Init:} \cpx{O(N)} time and space (0-indexed: $0 \dots N-1$).
+    \item \textbf{Update (\fn{join(a, b)}):} \cpx{O(log N)} time, \cpx{O(1)} space per successful merge.
+    \item \textbf{Queries (\fn{find(a, ver)}, \fn{size(u, ver)}):} \cpx{O(log N)} time.
+    \item \textbf{Space:} \cpx{O(N)} total (at most $N - 1$ merges modify \fn{sz\_history}).
+    \item \textbf{Note:} \fn{cur} only increments when \fn{join} merges two distinct components (returns \texttt{true}). Use \fn{version()} to get the current version. Much faster and lighter than full Persistent DSU when branching from old versions is not needed.
+\end{itemize}
+
+\lstinputlisting{data_structures/partially_persistent_dsu.cpp}
+
 \subsection{Dynamic Connectivity}
 \lstinputlisting{data_structures/dynamic_connectivity.cpp}
 
@@ -655,6 +671,36 @@
 
 \subsection{Prefix and Partial 2D}
 \lstinputlisting{range_queries/prefix_and_partial_2d.cpp}
+
+\subsection{Higher-Order Difference Array Range Update}
+
+After running \texttt{iter} prefix sum passes on $A$, calling \fn{add(A, L, R, iter)} is equivalent to performing:
+\[
+A[i] \mathrel{+}= \binom{i - L + \text{iter} - 1}{\text{iter} - 1} \quad \text{for all } L \le i \le R
+\]
+
+\textbf{Examples by \texttt{iter}:}
+\begin{itemize}
+    \item $\text{iter} = 1 \rightarrow$ adds $1, 1, 1, 1, \dots$ \quad (constant)
+    \item $\text{iter} = 2 \rightarrow$ adds $1, 2, 3, 4, \dots$ \quad (linear / arithmetic)
+    \item $\text{iter} = 3 \rightarrow$ adds $1, 3, 6, 10, \dots$ \quad (triangular numbers)
+    \item $\text{iter} = 4 \rightarrow$ adds $1, 4, 10, 20, \dots$ \quad (tetrahedral numbers)
+\end{itemize}
+
+\textbf{Complexity:}
+\begin{itemize}
+    \item \textbf{Update:} \cpx{O(iter)} per call (assuming \cpx{O(1)} \fn{nCr}).
+    \item \textbf{Build:} \cpx{O(iter \(\cdot\) N)} total for the final prefix sum passes.
+\end{itemize}
+
+\textbf{Requirements:}
+\begin{itemize}
+    \item $0 \le L \le R < |A|$ and $\text{iter} \ge 1$.
+    \item Every call to \fn{add()} on the same array $A$ must use the same \texttt{iter}.
+    \item After all updates, run \texttt{iter} prefix sum passes on $A$ to get the final values.
+\end{itemize}
+
+\lstinputlisting{range_queries/higher_order_difference_array.cpp}
 
 \subsection{Mo}
 \lstinputlisting{range_queries/mo.cpp}
