@@ -1,0 +1,20 @@
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Build:} \cpx{O(N \log N)} suffix array + \cpx{O(N)} Kasai LCP + \cpx{O(N \log N)} sparse table. All built automatically in the constructor.
+    \item \textbf{Memory:} \cpx{O(N \log N)} for sparse table.
+    \item \textbf{Note:} Appends \texttt{'\$'} sentinel automatically. 0-based indexing on the original string.
+\end{itemize}
+
+\textbf{Built-in Functions:}
+\begin{itemize}
+    \item \fn{get\_lcp(i, j)} \quad \cpx{O(1)} \quad -- LCP of two suffixes starting at positions $i$ and $j$.
+    \item \fn{compare\_substrings(a, la, b, lb)} \quad \cpx{O(1)} \quad -- Compares $s[a \dots a{+}la{-}1]$ vs $s[b \dots b{+}lb{-}1]$. Returns $-1, 0, 1$.
+    \item \fn{count\_distinct\_substrings()} \quad \cpx{O(N)} \quad -- Total number of distinct substrings.
+    \item \fn{find\_pattern\_range(P)} \quad \cpx{O(|P| \log N)} \quad -- Returns SA range $[lo, hi]$ of all occurrences, or $\{-1,-1\}$.
+    \item \fn{count\_pattern\_occurrences(P)} \quad \cpx{O(|P| \log N)} \quad -- Number of times $P$ appears.
+    \item \fn{longest\_repeated\_substring()} \quad \cpx{O(N)} \quad -- Longest substring appearing $\ge 2$ times.
+    \item \fn{get\_first\_occurrence(l, r)} \quad \cpx{O(\log N)} \quad -- Earliest start of $s[l..r]$ in the original string.
+    \item \fn{get\_last\_occurrence(l, r)} \quad \cpx{O(\log N)} \quad -- Latest start of $s[l..r]$ in the original string.
+    \item \fn{get\_occurrence\_count(l, r)} \quad \cpx{O(\log N)} \quad -- Number of times $s[l..r]$ appears.
+    \item \fn{get\_all\_occurrences(l, r)} \quad \cpx{O(\log N + C)} \quad -- Vector of all starting positions of $s[l..r]$.
+\end{itemize}

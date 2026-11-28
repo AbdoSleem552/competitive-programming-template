@@ -1,0 +1,9 @@
+\[
+\sum_{i=1}^{N} (N \bmod i) = \sum_{i=1}^{N} \left( N - i \cdot \left\lfloor \frac{N}{i} \right\rfloor \right) = N^2 - \sum_{i=1}^{N} i \cdot \left\lfloor \frac{N}{i} \right\rfloor
+\]
+
+\textbf{How the trick solves it:} \\
+We need to calculate $\sum i \cdot \lfloor \frac{N}{i} \rfloor$. Inside a block from $L$ to $R$, the value $\lfloor \frac{N}{i} \rfloor$ is a constant $V$. So, for that block, we just need to calculate:
+\[
+V \cdot \sum_{i=L}^{R} i
+\]

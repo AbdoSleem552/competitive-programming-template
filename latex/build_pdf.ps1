@@ -1,21 +1,19 @@
-# build_pdf.ps1
-# This script creates a temporary build directory, copies the project there,
-# modifies the .cpp files to fix the empty-line indent guides, builds the PDF,
-# and copies the final PDF back to the root folder.
-# This prevents modifying your tracked .cpp files.
+# latex/build_pdf.ps1
+# Copies the project to .temp_build, generates latex/template.tex from
+# latex/catalog.yaml + latex/editions.yaml, preprocesses .cpp indent guides,
+# builds the PDF, and copies the output PDF back to the root folder.
 #
 # USAGE:
-#   .\build_pdf.ps1                          # build with current theme
-#   .\build_pdf.ps1 -Theme modern_light      # build with a specific theme
-#   .\build_pdf.ps1 -Theme list              # show available themes
-#
-# AVAILABLE THEMES:
-#   modern_light, github_light, solarized_light,
-#   one_dark_pro, monokai, vscode_dark_modern
+#   .\latex\build_pdf.ps1                                    # full edition, default theme (modern_light -> template.pdf)
+#   .\latex\build_pdf.ps1 -Edition light                     # lightweight contest edition -> template_contest.pdf
+#   .\latex\build_pdf.ps1 -Theme vscode_dark_modern          # full edition, specific theme
+#   .\latex\build_pdf.ps1 -Edition light -Theme modern_light # lightweight contest edition, specific theme
+#   .\latex\build_pdf.ps1 -Theme list                        # show available themes
 
 param(
     [string]$RootDir = (Split-Path -Parent $PSScriptRoot),
-    [string]$Theme = ""
+    [string]$Theme = "",
+    [string]$Edition = "full"
 )
 
 $TempDir = Join-Path $RootDir ".temp_build"
@@ -27,8 +25,7 @@ $availableThemes = (Get-ChildItem "$ThemesDir\*.tex" | ForEach-Object { $_.BaseN
 if ($Theme -eq "list") {
     Write-Host "`nAvailable themes:" -ForegroundColor Yellow
     foreach ($t in $availableThemes) {
-        # Read the first line comment for a description
-        $desc = (Get-Content "$ThemesDir\$t.tex" -Head 1) -replace '^%\s*themes/\S+\s*—?\s*', ''
+        $desc = (Get-Content "$ThemesDir\$t.tex" -Head 1) -replace '^%\s*\S+\s*—?\s*', ''
         Write-Host "  • $t" -ForegroundColor Cyan -NoNewline
         if ($desc) { Write-Host "  $desc" -ForegroundColor DarkGray } else { Write-Host "" }
     }
@@ -43,32 +40,34 @@ if ($Theme -and $Theme -notin $availableThemes) {
 }
 
 Write-Host "1. Copying project to $TempDir..." -ForegroundColor Cyan
-# Create temp dir if not exists
 if (-not (Test-Path $TempDir)) {
     New-Item -ItemType Directory -Path $TempDir | Out-Null
 }
 
-# Copy files using robocopy (fast and handles exclusions easily)
 $roboArgs = @(
     $RootDir,
     $TempDir,
     "/MIR",
-    "/XD", ".git", ".temp_build", "_minted*", "*.data.minted",
-    "/XF", "*.pdf", "*.ps1", "*.minted"
+    "/XD", ".git", ".temp_build", "_minted*", "*.data.minted", "dist", "cp_pygments_styles.egg-info",
+    "/XF", "*.pdf", "*.ps1", "*.minted", "*.aux", "*.log", "*.toc", "*.out", "*.fls", "*.fdb_latexmk"
 )
 & robocopy $roboArgs | Out-Null
-# robocopy exit codes: 0-7 are success statuses. We ignore the output.
+
+Write-Host "   Generating latex/template.tex (edition: $Edition)..." -ForegroundColor Cyan
+& python "$TempDir\latex\scripts\generate_tex.py" --root $TempDir --edition $Edition --out "$TempDir\latex\template.tex"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Error: Failed to generate template.tex for edition '$Edition'." -ForegroundColor Red
+    return
+}
 
 # ── Apply theme override (patches the temp copy only) ───────────────
+$cppFmt = Join-Path $TempDir "latex\cpp_format.tex"
 if ($Theme) {
-    $cppFmt = Join-Path $TempDir "latex\cpp_format.tex"
     $content = [System.IO.File]::ReadAllText($cppFmt)
     $content = $content -replace '\\input\{(?:latex/)?themes/[^}]+\}', "\input{latex/themes/$Theme}"
     [System.IO.File]::WriteAllText($cppFmt, $content)
     Write-Host "   Theme: $Theme" -ForegroundColor Magenta
 } else {
-    # Show which theme is currently set in cpp_format.tex
-    $cppFmt = Join-Path $TempDir "latex\cpp_format.tex"
     $match = Select-String -Path $cppFmt -Pattern '\\input\{(?:latex/)?themes/([^}]+)\}'
     if ($match) {
         $currentTheme = $match.Matches[0].Groups[1].Value
@@ -111,7 +110,7 @@ function Fix-EmptyLines {
             $target = [Math]::Min($prevIndent, $nextIndent)
             $target = $target - ($target % 4)
             $numGuides = [int]($target / 4)
-            
+
             if ($numGuides -gt 0) {
                 $newLine = ('@\indentguide@' * $numGuides)
             } else {
@@ -153,36 +152,32 @@ $sw = [System.Diagnostics.Stopwatch]::StartNew()
 Write-Host "3. Building PDF with pdflatex (Pass 1)..." -ForegroundColor Cyan
 Push-Location $TempDir
 
-# Required for minted v3 + MiKTeX:
 $env:TEXSYSTEM = "miktex"
 $env:TEXMF_OUTPUT_DIRECTORY = $TempDir
 
 & pdflatex -shell-escape -interaction=nonstopmode latex/template.tex 2>$null | Out-Null
-$p1Time = $sw.Elapsed.TotalSeconds
-Write-Host "   Pass 1 took $($p1Time.ToString('0.0'))s" -ForegroundColor DarkCyan
+Write-Host "   Pass 1 took $($sw.Elapsed.TotalSeconds.ToString('0.0'))s" -ForegroundColor DarkCyan
 
 Write-Host "3. Building PDF with pdflatex (Pass 2)..." -ForegroundColor Cyan
 $sw.Restart()
 & pdflatex -shell-escape -interaction=nonstopmode latex/template.tex 2>$null | Out-Null
-$p2Time = $sw.Elapsed.TotalSeconds
-Write-Host "   Pass 2 took $($p2Time.ToString('0.0'))s" -ForegroundColor DarkCyan
+Write-Host "   Pass 2 took $($sw.Elapsed.TotalSeconds.ToString('0.0'))s" -ForegroundColor DarkCyan
 
 Write-Host "3. Building PDF with pdflatex (Pass 3 - Final TOC resolution)..." -ForegroundColor Cyan
 $sw.Restart()
 & pdflatex -shell-escape -interaction=nonstopmode latex/template.tex 2>$null | Out-Null
-$p3Time = $sw.Elapsed.TotalSeconds
-Write-Host "   Pass 3 took $($p3Time.ToString('0.0'))s" -ForegroundColor DarkCyan
+Write-Host "   Pass 3 took $($sw.Elapsed.TotalSeconds.ToString('0.0'))s" -ForegroundColor DarkCyan
 
-# Clean up env vars so they don't leak into the parent shell session
 Remove-Item Env:TEXSYSTEM -ErrorAction SilentlyContinue
 Remove-Item Env:TEXMF_OUTPUT_DIRECTORY -ErrorAction SilentlyContinue
 
 Pop-Location
 
-Write-Host "4. Copying generated PDF back to root..." -ForegroundColor Cyan
+$outName = if ($Edition -eq "light") { "template_contest.pdf" } else { "template.pdf" }
+Write-Host "4. Copying generated PDF back to root ($outName)..." -ForegroundColor Cyan
 if (Test-Path "$TempDir\template.pdf") {
-    Copy-Item -Path "$TempDir\template.pdf" -Destination "$RootDir\template.pdf" -Force
-    Write-Host "Done! template.pdf has been updated successfully." -ForegroundColor Green
+    Copy-Item -Path "$TempDir\template.pdf" -Destination "$RootDir\$outName" -Force
+    Write-Host "Done! $outName has been updated successfully." -ForegroundColor Green
 } else {
     Write-Host "Error: PDF generation failed. Check $TempDir\template.log for details." -ForegroundColor Red
 }

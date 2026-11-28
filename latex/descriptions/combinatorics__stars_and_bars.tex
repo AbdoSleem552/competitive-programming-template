@@ -1,0 +1,13 @@
+These formulas assume you have a pre-computed \texttt{nCr(n, k)} function that handles modulo arithmetic, and a global \texttt{MOD} constant. The base function assumes $x_i \ge 0$.
+
+\begin{itemize}
+    \item \textbf{1. Distribute items into bins (non-negative):} $x_1 + \dots + x_k = n$ (where $x_i \ge 0$). Math: $\binom{n + k - 1}{k - 1}$
+    \item \textbf{2. Distribute items into bins (positive):} $x_1 + \dots + x_k = n$ (where $x_i \ge 1$). Math: $\binom{n - 1}{k - 1}$
+    \item \textbf{3. Sum is at most N (non-negative):} $x_1 + \dots + x_k \le n$ (where $x_i \ge 0$). Introduce a dummy bin. Math: $\binom{n + k}{k}$
+    \item \textbf{4. Sum is at most N (positive):} $x_1 + \dots + x_k \le n$ (where $x_i \ge 1$). Dummy bin takes $\ge 0$.
+    \item \textbf{5. Strict Inequalities ($< n$):} Reduce $n$ by 1 and use $\le n$.
+    \item \textbf{6. Sum in range [L, R]:} Find answer for $\le R$ and subtract answer for $\le L - 1$.
+    \item \textbf{7. General Lower Bounds:} Pre-allocate minimum required items to each bin, then distribute normally.
+    \item \textbf{8. General Upper Bounds:} Use Principle of Inclusion-Exclusion (PIE) with bitmask to subtract violations. $O(k \cdot 2^k)$.
+    \item \textbf{9. Full Bounds:} Satisfy lower bounds first (reduces upper bounds), then use PIE.
+\end{itemize}

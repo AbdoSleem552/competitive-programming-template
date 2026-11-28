@@ -1,0 +1,80 @@
+@@DOCUMENTCLASS@@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+@@GEOMETRY@@
+\usepackage{xcolor}
+\usepackage{pagecolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage{inconsolata}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, pdfborder={0 0 0}]{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% Code styling for listings (also loads theme colours)
+\input{latex/cpp_format.tex}
+\renewcommand{\codefontsize}{@@CODE_FONTSIZE@@}
+
+% ── Page background & default text colour ──────────────────────────
+\pagecolor{backcolour}
+\color{textbasestyle}
+\AtBeginDocument{\color{textbasestyle}}
+
+% ── Hyperlink colours (must come after theme defines accentcolor) ──
+\hypersetup{
+  linkcolor=accentcolor,
+  urlcolor=accentcolor,
+  citecolor=accentcolor
+}
+
+% Document structure styling
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{textbasestyle}}
+  {\thesection}{1em}{}
+  [{\color{sectionrulecolor}\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{accentcolor}}
+  {\thesubsection}{1em}{}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{linenumcolor} @@TITLE@@}
+\fancyhead[R]{\sffamily\color{linenumcolor} \nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\color{linenumcolor} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{framecolor}\leaders\hrule height \headrulewidth\hfill}}
+
+% TOC Tweaks
+\setlength{\cftbeforesecskip}{0.8em}
+\setlength{\cftbeforesubsecskip}{0.2em}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{15pt}
+\renewcommand{\cftsecleader}{\color{framecolor}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecpagefont}{\color{textbasestyle}}
+\renewcommand{\cftsubsecpagefont}{\color{textbasestyle}}
+\renewcommand{\cfttoctitlefont}{\Huge\sffamily\bfseries\color{textbasestyle}}
+\renewcommand{\cftsecfont}{\sffamily\bfseries\color{textbasestyle}}
+\renewcommand{\cftsubsecfont}{\sffamily\color{textbasestyle}}
+
+% Title and headers
+\title{\vspace{-4em}\Huge\sffamily\bfseries\color{textbasestyle} @@TITLE@@}
+\author{\Large\sffamily\color{textbasestyle} @@SUBTITLE@@}
+\date{\large\sffamily\color{linenumcolor} @@DATE@@}
+
+\begin{document}
+
+@@COVERPAGE@@
+@@FRONTMATTER@@
+
+@@CONTENT@@
+
+\end{document}

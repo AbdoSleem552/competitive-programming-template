@@ -1,0 +1,11 @@
+The M\"obius function, denoted as $\mu(n)$, has the following properties:
+\begin{itemize}
+    \item $\mu(n) = 1$ if $n$ is a square-free positive integer with an \textbf{even} number of prime factors.
+    \item $\mu(n) = -1$ if $n$ is a square-free positive integer with an \textbf{odd} number of prime factors.
+    \item $\mu(n) = 0$ if $n$ has a squared prime factor.
+\end{itemize}
+
+It is widely used in \textbf{M\"obius Inversion}, which states that for two arithmetic functions $f$ and $g$:
+\[ g(n) = \sum_{d|n} f(d) \iff f(n) = \sum_{d|n} \mu(d) g\left(\frac{n}{d}\right) \]
+It is also useful for calculating sums over coprime pairs using the identity:
+\[ \sum_{d|\gcd(i, j)} \mu(d) = \begin{cases} 1 & \text{if } \gcd(i, j) = 1 \\ 0 & \text{otherwise} \end{cases} \]

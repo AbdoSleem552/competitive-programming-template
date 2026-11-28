@@ -1,0 +1,26 @@
+Solves the \textbf{Discrete Logarithm Problem}: given $a$, $b$, $m$, find the smallest non-negative $x$ such that:
+\[ a^x \equiv b \pmod{m} \]
+
+\textbf{The Core Trick:} Write $x = i \cdot S - j$ where $S = \lceil\sqrt{m}\rceil$, $1 \le i \le S$, $0 \le j < S$. Then:
+\[ a^{iS} \equiv b \cdot a^j \pmod{m} \]
+Precompute all RHS values (\textbf{baby steps}), then check each LHS value (\textbf{giant steps}) via hash map lookup.
+
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Standard BSGS:} \cpx{O(\sqrt{m})} time and space. Requires $\gcd(a, m) = 1$.
+    \item \textbf{Extended BSGS:} \cpx{O(\sqrt{m} \cdot \log m)}. No coprimality requirement. Extracts common factors first.
+\end{itemize}
+
+\textbf{When to Use:}
+\begin{itemize}
+    \item ``Find the smallest $x$ such that $a^x \equiv b \pmod{m}$'' (direct discrete log).
+    \item Finding the \textbf{order} of an element modulo $m$ (use with primitive root).
+    \item Problems involving cyclic groups or modular exponentiation inversions.
+\end{itemize}
+
+\textbf{When NOT to Use:}
+\begin{itemize}
+    \item If $m$ is small enough for brute force ($m \le 10^6$), just iterate.
+    \item If the problem only needs $a^x \bmod m$ (forward direction), use fast exponentiation instead.
+    \item If $m$ is composite and you need \textbf{all} solutions, BSGS gives only the smallest.
+\end{itemize}

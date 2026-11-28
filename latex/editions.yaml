@@ -1,0 +1,31 @@
+full:
+  title: Competitive Programming Template
+  subtitle: Tired But Not Retired
+  date: July 2025
+  documentclass: "\\documentclass[a4paper,10pt]{article}"
+  geometry: "\\geometry{margin=0.75in, top=0.85in, bottom=0.85in}"
+  code_fontsize: "\\small"
+  columns: 1
+  cover: true
+  toc: true
+  clearpage_after_toc: true
+  include_examples: true
+  include_descriptions: true
+  include_math_sections: true
+  output_name: template.pdf
+
+light:
+  title: Competitive Programming Template (Contest Edition)
+  subtitle: Tired But Not Retired
+  date: Contest Reference
+  documentclass: "\\documentclass[a4paper,10pt,twocolumn]{article}"
+  geometry: "\\geometry{margin=0.4in, top=0.55in, bottom=0.5in, columnsep=0.25in}"
+  code_fontsize: "\\scriptsize"
+  columns: 2
+  cover: false
+  toc: true
+  clearpage_after_toc: false
+  include_examples: false
+  include_descriptions: false
+  include_math_sections: true
+  output_name: template_contest.pdf

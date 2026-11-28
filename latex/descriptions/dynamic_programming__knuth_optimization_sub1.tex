@@ -1,0 +1,17 @@
+\textbf{Problem Statement:} \\
+There are $N$ slimes in a row. The $i$-th slime has size $a_i$.
+You want to combine all slimes into one.
+In each step, you can combine two adjacent slimes into a new slime. The cost of this operation is the sum of the sizes of the two slimes being combined.
+Find the minimum total cost to combine all slimes into one.
+
+\textbf{DP Formulation:} \\
+Let $dp[i][j]$ be the minimum cost to combine slimes from index $i$ to $j$.
+\[ dp[i][j] = \min_{i \le k < j} \{ dp[i][k] + dp[k+1][j] \} + \text{cost}(i, j) \]
+Where $\text{cost}(i, j) = \sum_{x=i}^{j} a_x$ (the sum of sizes in the range $[i, j]$).
+
+\textbf{Checking conditions for Knuth Optimization:}
+\begin{itemize}
+    \item \textbf{Quadrangle Inequality:} $\text{cost}(a, c) + \text{cost}(b, d) \le \text{cost}(a, d) + \text{cost}(b, c)$ for $a \le b \le c \le d$. Here, it satisfies equality, so it holds.
+    \item \textbf{Monotonicity:} $\text{cost}(b, c) \le \text{cost}(a, d)$ for $a \le b \le c \le d$. Since all sizes are non-negative, a subsegment sum is always $\le$ a larger segment sum containing it.
+\end{itemize}
+Since the conditions are met, we can optimize the \cpx{O(N^3)} DP to \cpx{O(N^2)} using Knuth Optimization!

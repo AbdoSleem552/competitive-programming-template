@@ -1,0 +1,19 @@
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} \cpx{O(N \log N)} to find the total number of exact square occurrences (or enumerate all repetitions).
+    \item \textbf{Definition of Square:} A contiguous substring consisting of two identical halves (e.g., \texttt{"abab"}, \texttt{"nana"}).
+\end{itemize}
+
+\textbf{How it works (Divide and Conquer):}
+\begin{itemize}
+    \item \textbf{Divide:} Split the string into two halves $U$ and $V$.
+    \item \textbf{Recursion:} Recursively count squares completely inside $U$ and completely inside $V$.
+    \item \textbf{Crossing Squares:} Count squares that start in $U$ and end in $V$. This is achieved by computing the Z-function on concatenations of the prefixes/suffixes of $U$ and $V$ in linear time relative to the size of the current substring.
+\end{itemize}
+
+\textbf{Example Test Cases:}
+\begin{itemize}
+    \item \texttt{"abb"} $\rightarrow 1$ square (\texttt{"bb"}).
+    \item \texttt{"abxb"} $\rightarrow 0$ squares.
+    \item \texttt{"banana"} $\rightarrow 2$ squares (\texttt{"anan"}, \texttt{"nana"}).
+\end{itemize}

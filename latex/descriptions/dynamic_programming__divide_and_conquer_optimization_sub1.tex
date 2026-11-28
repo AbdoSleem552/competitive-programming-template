@@ -1,0 +1,17 @@
+\textbf{Problem Statement:} \\
+You are given an array $A$ of $N$ elements. You need to divide the array into exactly $K$ contiguous segments. 
+The cost of a segment is defined as the number of pairs $(i, j)$ such that $i < j$ and $A[i] = A[j]$ within that segment.
+Find the minimum possible total cost to divide the array into $K$ segments.
+
+\textbf{DP Formulation:} \\
+Let $dp[i][j]$ be the minimum cost to divide the prefix of length $j$ into $i$ segments.
+\[ dp[i][j] = \min_{k < j} \{ dp[i-1][k] + \text{cost}(k+1, j) \} \]
+Where $\text{cost}(k+1, j)$ is the number of identical pairs in $A[k+1 \dots j]$.
+
+\textbf{Checking conditions for Divide and Conquer DP:}
+\begin{itemize}
+    \item \textbf{Quadrangle Inequality:} $\text{cost}(a, c) + \text{cost}(b, d) \le \text{cost}(a, d) + \text{cost}(b, c)$ for $a \le b \le c \le d$. 
+    For counting identical pairs, expanding the range by adding elements to both ends grows superlinearly, meaning the cross-terms satisfy the inequality.
+    \item \textbf{Sliding Window Cost:} We can maintain the cost of the interval using a frequency array and sliding window (Mo's like transitions) in \cpx{O(1)} per move.
+\end{itemize}
+Using Divide and Conquer DP, we can optimize the \cpx{O(K \cdot N^2)} DP to \cpx{O(K \cdot N \log N)}!

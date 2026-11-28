@@ -1,0 +1,15 @@
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l c c c l}
+\hline
+\textbf{\textcolor{blue!80!black}{Tag}} & \textbf{\textcolor{blue!80!black}{Insert / Erase}} & \textbf{\textcolor{blue!80!black}{Find (Random)}} & \textbf{\textcolor{blue!80!black}{Find (Locality)}} & \textbf{\textcolor{blue!80!black}{Notes}} \\
+\hline
+\textbf{\texttt{rb\_tree\_tag}} & \cpx{O(\log N)} & \cpx{O(\log N)} & \cpx{O(\log N)} & Default. Best overall performance. \\
+\textbf{\texttt{splay\_tree\_tag}} & \cpx{O(\log N)} amort. & \cpx{O(\log N)} amort. & \textcolor{green!60!black}{\cpx{O(1)}} amort. & Fast if elements are accessed repeatedly. \\
+\textbf{\texttt{ov\_tree\_tag}} & \textcolor{red!80!black}{\cpx{O(N)}} & \textcolor{green!60!black}{\cpx{O(\log N)}} & \cpx{O(\log N)} & Ordered Vector. Very fast for static data, terrible for updates. \\
+\hline
+\end{tabular}
+}
+\end{table}

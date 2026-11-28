@@ -18,16 +18,36 @@ jobs:
   prepare:
     runs-on: ubuntu-latest
     outputs:
-      themes: ${{ steps.discover.outputs.themes }}
+      builds: ${{ steps.discover.outputs.builds }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Discover themes
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate catalog.yaml
+        run: |
+          pip install pyyaml
+          python latex/scripts/generate_tex.py --check
+
+      - name: Discover build matrix
         id: discover
         run: |
-          THEMES=$(python3 -c 'import json, pathlib; print(json.dumps(sorted(p.stem for p in pathlib.Path("latex/themes").glob("*.tex"))))')
-          echo "themes=$THEMES" >> "$GITHUB_OUTPUT"
+          BUILDS=$(python3 -c '
+          import json, pathlib
+          themes = sorted(p.stem for p in pathlib.Path("latex/themes").glob("*.tex"))
+          matrix = []
+          for t in themes:
+              out = "template.pdf" if t == "modern_light" else f"template_{t}.pdf"
+              matrix.append({"edition": "full", "theme": t, "out": out})
+          matrix.append({"edition": "light", "theme": "modern_light", "out": "template_contest.pdf"})
+          matrix.append({"edition": "light", "theme": "vscode_dark_modern", "out": "template_contest_dark.pdf"})
+          print(json.dumps(matrix))
+          ')
+          echo "builds=$BUILDS" >> "$GITHUB_OUTPUT"
 
   build:
     needs: prepare
@@ -35,7 +55,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        theme: ${{ fromJson(needs.prepare.outputs.themes) }}
+        include: ${{ fromJson(needs.prepare.outputs.builds) }}
 
     steps:
       - name: Checkout repository
@@ -46,10 +66,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pygments, latexminted, and custom CP styles
+      - name: Install Pygments, latexminted, PyYAML, and custom CP styles
         run: |
           pip install --upgrade pip
-          pip install pygments latexminted setuptools
+          pip install pygments latexminted setuptools pyyaml
           pip install --no-build-isolation -e ./latex
 
       - name: Install TeX Live (minted v3)
@@ -63,19 +83,13 @@ jobs:
             collection-pictures
             inconsolata
 
-      - name: Build PDF (${{ matrix.theme }})
-        run: |
-          if [ "${{ matrix.theme }}" = "modern_light" ]; then
-            OUT="dist/template.pdf"
-          else
-            OUT="dist/template_${{ matrix.theme }}.pdf"
-          fi
-          python .github/scripts/build_pdf.py --theme "${{ matrix.theme }}" --out "$OUT"
+      - name: Build PDF (${{ matrix.edition }} / ${{ matrix.theme }})
+        run: python .github/scripts/build_pdf.py --edition "${{ matrix.edition }}" --theme "${{ matrix.theme }}" --out "dist/${{ matrix.out }}"
 
-      - name: Upload PDF artifact (${{ matrix.theme }})
+      - name: Upload PDF artifact (${{ matrix.out }})
         uses: actions/upload-artifact@v4
         with:
-          name: template-${{ matrix.theme }}
+          name: pdf-${{ matrix.edition }}-${{ matrix.theme }}
           path: dist/*.pdf
 
   release:
@@ -87,7 +101,7 @@ jobs:
       - name: Download all built PDFs
         uses: actions/download-artifact@v4
         with:
-          pattern: template-*
+          pattern: pdf-*
           merge-multiple: true
           path: dist
 

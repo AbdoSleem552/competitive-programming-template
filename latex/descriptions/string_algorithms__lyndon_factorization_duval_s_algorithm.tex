@@ -1,0 +1,17 @@
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} \cpx{O(N)} for factoring the string.
+    \item \textbf{Space Complexity:} \cpx{O(1)} auxiliary space.
+    \item \textbf{Usage:} Factoring a string $S$ into a sequence of Lyndon words $w_1 \ge w_2 \ge \dots \ge w_k$ such that $w_1 w_2 \dots w_k = S$.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item \textbf{Lyndon Word:} A string that is strictly smaller in lexicographical order than all of its proper suffixes (e.g., \texttt{"a"}, \texttt{"b"}, \texttt{"ab"}, \texttt{"aab"}). The Chen-Fox-Lyndon theorem states this factorization is unique.
+    \item \textbf{Duval's Algorithm:} Maintains a pre-simple string (a Lyndon word followed by a number of its repetitions and a prefix of it). When the pattern breaks lexicographically, it greedily cuts off the completed Lyndon words.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item \textbf{Minimal String Rotation:} Finding the lexicographically smallest cyclic shift of a string in \cpx{O(N)}. By concatenating $S+S$ and running Duval's, the starting position of the first factor that crosses or touches index $N$ is the start of the minimal rotation.
+\end{itemize}

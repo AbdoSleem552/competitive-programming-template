@@ -1,0 +1,20 @@
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Build Time Complexity:} \cpx{O(N \log N)} to partition the space recursively.
+    \item \textbf{Query Time Complexity:} \cpx{O(\log N)} on average for Nearest Neighbor Search. \cpx{O(\sqrt{N})} worst-case for 2D.
+    \item \textbf{Space Complexity:} \cpx{O(N)} to store the tree nodes.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item A KD-Tree is a binary space partitioning tree that recursively divides points in $k$-dimensional space. 
+    \item At each depth, the splitting hyperplane alternates axes (e.g., X at even depths, Y at odd depths). 
+    \item \texttt{nth\_element} is used to find the median point in \cpx{O(N)} time to ensure a perfectly balanced tree.
+    \item \textbf{Generics:} This implementation is generalized using C++ templates. You can pass in different distance metric structs (\texttt{EuclideanSquared}, \texttt{Manhattan}, \texttt{Chebyshev}) to effortlessly change the behavior of the tree.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item Finding the nearest neighbor to a query point in 2D or 3D space.
+    \item Range searches (finding all points within a specific bounding box or radius).
+\end{itemize}

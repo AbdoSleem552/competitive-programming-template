@@ -1,0 +1,20 @@
+\textbf{Problem Statement:} \\
+There are $N$ stones, the $i$-th stone has height $h_i$ ($h_1 < h_2 < \dots < h_n$).
+A frog can jump from stone $i$ to stone $j$ ($i < j$).
+The cost to jump from $i$ to $j$ is $(h_j - h_i)^2 + C$.
+Find the minimum cost to reach stone $N$ starting from stone 1.
+
+\textbf{DP Formulation:} \\
+\[ dp[i] = \min_{j < i} \{ dp[j] + (h_i - h_j)^2 + C \} \]
+\[ dp[i] = \min_{j < i} \{ dp[j] + h_i^2 - 2h_i h_j + h_j^2 + C \} \]
+\[ dp[i] = h_i^2 + C + \min_{j < i} \{ (-2h_j) \cdot h_i + (dp[j] + h_j^2) \} \]
+
+\textbf{Line Equation:} $y = mx + c$ \\
+Here: $x = h_i$, $m = -2 h_j$, $c = dp[j] + h_j^2$
+
+\textbf{Checking conditions for Deque CHT:}
+\begin{itemize}
+    \item \textbf{Queries (x):} $h_i$ is strictly increasing. (Condition MET)
+    \item \textbf{Slopes (m):} $-2 h_j$ is strictly decreasing since $h_j$ is increasing. (Condition MET)
+\end{itemize}
+Since both conditions are met, standard Deque CHT is perfect!

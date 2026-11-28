@@ -1,0 +1,13 @@
+The Tonelli-Shanks algorithm solves the congruence $x^2 \equiv n \pmod p$ for a prime $p$.
+First, we check if $n$ is a quadratic residue modulo $p$ using Euler's criterion: $n^{(p-1)/2} \equiv 1 \pmod p$.
+\begin{itemize}
+    \item \textbf{Fast path for $p \equiv 3 \pmod 4$:} The solution is simply $x \equiv n^{(p+1)/4} \pmod p$.
+    \item \textbf{General case:} Factor $p-1 = Q \cdot 2^S$ with $Q$ odd.
+\end{itemize}
+Find a quadratic non-residue $z$ and initialize:
+\[ M = S, \quad c = z^Q \bmod p, \quad t = n^Q \bmod p, \quad R = n^{(Q+1)/2} \bmod p \]
+The algorithm maintains the loop invariant $R^2 \equiv t \cdot n \pmod p$.
+While $t \neq 1$, find the smallest $0 < i < M$ such that $t^{2^i} \equiv 1 \pmod p$. Then update:
+\[ b = c^{2^{M-i-1}} \bmod p \]
+\[ R = R \cdot b \bmod p, \quad t = t \cdot b^2 \bmod p, \quad c = b^2 \bmod p, \quad M = i \]
+The variable $M$ strictly decreases, guaranteeing termination. The final answer is $R$.

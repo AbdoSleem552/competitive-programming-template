@@ -1,0 +1,11 @@
+This algorithm finds all solutions to the congruence $x^k \equiv n \pmod p$ for a prime $p$.
+If $n = 0$, the only solution is $x = 0$. Otherwise, the process is:
+\begin{enumerate}
+    \item Find a primitive root $g$ modulo $p$.
+    \item Find the discrete logarithm $b$ such that $g^b \equiv n \pmod p$ using the Baby-step Giant-step algorithm.
+    \item Let the solution be $x = g^a \pmod p$. Substituting this into the original congruence gives $(g^a)^k \equiv g^b \pmod p$, which reduces to the linear congruence $k \cdot a \equiv b \pmod{p-1}$.
+    \item Let $d = \gcd(k, p-1)$. By Bézout's identity, the congruence has solutions if and only if $d$ divides $b$. If so, there are exactly $d$ solutions modulo $p-1$.
+    \item Use the Extended Euclidean Algorithm to solve $k \cdot X + (p-1) \cdot Y = d$ for $X$. A base solution is $a_0 = X \cdot (b / d) \pmod{p-1}$.
+    \item The $d$ solutions for $a$ are given by $a_i = (a_0 + i \cdot \frac{p-1}{d}) \bmod{p-1}$ for $i = 0, 1, \dots, d-1$.
+    \item The final roots are $x_i = g^{a_i} \pmod p$.
+\end{enumerate}

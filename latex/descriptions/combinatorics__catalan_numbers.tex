@@ -1,0 +1,17 @@
+\textbf{Mathematical Formulas:}
+\begin{itemize}
+    \item \textbf{Direct Formula:} $C_n = \frac{1}{n+1}\binom{2n}{n} = \frac{(2n)!}{(n+1)!n!} = \binom{2n}{n} - \binom{2n}{n+1}$
+    \item \textbf{Recurrence Relation:} $C_0 = 1, \quad C_{n} = \frac{2(2n-1)}{n+1} C_{n-1} \quad \text{for } n \ge 1$
+    \item \textbf{Convolution / DP:} $C_0 = 1, \quad C_{n} = \sum_{i=0}^{n-1} C_i C_{n-1-i} \quad \text{for } n \ge 1$
+\end{itemize}
+
+\textbf{When to Use / Combinatorial Interpretations (The ``Ideas''):} \\
+Many standard problems secretly map to the $n$-th Catalan number $C_n$. Look for:
+\begin{enumerate}
+    \item \textbf{Balanced Bracket Sequences:} Number of valid expressions containing $n$ pairs of parentheses.
+    \item \textbf{Dyck Paths:} Number of paths on a grid from $(0,0)$ to $(n,n)$ moving only Right and Up, without ever crossing the diagonal $y = x$.
+    \item \textbf{Polygon Triangulation:} Number of ways to cut a convex $(n+2)$-sided polygon into triangles using non-intersecting diagonals.
+    \item \textbf{Binary Search Trees (BST):} Number of unique structurally different BSTs that can be formed using $n$ distinct nodes.
+    \item \textbf{Handshakes / Chords:} Number of ways $2n$ points on a circle can be joined by $n$ non-intersecting chords (e.g., people shaking hands across a table).
+    \item \textbf{Mountain Ranges:} Number of mountain ranges formed with $n$ upstrokes and $n$ downstrokes that never dip below the horizon.
+\end{enumerate}

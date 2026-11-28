@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l c c c c c c}
+\hline
+\textbf{\textcolor{blue!80!black}{Feature}} & \textbf{\textcolor{blue!80!black}{\texttt{std::priority\_queue}}} & \textbf{\textcolor{blue!80!black}{\texttt{binary\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{pairing\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{thin\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{binomial\_heap}}} & \textbf{\textcolor{blue!80!black}{\texttt{rc\_binomial}}} \\
+\hline
+\textbf{push()} & \cpx{O(\log N)} & \cpx{O(\log N)} & \textcolor{green!60!black}{\cpx{O(1)}} & \textcolor{green!60!black}{\cpx{O(1)}} & \cpx{O(\log N)} worst & \textcolor{green!60!black}{\cpx{O(1)}} amort. \\
+\textbf{pop()} & \cpx{O(\log N)} & \cpx{O(\log N)} & \cpx{O(\log N)} amort. & \cpx{O(\log N)} worst & \cpx{O(\log N)} worst & \cpx{O(\log N)} amort. \\
+\textbf{join()} & \cpx{O(N)} & \cpx{O(N)} & \textcolor{green!60!black}{\cpx{O(1)}} & \cpx{O(N)} & \cpx{O(\log N)} worst & \cpx{O(\log N)} worst \\
+\textbf{modify()} & \textcolor{gray}{N/A} & \cpx{O(\log N)} & \textcolor{green!60!black}{\cpx{O(1)}} amort. & \textcolor{green!60!black}{\cpx{O(1)}} amort. & \cpx{O(\log N)} worst & \cpx{O(\log N)} worst \\
+\textbf{Iterator Validity} & \textcolor{gray}{N/A} & \textcolor{red!80!black}{Invalidates} & \textcolor{green!60!black}{Safe} & \textcolor{green!60!black}{Safe} & \textcolor{green!60!black}{Safe} & \textcolor{green!60!black}{Safe} \\
+\textbf{Cache Locality} & \textcolor{green!60!black}{Excellent} & \textcolor{green!60!black}{Excellent} & \textcolor{red!80!black}{Terrible} & \textcolor{red!80!black}{Terrible} & \textcolor{red!80!black}{Terrible} & \textcolor{red!80!black}{Terrible} \\
+\textbf{Persistence} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} & \textcolor{red!80!black}{No} \\
+\textbf{Memory ($10^6$ ints)} & \textcolor{green!60!black}{$\sim 3.8$ MB} & \textcolor{green!60!black}{$\sim 3.8$ MB} & \textcolor{red!80!black}{$\sim 30.5$ MB} & \textcolor{red!80!black}{$\sim 45.7$ MB} & \textcolor{red!80!black}{$\sim 34$ MB} & \textcolor{red!80!black}{$\sim 34$ MB} \\
+\hline
+\end{tabular}
+}
+\end{table}

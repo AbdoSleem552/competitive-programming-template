@@ -10,6 +10,7 @@
 # Ignore the temporary build folder
 .temp_build/
 dist/
+latex/template.tex
 *.pdf
 *.pyc
 *.minted

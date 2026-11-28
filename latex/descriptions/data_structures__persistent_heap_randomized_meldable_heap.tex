@@ -1,0 +1,19 @@
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} Expected \cpx{O(\log N)} for push, pop, and merge.
+    \item \textbf{Space Complexity:} \cpx{O(\log N)} extra nodes created per operation.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item Implements a min-heap where operations (like push and pop) do not destroy the old version.
+    \item Every operation returns a new root identifier.
+    \item When merging two heaps, it recursively merges one heap into either the left or right child of the other, chosen at random. This randomization guarantees an expected tree height of \cpx{O(\log N)}.
+    \item During a merge, only the path to the modified child is copied, leaving previous structures intact.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item K-th shortest path problems (like Eppstein's Algorithm).
+    \item Problems requiring you to branch off past states of a priority queue efficiently (time travel).
+\end{itemize}

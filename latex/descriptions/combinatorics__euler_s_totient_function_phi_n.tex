@@ -1,0 +1,9 @@
+Euler's Totient Function, denoted as $\phi(n)$, counts the number of integers between $1$ and $n$ that are coprime to $n$ (i.e., $\gcd(n, k) = 1$). For example, $\phi(10) = 4$ for $\{1, 3, 7, 9\}$.
+
+In competitive programming, $\phi(n)$ is a cornerstone of Number Theory. It is heavily used in:
+\begin{itemize}
+    \item \textbf{1. Modular Multiplicative Inverse (Non-Prime Modulo):} If $\gcd(a, m) = 1$, Euler's Theorem states $a^{\phi(m)} \equiv 1 \pmod m$, which yields $a^{-1} \equiv a^{\phi(m) - 1} \pmod m$.
+    \item \textbf{2. Fast GCD Sums:} $\sum_{i=1}^n \gcd(i, n) = \sum_{d|n} d \cdot \phi\left(\frac{n}{d}\right)$. Reduces $O(N \log N)$ to $O(\sqrt{N})$.
+    \item \textbf{3. Combinatorics \& Burnside's Lemma:} Group rotations by GCD to optimize Burnside's: $\frac{1}{N} \sum_{d|N} \phi\left(\frac{N}{d}\right) \cdot C^d$.
+    \item \textbf{4. Irreducible Fractions (Farey Sequences):} The number of irreducible fractions with denominator $Y$ is exactly $\phi(Y)$.
+\end{itemize}

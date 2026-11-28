@@ -1,0 +1,46 @@
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Build:} \cpx{O(N·|\(\Sigma\)|)} where $|\Sigma| = 26$. Array-based transitions for speed.
+    \item \textbf{States:} At most $2N$ states. Memory: \cpx{O(N·|\(\Sigma\)|)}.
+    \item \textbf{Generalized SAM:} Call \fn{reset\_last()} before each new independent string.
+\end{itemize}
+
+\textbf{Functions that do NOT need \fn{build\_helpers()}:}
+\begin{itemize}
+    \item \fn{get\_lcs(T)} \quad \cpx{O(|T|)} \quad -- Longest Common Substring with $T$. Traverses \fn{next} and \fn{link} only.
+    \item \fn{get\_first\_occurrence(P)} \quad \cpx{O(|P|)} \quad -- Earliest 0-indexed start of $P$. \fn{first\_pos} is set during \fn{extend()}.
+    \item \fn{get\_shortest\_non\_appearing()} \quad \cpx{O(N·|\(\Sigma\)|)} \quad -- BFS on \fn{next} to find the shortest absent string.
+    \item \fn{get\_smallest\_cyclic\_shift(n)} \quad \cpx{O(n·|\(\Sigma\)|)} \quad -- Greedily follows smallest edge. Build SAM on $S+S$.
+\end{itemize}
+
+\textbf{Functions that NEED \fn{build\_helpers()} (call once after all inserts):}
+\begin{itemize}
+    \item \fn{get\_occurrence\_count(P)} \quad \cpx{O(|P|)} \quad -- Exact count. Needs \fn{cnt} propagated through suffix-link tree.
+    \item \fn{get\_all\_occurrences(P)} \quad \cpx{O(|P|+occ)} \quad -- All positions. DFS on \fn{link\_tree}.
+    \item \fn{get\_longest\_repeating\_substring(k)} \quad \cpx{O(N)} \quad -- Longest substring with $\ge k$ occurrences.
+    \item \fn{get\_kth\_substring(k)} \quad \cpx{O(|ans|·|\(\Sigma\)|)} \quad -- Lex $k$-th distinct substring. Needs \fn{paths} DP.
+    \item \fn{get\_distinct\_counts\_per\_frequency()} \quad \cpx{O(N)} \quad -- Returns \texttt{vector<pair<ll,ll>>} of (frequency, \#distinct) pairs. Each state $i$ holds $\fn{st}[i].\fn{len} - \fn{st}[\fn{st}[i].\fn{link}].\fn{len}$ distinct substrings all with count $\fn{st}[i].\fn{cnt}$. For \texttt{"abab"}: \{(2,3),(1,4)\}.
+\end{itemize}
+
+\textbf{Functions that NEED \fn{build\_lifting()} (independent of \fn{build\_helpers()}):} \\
+\fn{build\_lifting()} does a lazy recursive DFS on the suffix-link tree. Fills \fn{pref\_state[i]}, \fn{up[u][j]}, \fn{depth[u]} in \cpx{O(N log N)}.
+
+\textbf{Core primitive:} \fn{get\_state(l, r)} \quad \cpx{O(log N)} \quad -- Returns the canonical SAM state for $s[l..r]$ by binary-lifting from \fn{pref\_state[r]} upward. All functions below call this first. Returns $-1$ for invalid input.
+\begin{itemize}
+    \item \fn{get\_first\_occurrence(l, r)} \quad \cpx{O(log N)} \quad -- Earliest start of $s[l..r]$ via \fn{first\_pos}.
+    \item \fn{get\_occurrence\_count(l, r)} \quad \cpx{O(log N)} \quad -- Reads \fn{cnt}. \textit{Also needs \fn{build\_helpers()}.}
+    \item \fn{get\_all\_occurrences(l, r)} \quad \cpx{O(log N + occ)} \quad -- DFS on subtree. \textit{Also needs \fn{build\_helpers()}.}
+    \item \fn{are\_substrings\_equal(l1,r1,l2,r2)} \quad \cpx{O(log N)} \quad -- True iff both map to the same canonical state.
+    \item \fn{get\_lca(u, v)} \quad \cpx{O(log N)} \quad -- LCA in suffix-link tree; \fn{st[lca].len} = longest common substring length.
+    \item \fn{get\_lcs\_of\_prefixes(r1, r2)} \quad \cpx{O(log N)} \quad -- LCS length of $s[0..r_1]$ and $s[0..r_2]$ via \fn{st[lca].len}.
+    \item \fn{get\_lcs\_of\_substrings(l1,r1,l2,r2)} \quad \cpx{O(log N)} \quad -- Caps \fn{get\_lcs\_of\_prefixes} by both substring lengths.
+    \item \fn{get\_lcp(l1,r1,l2,r2)} \quad \cpx{O(log\textsuperscript{2} N)} \quad -- Binary search on length using \fn{are\_substrings\_equal}.
+    \item \fn{compare\_substrings(l1,r1,l2,r2)} \quad \cpx{O(log\textsuperscript{2} N)} \quad -- Lex compare via LCP then first differing char. Returns $-1$, $0$, $1$.
+\end{itemize}
+
+\textbf{Typical call order:}
+\begin{enumerate}
+    \item \fn{extend()} all characters.
+    \item \fn{build\_helpers()} -- for \fn{cnt}, \fn{paths}, \fn{link\_tree}. Skip if unneeded.
+    \item \fn{build\_lifting()} -- for index-based queries. Skip if unneeded.
+\end{enumerate}

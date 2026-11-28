@@ -1,0 +1,19 @@
+\textbf{Complexity \& Constraints:}
+\begin{itemize}
+    \item \textbf{Time Complexity:} \cpx{O(\log N)} for push, pop, and modify.
+    \item \textbf{Space Complexity:} \cpx{O(N)} auxiliary space where $N$ is the maximum node ID.
+\end{itemize}
+
+\textbf{Concepts \& How it works:}
+\begin{itemize}
+    \item Maintains a standard binary heap in a 1-indexed array.
+    \item Additionally maintains a \texttt{pos} array that maps each unique node \texttt{id} to its current index in the binary heap array.
+    \item When elements swap during \texttt{heapify\_up} or \texttt{heapify\_down}, their corresponding entries in \texttt{pos} are swapped.
+    \item This enables \cpx{O(1)} lookup of any element by ID, allowing its value to be modified in \cpx{O(\log N)} time.
+\end{itemize}
+
+\textbf{Applications:}
+\begin{itemize}
+    \item Highly optimized implementations of Dijkstra's Algorithm or Prim's MST Algorithm.
+    \item When the number of value updates is extremely high, standard \texttt{std::priority\_queue} (with lazy deletion) grows to $O(E)$ memory and takes $O(\log E)$ time per operation. An Indexed Min Heap keeps the heap size bounded to $O(V)$, ensuring strict $O(\log V)$ operations and $O(V)$ memory.
+\end{itemize}

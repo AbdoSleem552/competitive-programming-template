@@ -1,0 +1,25 @@
+After running \texttt{iter} prefix sum passes on $A$, calling \fn{add(A, L, R, iter)} is equivalent to performing:
+\[
+A[i] \mathrel{+}= \binom{i - L + \text{iter} - 1}{\text{iter} - 1} \quad \text{for all } L \le i \le R
+\]
+
+\textbf{Examples by \texttt{iter}:}
+\begin{itemize}
+    \item $\text{iter} = 1 \rightarrow$ adds $1, 1, 1, 1, \dots$ \quad (constant)
+    \item $\text{iter} = 2 \rightarrow$ adds $1, 2, 3, 4, \dots$ \quad (linear / arithmetic)
+    \item $\text{iter} = 3 \rightarrow$ adds $1, 3, 6, 10, \dots$ \quad (triangular numbers)
+    \item $\text{iter} = 4 \rightarrow$ adds $1, 4, 10, 20, \dots$ \quad (tetrahedral numbers)
+\end{itemize}
+
+\textbf{Complexity:}
+\begin{itemize}
+    \item \textbf{Update:} \cpx{O(iter)} per call (assuming \cpx{O(1)} \fn{nCr}).
+    \item \textbf{Build:} \cpx{O(iter \(\cdot\) N)} total for the final prefix sum passes.
+\end{itemize}
+
+\textbf{Requirements:}
+\begin{itemize}
+    \item $0 \le L \le R < |A|$ and $\text{iter} \ge 1$.
+    \item Every call to \fn{add()} on the same array $A$ must use the same \texttt{iter}.
+    \item After all updates, run \texttt{iter} prefix sum passes on $A$ to get the final values.
+\end{itemize}

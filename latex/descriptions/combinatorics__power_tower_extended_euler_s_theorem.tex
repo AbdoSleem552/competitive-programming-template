@@ -1,0 +1,3 @@
+Extended Euler's Theorem handles cases where the base and modulo are \textbf{not} coprime:
+$$A^B \pmod M = \begin{cases} A^B \pmod M & \text{if } B < \phi(M) \\ A^{(B \bmod \phi(M)) + \phi(M)} \pmod M & \text{if } B \ge \phi(M) \end{cases}$$
+This allows calculating power towers $A_1^{A_2^{A_3^{\dots}}} \pmod M$ in $O(\log M)$ recursive steps, because $\phi(\phi(\dots(M)\dots))$ hits $1$ extremely fast. We implement a custom \texttt{ext\_mod} to handle the $+\phi(M)$ flag automatically.

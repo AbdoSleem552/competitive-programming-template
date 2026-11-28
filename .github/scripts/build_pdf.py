@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -75,11 +76,18 @@ def copy_project(src: Path, dst: Path) -> None:
             shutil.copy2(Path(root) / name, target_dir / name)
 
 
-def build_pdf(root_dir: Path, theme: str, output_path: Path, dry_run: bool = False) -> None:
-    """Preprocess C++ files, apply theme, and run 3 pdflatex passes."""
+def build_pdf(root_dir: Path, theme: str, edition: str, output_path: Path, dry_run: bool = False) -> None:
+    """Generate LaTeX from catalog, preprocess C++ files, apply theme, and run 3 pdflatex passes."""
+    scripts_dir = root_dir / "latex" / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    from generate_tex import generate_tex  # noqa: PLC0415
+
     with tempfile.TemporaryDirectory(prefix="cp_template_build_") as tmp:
         tmp_dir = Path(tmp)
         copy_project(root_dir, tmp_dir)
+
+        generate_tex(tmp_dir, edition, tmp_dir / "latex" / "template.tex")
 
         if theme:
             cpp_fmt = tmp_dir / "latex" / "cpp_format.tex"
@@ -98,7 +106,7 @@ def build_pdf(root_dir: Path, theme: str, output_path: Path, dry_run: bool = Fal
             return
 
         for pass_num in range(1, 4):
-            print(f"Running pdflatex pass {pass_num}/3 (theme={theme or 'default'})...")
+            print(f"Running pdflatex pass {pass_num}/3 (edition={edition}, theme={theme or 'default'})...")
             proc = subprocess.run(
                 ["pdflatex", "-shell-escape", "-interaction=nonstopmode", "latex/template.tex"],
                 cwd=tmp_dir,
@@ -121,25 +129,27 @@ def build_pdf(root_dir: Path, theme: str, output_path: Path, dry_run: bool = Fal
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build competitive programming template PDF.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
-    parser.add_argument("--theme", default="", help="Theme name inside themes/ (e.g. modern_light)")
+    parser.add_argument("--theme", default="", help="Theme name inside latex/themes/ (e.g. modern_light)")
+    parser.add_argument("--edition", default="full", help="Edition name in latex/editions.yaml (e.g. full, light)")
     parser.add_argument("--out", type=Path, help="Destination PDF path (used with --theme)")
-    parser.add_argument("--all-themes", action="store_true", help="Build all themes inside themes/")
+    parser.add_argument("--all-themes", action="store_true", help="Build all themes inside latex/themes/")
     parser.add_argument("--out-dir", type=Path, default=Path("dist"), help="Output directory for --all-themes")
-    parser.add_argument("--dry-run", action="store_true", help="Only run copy and preprocessing")
+    parser.add_argument("--dry-run", action="store_true", help="Only run copy, generation, and preprocessing")
     args = parser.parse_args()
 
     if args.all_themes:
         themes = sorted(p.stem for p in (args.root / "latex" / "themes").glob("*.tex"))
+        prefix = "template" if args.edition == "full" else f"template_{args.edition}"
         for theme in themes:
-            filename = "template.pdf" if theme == "modern_light" else f"template_{theme}.pdf"
+            filename = f"{prefix}.pdf" if theme == "modern_light" else f"{prefix}_{theme}.pdf"
             out_path = args.out_dir / filename
-            build_pdf(args.root, theme, out_path, dry_run=args.dry_run)
+            build_pdf(args.root, theme, args.edition, out_path, dry_run=args.dry_run)
         return
 
     if not args.out:
         parser.error("--out is required unless --all-themes is specified")
 
-    build_pdf(args.root, args.theme, args.out, dry_run=args.dry_run)
+    build_pdf(args.root, args.theme, args.edition, args.out, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":
