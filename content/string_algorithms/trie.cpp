@@ -1,31 +1,36 @@
-struct Node {
-    Node* child[26];
-    bool end;
-    Node() {
-        memset(child, NULL, sizeof(child));
-        end = false;
-    }
-};
-
 struct Trie {
-    Node* root;
-    Trie() {
-        root = new Node();
+    struct Node {
+        int child[26]{}; // 0 means null (safe because nothing ever points back to root 0)
+        bool end = false;
+    };
+
+    vector<Node> t;
+
+    Trie(int max_nodes = 1) {
+        t.reserve(max_nodes);
+        t.emplace_back(); // root at index 0
     }
-    void add(string s) {
-        Node* cur = root;
-        for (auto c : s) {
-            if (!cur->child[c - 'a']) cur->child[c - 'a'] = new Node();
-            cur = cur->child[c - 'a'];
+
+    void add(const string& s) {
+        int cur = 0;
+        for (char c : s) {
+            int idx = c - 'a';
+            if (!t[cur].child[idx]) {
+                t[cur].child[idx] = t.size();
+                t.emplace_back();
+            }
+            cur = t[cur].child[idx];
         }
-        cur->end = true;
+        t[cur].end = true;
     }
-    bool find(string s) {
-        Node* cur = root;
-        for (auto c : s) {
-            if (!cur->child[c - 'a']) return false;
-            cur = cur->child[c - 'a'];
+
+    bool find(const string& s) const {
+        int cur = 0;
+        for (char c : s) {
+            int idx = c - 'a';
+            if (!t[cur].child[idx]) return false;
+            cur = t[cur].child[idx];
         }
-        return cur->end;
+        return t[cur].end;
     }
 };
