@@ -1,11 +1,8 @@
-"""Generate a LaTeX template file from latex/catalog.yaml and latex/editions.yaml."""
+"""Generate a LaTeX template file from build/catalog.yaml and build/editions.yaml."""
 
 import argparse
 from pathlib import Path
 import yaml
-
-
-EXCLUDED_ROOT_DIRS = {".git", ".github", ".temp_build", ".vscode", "_minted", "dist", "latex"}
 
 
 def load_yaml(path: Path):
@@ -14,16 +11,19 @@ def load_yaml(path: Path):
 
 
 def check_catalog(root_dir: Path, catalog: list[dict]) -> list[str]:
-    """Validate all referenced files exist and report uncatalogued .cpp files."""
+    """Validate referenced files exist, no content .cpp is uncatalogued, and no description .tex is orphaned."""
     errors: list[str] = []
     referenced_cpp: set[str] = set()
+    referenced_desc: set[str] = set()
 
     for sec in catalog:
         for item in sec.get("items", []):
             for key in ("description", "after"):
                 p = item.get(key)
-                if p and not (root_dir / p).is_file():
-                    errors.append(f"Missing {key} file: {p}")
+                if p:
+                    referenced_desc.add(p)
+                    if not (root_dir / p).is_file():
+                        errors.append(f"Missing {key} file: {p}")
 
             if item.get("file"):
                 f = item["file"]
@@ -32,8 +32,10 @@ def check_catalog(root_dir: Path, catalog: list[dict]) -> list[str]:
                     errors.append(f"Missing cpp file: {f}")
 
             for ex in item.get("extras", []):
-                if ex.get("description") and not (root_dir / ex["description"]).is_file():
-                    errors.append(f"Missing extra description: {ex['description']}")
+                if ex.get("description"):
+                    referenced_desc.add(ex["description"])
+                    if not (root_dir / ex["description"]).is_file():
+                        errors.append(f"Missing extra description: {ex['description']}")
                 if ex.get("file"):
                     referenced_cpp.add(ex["file"])
                     if not (root_dir / ex["file"]).is_file():
@@ -41,20 +43,31 @@ def check_catalog(root_dir: Path, catalog: list[dict]) -> list[str]:
 
             ex_block = item.get("example")
             if ex_block:
-                if ex_block.get("description") and not (root_dir / ex_block["description"]).is_file():
-                    errors.append(f"Missing example description: {ex_block['description']}")
+                if ex_block.get("description"):
+                    referenced_desc.add(ex_block["description"])
+                    if not (root_dir / ex_block["description"]).is_file():
+                        errors.append(f"Missing example description: {ex_block['description']}")
                 if ex_block.get("file"):
                     referenced_cpp.add(ex_block["file"])
                     if not (root_dir / ex_block["file"]).is_file():
                         errors.append(f"Missing example cpp file: {ex_block['file']}")
 
-    for topic_dir in sorted(root_dir.iterdir()):
-        if not topic_dir.is_dir() or topic_dir.name in EXCLUDED_ROOT_DIRS or topic_dir.name.startswith(".") or topic_dir.name.startswith("--"):
-            continue
-        for cpp in sorted(topic_dir.glob("*.cpp")):
-            rel = cpp.relative_to(root_dir).as_posix()
-            if rel not in referenced_cpp:
-                errors.append(f"Uncatalogued cpp file: {rel}")
+    content_dir = root_dir / "content"
+    if not content_dir.is_dir():
+        errors.append("Missing content/ directory")
+        return errors
+
+    for cpp in sorted(content_dir.rglob("*.cpp")):
+        rel = cpp.relative_to(root_dir).as_posix()
+        if rel not in referenced_cpp:
+            errors.append(f"Uncatalogued cpp file: {rel}")
+
+    desc_dir = content_dir / "descriptions"
+    if desc_dir.is_dir():
+        for tex in sorted(desc_dir.glob("*.tex")):
+            rel = tex.relative_to(root_dir).as_posix()
+            if rel not in referenced_desc:
+                errors.append(f"Unused description file: {rel}")
 
     return errors
 
@@ -116,21 +129,21 @@ def render_content(root_dir: Path, catalog: list[dict], edition_name: str, editi
 
 
 def generate_tex(root_dir: Path, edition_name: str, out_path: Path) -> None:
-    editions = load_yaml(root_dir / "latex" / "editions.yaml")
+    editions = load_yaml(root_dir / "build" / "editions.yaml")
     if edition_name not in editions:
         available = ", ".join(editions.keys())
         raise ValueError(f"Unknown edition '{edition_name}'. Available: {available}")
 
     cfg = editions[edition_name]
-    catalog = load_yaml(root_dir / "latex" / "catalog.yaml")
-    base = (root_dir / "latex" / "template_base.tex").read_text(encoding="utf-8")
+    catalog = load_yaml(root_dir / "build" / "catalog.yaml")
+    base = (root_dir / "build" / "template_base.tex").read_text(encoding="utf-8")
 
     cover = ""
     if cfg.get("cover", True):
         cover = (
             "\\begin{titlepage}\n"
             "    \\begin{tikzpicture}[remember picture,overlay]\n"
-            "        \\node[inner sep=0pt] at (current page.center) {\\includegraphics[width=\\paperwidth,height=\\paperheight]{latex/assets/cover.jpg}};\n"
+            "        \\node[inner sep=0pt] at (current page.center) {\\includegraphics[width=\\paperwidth,height=\\paperheight]{build/assets/cover.jpg}};\n"
             "    \\end{tikzpicture}\n"
             "\\end{titlepage}"
         )
@@ -161,25 +174,29 @@ def generate_tex(root_dir: Path, edition_name: str, out_path: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate LaTeX template from catalog.yaml.")
+    parser = argparse.ArgumentParser(description="Generate LaTeX template from build/catalog.yaml.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
-    parser.add_argument("--edition", default="full", help="Edition name in latex/editions.yaml")
+    parser.add_argument("--edition", default="full", help="Edition name in build/editions.yaml")
     parser.add_argument("--out", type=Path, help="Output .tex path")
-    parser.add_argument("--check", action="store_true", help="Verify catalog references and check for uncatalogued .cpp files")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify catalog references, uncatalogued .cpp files, and unused description .tex files",
+    )
     args = parser.parse_args()
 
-    catalog = load_yaml(args.root / "latex" / "catalog.yaml")
+    catalog = load_yaml(args.root / "build" / "catalog.yaml")
     if args.check:
         errors = check_catalog(args.root, catalog)
         if errors:
             for err in errors:
                 print(f"ERROR: {err}")
             raise SystemExit(1)
-        print("Catalog check passed: all files exist and all .cpp files are catalogued.")
+        print("Catalog check passed: all files exist, all .cpp files are catalogued, and no descriptions are unused.")
         if not args.out:
             return
 
-    out_path = args.out or (args.root / "latex" / "template.tex")
+    out_path = args.out or (args.root / "build" / "template.tex")
     generate_tex(args.root, args.edition, out_path)
     print(f"Generated {out_path} (edition={args.edition})")
 

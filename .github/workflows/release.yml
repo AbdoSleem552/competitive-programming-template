@@ -22,17 +22,17 @@ jobs:
       builds: ${{ steps.discover.outputs.builds }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Validate catalog.yaml
         run: |
           pip install pyyaml
-          python latex/scripts/generate_tex.py --check
+          python build/scripts/generate_tex.py --check
 
       - name: Discover build matrix
         id: discover
@@ -49,7 +49,7 @@ jobs:
               "monokai",
               "dark_high_contrast",
           ]
-          existing = {p.stem for p in pathlib.Path("latex/themes").glob("*.tex")}
+          existing = {p.stem for p in pathlib.Path("build/themes").glob("*.tex")}
           ordered = [t for t in preferred if t in existing] + sorted(existing - set(preferred))
 
           matrix = []
@@ -73,10 +73,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -84,7 +84,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install pygments latexminted setuptools pyyaml
-          pip install --no-build-isolation -e ./latex
+          pip install --no-build-isolation -e ./build
 
       - name: Install TeX Live (minted v3)
         uses: zauguin/install-texlive@v4
@@ -98,10 +98,10 @@ jobs:
             inconsolata
 
       - name: Build PDF (${{ matrix.edition }} / ${{ matrix.theme }})
-        run: python .github/scripts/build_pdf.py --edition "${{ matrix.edition }}" --theme "${{ matrix.theme }}" --out "dist/${{ matrix.out }}"
+        run: python build/scripts/build_pdf.py --edition "${{ matrix.edition }}" --theme "${{ matrix.theme }}" --out "dist/${{ matrix.out }}"
 
       - name: Upload PDF artifact (${{ matrix.out }})
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pdf-${{ matrix.edition }}-${{ matrix.theme }}
           path: dist/*.pdf
@@ -113,14 +113,14 @@ jobs:
 
     steps:
       - name: Download Full Edition PDFs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: pdf-full-*
           merge-multiple: true
           path: dist
 
       - name: Create Full Edition Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}
           name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }} — Full Reference Edition"
@@ -136,14 +136,14 @@ jobs:
 
     steps:
       - name: Download Contest Edition PDFs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: pdf-contest-*
           merge-multiple: true
           path: dist
 
       - name: Create Contest Edition Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}-contest"
           name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }} — Contest Edition (2-Column Compact)"

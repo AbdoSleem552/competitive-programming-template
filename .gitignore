@@ -7,12 +7,14 @@
 *.synctex.gz
 *.toc
 
-# Ignore the temporary build folder
+# Generated artifacts & caches
 .temp_build/
 dist/
-latex/template.tex
+build/template.tex
+build/build/
 *.pdf
 *.pyc
+__pycache__/
 *.minted
 *.data.minted
 _minted*/

@@ -18,10 +18,13 @@
     <img src="https://img.shields.io/badge/Latest_Release-All_8_Themes-6e40c9?style=flat-square&logo=github" alt="Latest Release">
   </a>
   <a href="https://github.com/AbdoSleem552/competitive-programming-template/actions/workflows/release.yml">
-    <img src="https://github.com/AbdoSleem552/competitive-programming-template/actions/workflows/release.yml/badge.svg" alt="Build & Release PDFs">
+    <img src="https://img.shields.io/badge/Build_%26_Release_PDFs-CI-blue?style=flat-square&logo=githubactions&logoColor=white" alt="Build & Release PDFs">
   </a>
   <a href="CONTRIBUTING.md">
     <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square&logo=git&logoColor=white" alt="Contributing Guide">
+  </a>
+  <a href="AGENTS.md">
+    <img src="https://img.shields.io/badge/AI_Workflow-AGENTS.md-8957e5?style=flat-square&logo=openai&logoColor=white" alt="AI Agent Guide">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="License: MIT">
@@ -46,7 +49,7 @@
 
 ## Quick Downloads
 
-Every release tag (e.g., `v1.0`) is compiled automatically by GitHub Actions into **two separate GitHub Releases** driven by a single catalog ([latex/catalog.yaml](latex/catalog.yaml)) and edition config ([latex/editions.yaml](latex/editions.yaml)). Pick the edition that matches your workflow:
+Every release tag (e.g., `v1.0`) is compiled automatically by GitHub Actions into **two separate GitHub Releases** driven by [build/catalog.yaml](build/catalog.yaml) and [build/editions.yaml](build/editions.yaml). Pick the edition that fits your workflow:
 
 <table>
   <thead>
@@ -93,7 +96,7 @@ Every release tag (e.g., `v1.0`) is compiled automatically by GitHub Actions int
 
 ## Theme Gallery
 
-All **8 syntax-highlighted themes** are powered by custom Pygments styles ([latex/pygments_styles/](latex/pygments_styles)) and `minted` v3, complete with indent guides and bracket-pair colorization.
+All **8 syntax-highlighted themes** are powered by custom Pygments styles ([build/pygments_styles/](build/pygments_styles)) and `minted` v3, complete with indent guides and bracket-pair colorization.
 
 ### Full Edition — Direct 1-Click Downloads (`releases/latest`)
 
@@ -120,7 +123,7 @@ All **8 syntax-highlighted themes** are powered by custom Pygments styles ([late
 <summary><b>Contest Edition Assets (2-Column Compact — All 8 Themes)</b></summary>
 <br>
 
-Contest builds are published under dedicated `<tag>-contest` releases (marked as separate non-`latest` releases so `/releases/latest` always resolves to the Full Edition). Open the latest Contest release below and download your preferred theme:
+Contest builds are published under dedicated `<tag>-contest` releases (separate from `/releases/latest` so `/releases/latest` always resolves to the Full Edition). Open the latest Contest release below and download your preferred theme:
 
 [![Browse Contest Releases](https://img.shields.io/badge/Open_Contest_Releases-Choose_Any_Theme-0969da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases?q=contest)
 
@@ -145,25 +148,25 @@ Contest builds are published under dedicated `<tag>-contest` releases (marked as
 
 | Topic | Files | Highlights |
 | :--- | :---: | :--- |
-| [string_algorithms/](string_algorithms) | 38 | KMP, Z, Manacher, Suffix Array V2, Suffix Automaton V2, Suffix Tree, Eertree, Aho-Corasick, Duval, Main-Lorentz, FFT Matching |
-| [data_structures/](data_structures) | 39 | DSU (Rollback, Persistent, Partially Persistent), Dynamic Connectivity, Segment Tree (Lazy, Beats, Persistent, 2D, Sparse), Wavelet Tree, Li-Chao, Link-Cut Tree, KD-Tree, PBDS |
-| [geometry/](geometry) | 27 | Points/Lines/Segments, Triangles, Circles, Polygon Area/PIP/Convexity, Convex Hull, Polygon Clipping, Max Manhattan Distance |
-| [number_theory/](number_theory) | 24 | Miller-Rabin, Sieve / Segmented Sieve / SPF, Pollard's Rho (Big Numbers), BSGS, Tonelli-Shanks, K-th Roots Mod P, Mobius, Euler's Phi (Du-Sieve), Power Tower |
-| [graph_algorithms/](graph_algorithms) | 22 | Dijkstra, Bellman-Ford, Floyd, Dinic Max Flow, MCMF, Hopcroft-Karp, Randomized General Graph Matching, Tarjan/Kosaraju SCC, Bridges, 2-SAT, Bron-Kerbosch |
-| [tricks/](tricks) | 16 | Bitwise Range XOR/AND, Cyclic Median, Lehmer Code / K-th Permutation, Harmonic Lemma (`sum_of_remainders`, `total_divisors`), Pragmas |
-| [range_queries/](range_queries) | 15 | 2D Prefix & Partial Sums, Higher-Order Difference Array, Mo's Algorithm (Hilbert Curve, 3D Updates, On Trees), Sqrt Decomposition, Online MEX |
-| [dynamic_programming/](dynamic_programming) | 12 | LIS/LNDS, Divide & Conquer DP, SOS DP, Digit DP, Bitset Binary Splitting, Alien's Trick (WQS), Deque CHT, Knuth Optimization |
-| [math/](math) | 12 | Dinkelbach's Algorithm, Floor Sum, Barrett Reduction, Modular Arithmetic, Recursive Mod Inverse, Base Conversion, Exact K-th Roots |
-| [fibonacci_tricks/](fibonacci_tricks) | 11 | Fast Doubling, Matrix Form, Pisano Period, Sum & GCD Identities, Cassini Identity, Modulo Prime Properties |
-| [trees/](trees) | 11 | Centroid Decomposition, LCA (`O(1)` & Binary Lifting), HLD, DSU on Trees (Sack), Tree Path Hash, Rooted/Unrooted Tree Isomorphism |
-| [linear_algebra/](linear_algebra) | 10 | XOR Basis Vector, Berlekamp-Massey, Matrix Exponentiation, Gaussian Elimination (Real & `GF(2)`) |
-| [big_numbers/](big_numbers) | 8 | Arbitrary-Precision Add, Subtract, Compare, Multiply, Divide, Modulo, Big Numeric Base |
-| [convolution/](convolution) | 7 | FFT, NTT with Mod, FWHT (AND/OR/XOR), LCM/GCD Convolution, Subset Sum Convolution, Min-Plus Convolution, Online Convolution |
-| [combinatorics/](combinatorics) | 6 | `nCr`/`nPr` (with Precompute & Overflow Handling), Lucas's Theorem, Stars and Bars, Catalan Numbers |
-| [miscellaneous/](miscellaneous) | 5 | Fast I/O, Knight Move Distance, Josephus Problem, Random in Range, Halazona |
-| [game_theory/](game_theory) | 1 | Grundy Numbers with Fixed Moves |
+| [content/string_algorithms/](content/string_algorithms) | 38 | KMP, Z, Manacher, Suffix Array V2, Suffix Automaton V2, Suffix Tree, Eertree, Aho-Corasick, Duval, Main-Lorentz, FFT Matching |
+| [content/data_structures/](content/data_structures) | 39 | DSU (Rollback, Persistent, Partially Persistent), Dynamic Connectivity, Segment Tree (Lazy, Beats, Persistent, 2D, Sparse), Wavelet Tree, Li-Chao, Link-Cut Tree, KD-Tree, PBDS |
+| [content/geometry/](content/geometry) | 27 | Points/Lines/Segments, Triangles, Circles, Polygon Area/PIP/Convexity, Convex Hull, Polygon Clipping, Max Manhattan Distance |
+| [content/number_theory/](content/number_theory) | 24 | Miller-Rabin, Sieve / Segmented Sieve / SPF, Pollard's Rho (Big Numbers), BSGS, Tonelli-Shanks, K-th Roots Mod P, Mobius, Euler's Phi (Du-Sieve), Power Tower |
+| [content/graph_algorithms/](content/graph_algorithms) | 22 | Dijkstra, Bellman-Ford, Floyd, Dinic Max Flow, MCMF, Hopcroft-Karp, Randomized General Graph Matching, Tarjan/Kosaraju SCC, Bridges, 2-SAT, Bron-Kerbosch |
+| [content/tricks/](content/tricks) | 16 | Bitwise Range XOR/AND, Cyclic Median, Lehmer Code / K-th Permutation, Harmonic Lemma (`sum_of_remainders`, `total_divisors`), Pragmas |
+| [content/range_queries/](content/range_queries) | 15 | 2D Prefix & Partial Sums, Higher-Order Difference Array, Mo's Algorithm (Hilbert Curve, 3D Updates, On Trees), Sqrt Decomposition, Online MEX |
+| [content/dynamic_programming/](content/dynamic_programming) | 12 | LIS/LNDS, Divide & Conquer DP, SOS DP, Digit DP, Bitset Binary Splitting, Alien's Trick (WQS), Deque CHT, Knuth Optimization |
+| [content/math/](content/math) | 12 | Dinkelbach's Algorithm, Floor Sum, Barrett Reduction, Modular Arithmetic, Recursive Mod Inverse, Base Conversion, Exact K-th Roots |
+| [content/fibonacci_tricks/](content/fibonacci_tricks) | 11 | Fast Doubling, Matrix Form, Pisano Period, Sum & GCD Identities, Cassini Identity, Modulo Prime Properties |
+| [content/trees/](content/trees) | 11 | Centroid Decomposition, LCA (`O(1)` & Binary Lifting), HLD, DSU on Trees (Sack), Tree Path Hash, Rooted/Unrooted Tree Isomorphism |
+| [content/linear_algebra/](content/linear_algebra) | 10 | XOR Basis Vector, Berlekamp-Massey, Matrix Exponentiation, Gaussian Elimination (Real & `GF(2)`) |
+| [content/big_numbers/](content/big_numbers) | 8 | Arbitrary-Precision Add, Subtract, Compare, Multiply, Divide, Modulo, Big Numeric Base |
+| [content/convolution/](content/convolution) | 7 | FFT, NTT with Mod, FWHT (AND/OR/XOR), LCM/GCD Convolution, Subset Sum Convolution, Min-Plus Convolution, Online Convolution |
+| [content/combinatorics/](content/combinatorics) | 6 | `nCr`/`nPr` (with Precompute & Overflow Handling), Lucas's Theorem, Stars and Bars, Catalan Numbers |
+| [content/miscellaneous/](content/miscellaneous) | 5 | Fast I/O, Knight Move Distance, Josephus Problem, Random in Range, Halazona |
+| [content/game_theory/](content/game_theory) | 1 | Grundy Numbers with Fixed Moves |
 
-Plus dedicated LaTeX reference sections: **Divisibility Rules**, **Summation Formulas**, and **Binomial Coefficients & Lucas's Theorem**.
+Plus dedicated LaTeX reference sections in [content/descriptions/](content/descriptions): **Divisibility Rules**, **Summation Formulas**, and **Binomial Coefficients & Lucas's Theorem**.
 
 ---
 
@@ -171,15 +174,15 @@ Plus dedicated LaTeX reference sections: **Divisibility Rules**, **Summation For
 
 Want to add a new algorithm, optimize an existing implementation, or add LaTeX complexity notes?
 
-1. Add or update the `.cpp` file inside its topic folder (4-space indentation).
-2. *(Optional)* Add modular LaTeX notes in `latex/descriptions/<name>.tex`.
-3. Register or update the entry in [latex/catalog.yaml](latex/catalog.yaml) with `editions: [contest, full]` or `[full]`.
-4. Validate before opening a PR:
+1. Add or update the `.cpp` file inside [`content/<topic>/`](content) (4-space indentation).
+2. *(Optional)* Add modular LaTeX notes in [`content/descriptions/`](content/descriptions).
+3. Register or update the entry in [build/catalog.yaml](build/catalog.yaml) with `editions: [contest, full]` or `[full]`.
+4. Update counts/highlights in `README.md` if applicable and validate before opening a PR:
    ```bash
-   python latex/scripts/generate_tex.py --check
+   python build/scripts/generate_tex.py --check
    ```
 
-Read the full step-by-step guide in **[CONTRIBUTING.md](CONTRIBUTING.md)** for the complete `catalog.yaml` schema, LaTeX macros (`\fn{}`, `\cpx{}`), edition tagging rules, and local build testing instructions.
+Read **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full contributor walkthrough (`catalog.yaml` schema, `\fn{}` / `\cpx{}` LaTeX macros, edition tagging rules, and local testing). For AI coding assistants, see **[AGENTS.md](AGENTS.md)** for full-repository synchronization rules.
 
 ---
 
@@ -187,22 +190,23 @@ Read the full step-by-step guide in **[CONTRIBUTING.md](CONTRIBUTING.md)** for t
 
 ```text
 .
-├── .github/                  # GitHub Actions release workflow & cross-platform PDF builder
-├── latex/                    # Single-source catalog, editions, descriptions, themes & scripts
-│   ├── assets/               # Cover artwork
-│   ├── descriptions/         # Modular LaTeX descriptions & math reference sections
-│   ├── pygments_styles/      # Custom CP C++ Pygments lexer (cp-cpp) & 8 color themes
-│   ├── scripts/              # generate_tex.py (catalog -> .tex + validation)
-│   ├── themes/               # LaTeX theme color definitions
-│   ├── build_pdf.ps1         # Windows local PDF builder
-│   ├── catalog.yaml          # Single source of truth for all sections & editions
-│   ├── cpp_format.tex        # tcolorbox + minted v3 styling
-│   ├── editions.yaml         # Edition definitions (full, contest)
-│   ├── setup.py              # Editable Python package for custom Pygments styles/lexer
-│   └── template_base.tex     # LaTeX preamble & layout shell
-├── CONTRIBUTING.md           # Step-by-step contributor guide
-├── LICENSE                   # MIT License
-└── <topic>/                  # 17 competitive programming topic directories (*.cpp)
+├── .github/workflows/release.yml   # GitHub Actions matrix PDF builds & split releases
+├── content/                        # KACTL-style notebook content
+│   ├── <17 topic folders>/         # 264 competitive programming C++ files (*.cpp)
+│   └── descriptions/               # 61 modular LaTeX descriptions & math sections
+├── build/                          # Single-source PDF engine, config, themes & tooling
+│   ├── assets/                     # Cover artwork
+│   ├── pygments_styles/            # Custom CP C++ Pygments lexer (cp-cpp) & 8 styles
+│   ├── scripts/                    # generate_tex.py, build_pdf.py, build_pdf.ps1, rename_files.py
+│   ├── themes/                     # 8 LaTeX theme color definitions
+│   ├── catalog.yaml                # Single source of truth for sections, ordering & editions
+│   ├── cpp_format.tex              # tcolorbox + minted v3 styling & helper macros
+│   ├── editions.yaml               # Edition definitions (full, contest)
+│   ├── pyproject.toml              # Editable Python package config (cp-pygments-styles)
+│   └── template_base.tex           # LaTeX preamble & layout shell
+├── AGENTS.md                       # AI assistant guide & repo sync contract
+├── CONTRIBUTING.md                 # Human contributor guide
+└── LICENSE                         # MIT License
 ```
 
 ---
@@ -212,43 +216,41 @@ Read the full step-by-step guide in **[CONTRIBUTING.md](CONTRIBUTING.md)** for t
 ### Prerequisites
 - A TeX distribution with **`minted` v3** (e.g., MiKTeX on Windows or up-to-date TeX Live)
 - Python 3.10+ with `pygments`, `latexminted`, `setuptools`, and `pyyaml`:
-  ```powershell
+  ```bash
   pip install pygments latexminted setuptools pyyaml
-  pip install --no-build-isolation -e ./latex
+  pip install --no-build-isolation -e ./build
   ```
 
 <details>
-<summary><b>Windows (PowerShell) &amp; Cross-Platform (Python) Build Commands</b></summary>
+<summary><b>Cross-Platform (Python) &amp; Windows (PowerShell) Build Commands</b></summary>
 <br>
 
-**Windows (PowerShell):**
-```powershell
-# Full edition with default theme (modern_light -> template.pdf)
-.\latex\build_pdf.ps1
+**Cross-Platform (Python — Windows, Linux & macOS):**
+```bash
+# Validate catalog, content files, and descriptions
+python build/scripts/generate_tex.py --check
 
-# Compact 2-column contest edition (-> template-contest.pdf)
-.\latex\build_pdf.ps1 -Edition contest
+# Build default Full / Contest PDFs in repo root
+python build/scripts/build_pdf.py
+python build/scripts/build_pdf.py --edition contest
 
-# Specific theme
-.\latex\build_pdf.ps1 -Theme vscode_dark_modern
-.\latex\build_pdf.ps1 -Edition contest -Theme vscode_dark_modern
+# Build with a specific theme or custom output path
+python build/scripts/build_pdf.py --edition full --theme vscode_dark_modern --out dist/template-vscode-dark-modern.pdf
+
+# Build all 8 themes for an edition into dist/
+python build/scripts/build_pdf.py --edition full --all-themes --out-dir dist
+python build/scripts/build_pdf.py --edition contest --all-themes --out-dir dist
 
 # List all available themes
-.\latex\build_pdf.ps1 -Theme list
+python build/scripts/build_pdf.py --list-themes
 ```
 
-**Cross-Platform (Python):**
-```bash
-# Validate catalog
-python latex/scripts/generate_tex.py --check
-
-# Build a single PDF
-python .github/scripts/build_pdf.py --edition full --theme modern_light --out dist/template.pdf
-python .github/scripts/build_pdf.py --edition contest --theme modern_light --out dist/template-contest.pdf
-
-# Build all 8 themes for an edition
-python .github/scripts/build_pdf.py --edition full --all-themes --out-dir dist
-python .github/scripts/build_pdf.py --edition contest --all-themes --out-dir dist
+**Windows (PowerShell wrapper):**
+```powershell
+.\build\scripts\build_pdf.ps1
+.\build\scripts\build_pdf.ps1 -Edition contest
+.\build\scripts\build_pdf.ps1 -Theme vscode_dark_modern
+.\build\scripts\build_pdf.ps1 -Theme list
 ```
 
 </details>

@@ -1,1250 +1,1250 @@
 - section: String Algorithms
   items:
   - title: Prefix Function (KMP)
-    file: string_algorithms/prefix_function_kmp.cpp
+    file: content/string_algorithms/prefix_function_kmp.cpp
     editions:
     - contest
     - full
   - title: KMP
-    file: string_algorithms/kmp.cpp
+    file: content/string_algorithms/kmp.cpp
     editions:
     - full
   - title: Z Function
-    file: string_algorithms/z_function.cpp
+    file: content/string_algorithms/z_function.cpp
     editions:
     - contest
     - full
   - title: Manacher
-    file: string_algorithms/manacher.cpp
+    file: content/string_algorithms/manacher.cpp
     editions:
     - contest
     - full
   - title: Trie
-    file: string_algorithms/trie.cpp
+    file: content/string_algorithms/trie.cpp
     editions:
     - contest
     - full
   - title: Hashing
-    file: string_algorithms/hashing.cpp
+    file: content/string_algorithms/hashing.cpp
     editions:
     - contest
     - full
   - title: Hashing With LCP
-    file: string_algorithms/hashing_with_lcp.cpp
+    file: content/string_algorithms/hashing_with_lcp.cpp
     editions:
     - contest
     - full
   - title: 2D Hashing
-    file: string_algorithms/2d_hashing.cpp
+    file: content/string_algorithms/2d_hashing.cpp
     editions:
     - full
   - title: Hashing With Segment Tree
-    file: string_algorithms/hashing_with_segment_tree.cpp
+    file: content/string_algorithms/hashing_with_segment_tree.cpp
     editions:
     - full
   - title: Double Hashing
-    file: string_algorithms/double_hashing.cpp
+    file: content/string_algorithms/double_hashing.cpp
     editions:
     - contest
     - full
   - title: Unordered Double Hashing
-    file: string_algorithms/unordered_double_hashing.cpp
+    file: content/string_algorithms/unordered_double_hashing.cpp
     editions:
     - full
   - title: Suffix Array O(N LOG2(N))
-    file: string_algorithms/suffix_array_o_n_log2_n.cpp
+    file: content/string_algorithms/suffix_array_o_n_log2_n.cpp
     editions:
     - full
   - title: Suffix Array O(N LOG(N))
-    file: string_algorithms/suffix_array_o_n_log_n.cpp
+    file: content/string_algorithms/suffix_array_o_n_log_n.cpp
     editions:
     - contest
     - full
   - title: LCP Array
-    file: string_algorithms/lcp_array.cpp
+    file: content/string_algorithms/lcp_array.cpp
     editions:
     - contest
     - full
   - title: Suffix Array V2 (Feature-Rich + Sparse Table LCP)
-    description: latex/descriptions/string_algorithms__suffix_array_v2_feature_rich_sparse_table_lcp.tex
-    file: string_algorithms/suffix_array_v2.cpp
+    description: content/descriptions/string_algorithms__suffix_array_v2_feature_rich_sparse_table_lcp.tex
+    file: content/string_algorithms/suffix_array_v2.cpp
     example:
-      file: string_algorithms/suffix_array_v2_usage_example.cpp
+      file: content/string_algorithms/suffix_array_v2_usage_example.cpp
     editions:
     - full
   - title: Suffix Automaton
-    file: string_algorithms/suffix_automaton.cpp
+    file: content/string_algorithms/suffix_automaton.cpp
     example:
-      file: string_algorithms/suffix_automaton_usage_example.cpp
+      file: content/string_algorithms/suffix_automaton_usage_example.cpp
     editions:
     - contest
     - full
   - title: Suffix Automaton V2 (Feature-Rich + Generalized SAM)
-    description: latex/descriptions/string_algorithms__suffix_automaton_v2_feature_rich_generalized_sam.tex
-    file: string_algorithms/suffix_automaton_v2.cpp
+    description: content/descriptions/string_algorithms__suffix_automaton_v2_feature_rich_generalized_sam.tex
+    file: content/string_algorithms/suffix_automaton_v2.cpp
     example:
-      file: string_algorithms/suffix_automaton_v2_usage_example.cpp
+      file: content/string_algorithms/suffix_automaton_v2_usage_example.cpp
     editions:
     - full
   - title: Suffix Tree
-    description: latex/descriptions/string_algorithms__suffix_tree.tex
-    file: string_algorithms/suffix_tree.cpp
+    description: content/descriptions/string_algorithms__suffix_tree.tex
+    file: content/string_algorithms/suffix_tree.cpp
     example:
-      file: string_algorithms/suffix_tree_usage_example.cpp
+      file: content/string_algorithms/suffix_tree_usage_example.cpp
     editions:
     - full
   - title: Palindromic Tree (Eertree)
-    description: latex/descriptions/string_algorithms__palindromic_tree_eertree.tex
-    file: string_algorithms/palindromic_tree.cpp
+    description: content/descriptions/string_algorithms__palindromic_tree_eertree.tex
+    file: content/string_algorithms/palindromic_tree.cpp
     example:
-      file: string_algorithms/palindromic_tree_usage_example.cpp
-      description: latex/descriptions/string_algorithms__palindromic_tree_eertree_sub1.tex
+      file: content/string_algorithms/palindromic_tree_usage_example.cpp
+      description: content/descriptions/string_algorithms__palindromic_tree_eertree_sub1.tex
     editions:
     - full
   - title: Aho-Corasick automaton
-    file: string_algorithms/aho_corasick_automaton.cpp
+    file: content/string_algorithms/aho_corasick_automaton.cpp
     example:
-      file: string_algorithms/aho_corasick_automaton_usage_example.cpp
+      file: content/string_algorithms/aho_corasick_automaton_usage_example.cpp
     editions:
     - contest
     - full
   - title: Aho-Corasick Dynamic
-    file: string_algorithms/aho_corasick_dynamic.cpp
+    file: content/string_algorithms/aho_corasick_dynamic.cpp
     example:
-      file: string_algorithms/aho_corasick_dynamic_usage_example.cpp
+      file: content/string_algorithms/aho_corasick_dynamic_usage_example.cpp
     editions:
     - full
   - title: Binary Trie with XOR
-    file: string_algorithms/binary_trie_with_xor.cpp
+    file: content/string_algorithms/binary_trie_with_xor.cpp
     editions:
     - contest
     - full
   - title: MEX Trie
-    file: string_algorithms/mex_trie.cpp
+    file: content/string_algorithms/mex_trie.cpp
     editions:
     - full
   - title: Max XOR of 2 elements in array
-    file: string_algorithms/max_xor_of_2_elements_in_array.cpp
+    file: content/string_algorithms/max_xor_of_2_elements_in_array.cpp
     editions:
     - full
   - title: Get the L, R of the longest palindrome for many queries
-    file: string_algorithms/get_the_l_r_of_the_longest_palindrome_for_many_queries.cpp
+    file: content/string_algorithms/get_the_l_r_of_the_longest_palindrome_for_many_queries.cpp
     editions:
     - full
   - title: String Matching With FFT (with ? wildcards)
-    file: string_algorithms/string_matching_with_fft.cpp
+    file: content/string_algorithms/string_matching_with_fft.cpp
     editions:
     - contest
     - full
   - title: Bitset String Matching
-    file: string_algorithms/bitset_string_matching.cpp
+    file: content/string_algorithms/bitset_string_matching.cpp
     editions:
     - full
   - title: Lyndon Factorization (Duval's Algorithm)
-    description: latex/descriptions/string_algorithms__lyndon_factorization_duval_s_algorithm.tex
-    file: string_algorithms/lyndon_factorization.cpp
+    description: content/descriptions/string_algorithms__lyndon_factorization_duval_s_algorithm.tex
+    file: content/string_algorithms/lyndon_factorization.cpp
     example:
-      file: string_algorithms/lyndon_factorization_usage_example.cpp
+      file: content/string_algorithms/lyndon_factorization_usage_example.cpp
     editions:
     - full
   - title: Main-Lorentz (Find all squares)
-    description: latex/descriptions/string_algorithms__main_lorentz_find_all_squares.tex
-    file: string_algorithms/main_lorentz.cpp
+    description: content/descriptions/string_algorithms__main_lorentz_find_all_squares.tex
+    file: content/string_algorithms/main_lorentz.cpp
     example:
-      file: string_algorithms/main_lorentz_usage_example.cpp
+      file: content/string_algorithms/main_lorentz_usage_example.cpp
     editions:
     - full
 - section: Graph Algorithms
   items:
   - title: Dijkstra
-    file: graph_algorithms/dijkstra.cpp
+    file: content/graph_algorithms/dijkstra.cpp
     editions:
     - contest
     - full
   - title: Bellman-Ford (Detect Negative Cycles)
-    file: graph_algorithms/bellman_ford_detect_negative_cycles.cpp
+    file: content/graph_algorithms/bellman_ford_detect_negative_cycles.cpp
     editions:
     - contest
     - full
   - title: Floyd
-    file: graph_algorithms/floyd.cpp
+    file: content/graph_algorithms/floyd.cpp
     editions:
     - contest
     - full
   - title: Dinic Max Flow
-    description: latex/descriptions/graph_algorithms__dinic_max_flow.tex
-    file: graph_algorithms/dinic_max_flow.cpp
+    description: content/descriptions/graph_algorithms__dinic_max_flow.tex
+    file: content/graph_algorithms/dinic_max_flow.cpp
     example:
-      file: graph_algorithms/dinic_max_flow_usage_example.cpp
+      file: content/graph_algorithms/dinic_max_flow_usage_example.cpp
     editions:
     - contest
     - full
   - title: Min Cost Max Flow (SPFA)
-    description: latex/descriptions/graph_algorithms__min_cost_max_flow_spfa.tex
-    file: graph_algorithms/mcmf.cpp
+    description: content/descriptions/graph_algorithms__min_cost_max_flow_spfa.tex
+    file: content/graph_algorithms/mcmf.cpp
     example:
-      file: graph_algorithms/mcmf_usage_example.cpp
+      file: content/graph_algorithms/mcmf_usage_example.cpp
       title: Usage example (Assignment Problem)
     editions:
     - contest
     - full
   - title: Hopcroft-Karp (Bipartite Matching)
-    description: latex/descriptions/graph_algorithms__hopcroft_karp_bipartite_matching.tex
-    file: graph_algorithms/hopcroft_karp.cpp
+    description: content/descriptions/graph_algorithms__hopcroft_karp_bipartite_matching.tex
+    file: content/graph_algorithms/hopcroft_karp.cpp
     example:
-      file: graph_algorithms/hopcroft_karp_usage_example.cpp
+      file: content/graph_algorithms/hopcroft_karp_usage_example.cpp
     editions:
     - contest
     - full
   - title: Randomized Matching (General Graph)
-    description: latex/descriptions/graph_algorithms__randomized_matching_general_graph.tex
-    file: graph_algorithms/randomized_matching.cpp
+    description: content/descriptions/graph_algorithms__randomized_matching_general_graph.tex
+    file: content/graph_algorithms/randomized_matching.cpp
     example:
-      file: graph_algorithms/randomized_matching_usage_example.cpp
+      file: content/graph_algorithms/randomized_matching_usage_example.cpp
     editions:
     - full
   - title: Randomized Max Cost Matching (General Graph)
-    description: latex/descriptions/graph_algorithms__randomized_max_cost_matching_general_graph.tex
-    file: graph_algorithms/randomized_max_cost_matching.cpp
+    description: content/descriptions/graph_algorithms__randomized_max_cost_matching_general_graph.tex
+    file: content/graph_algorithms/randomized_max_cost_matching.cpp
     example:
-      file: graph_algorithms/randomized_max_cost_matching_usage_example.cpp
+      file: content/graph_algorithms/randomized_max_cost_matching_usage_example.cpp
     editions:
     - full
   - title: SCC Kosaraju
-    file: graph_algorithms/scc_kosaraju.cpp
+    file: content/graph_algorithms/scc_kosaraju.cpp
     editions:
     - full
   - title: SCC Tarjan
-    file: graph_algorithms/scc_tarjan.cpp
+    file: content/graph_algorithms/scc_tarjan.cpp
     editions:
     - contest
     - full
   - title: Finding Bridges in Graph
-    file: graph_algorithms/finding_bridges_in_graph.cpp
+    file: content/graph_algorithms/finding_bridges_in_graph.cpp
     editions:
     - contest
     - full
   - title: Finding articulation points
-    file: graph_algorithms/finding_articulation_points.cpp
+    file: content/graph_algorithms/finding_articulation_points.cpp
     editions:
     - contest
     - full
   - title: Cycle Detection (Undirected Graph)
-    file: graph_algorithms/cycle_detection_undirected_graph.cpp
+    file: content/graph_algorithms/cycle_detection_undirected_graph.cpp
     editions:
     - contest
     - full
   - title: Cycle Detection (Directed Graph)
-    file: graph_algorithms/cycle_detection_directed_graph.cpp
+    file: content/graph_algorithms/cycle_detection_directed_graph.cpp
     editions:
     - contest
     - full
   - title: Get cycle in graph
-    file: graph_algorithms/get_cycle_in_graph.cpp
+    file: content/graph_algorithms/get_cycle_in_graph.cpp
     editions:
     - full
   - title: 2-SAT
-    file: graph_algorithms/2_sat.cpp
+    file: content/graph_algorithms/2_sat.cpp
     editions:
     - contest
     - full
   - title: Bron-Kerbosch (Maximal Cliques)
-    file: graph_algorithms/bron_kerbosch.cpp
+    file: content/graph_algorithms/bron_kerbosch.cpp
     editions:
     - full
 - section: Trees
   items:
   - title: Centroid Decomposition
-    description: latex/descriptions/trees__centroid_decomposition.tex
-    file: trees/centroid_decomposition.cpp
+    description: content/descriptions/trees__centroid_decomposition.tex
+    file: content/trees/centroid_decomposition.cpp
     editions:
     - contest
     - full
   - title: LCA
-    file: trees/lca.cpp
+    file: content/trees/lca.cpp
     editions:
     - contest
     - full
   - title: LCA in \cpx{O(1)}
-    file: trees/lca_o1.cpp
+    file: content/trees/lca_o1.cpp
     editions:
     - contest
     - full
   - title: Path Intersection
-    file: trees/path_intersection.cpp
+    file: content/trees/path_intersection.cpp
     editions:
     - full
   - title: Tree Path Hash
-    file: trees/tree_path_hash.cpp
+    file: content/trees/tree_path_hash.cpp
     editions:
     - full
   - title: Tree Diameter
-    file: trees/tree_diameter.cpp
+    file: content/trees/tree_diameter.cpp
     editions:
     - contest
     - full
   - title: Topological Sort
-    file: trees/topological_sort.cpp
+    file: content/trees/topological_sort.cpp
     editions:
     - contest
     - full
   - title: HLD
-    file: trees/hld.cpp
+    file: content/trees/hld.cpp
     editions:
     - contest
     - full
   - title: DSU on Trees (Sack)
-    file: trees/dsu_on_trees.cpp
+    file: content/trees/dsu_on_trees.cpp
     editions:
     - contest
     - full
   - title: Unrooted Tree Isomorphism (Tree Hashing)
-    file: trees/tree_isomorphism.cpp
+    file: content/trees/tree_isomorphism.cpp
     editions:
     - contest
     - full
   - title: Rooted Tree Isomorphism (Tree Hashing)
-    file: trees/rooted_tree_isomorphism.cpp
+    file: content/trees/rooted_tree_isomorphism.cpp
     editions:
     - contest
     - full
 - section: Data Structures
   items:
   - title: DSU
-    file: data_structures/dsu.cpp
+    file: content/data_structures/dsu.cpp
     editions:
     - contest
     - full
   - title: DSU with Rollback
-    file: data_structures/dsu_with_rollback.cpp
+    file: content/data_structures/dsu_with_rollback.cpp
     editions:
     - contest
     - full
   - title: Persistent DSU
-    description: latex/descriptions/data_structures__persistent_dsu.tex
-    file: data_structures/persistent_dsu.cpp
+    description: content/descriptions/data_structures__persistent_dsu.tex
+    file: content/data_structures/persistent_dsu.cpp
     example:
-      file: data_structures/persistent_dsu_usage_example.cpp
+      file: content/data_structures/persistent_dsu_usage_example.cpp
     editions:
     - full
   - title: Partially Persistent DSU
-    description: latex/descriptions/data_structures__partially_persistent_dsu.tex
-    file: data_structures/partially_persistent_dsu.cpp
+    description: content/descriptions/data_structures__partially_persistent_dsu.tex
+    file: content/data_structures/partially_persistent_dsu.cpp
     editions:
     - contest
     - full
   - title: Dynamic Connectivity
-    file: data_structures/dynamic_connectivity.cpp
+    file: content/data_structures/dynamic_connectivity.cpp
     editions:
     - contest
     - full
   - title: Policy Data Structures
-    description: latex/descriptions/data_structures__policy_data_structures.tex
-    file: data_structures/policy_data_structures.cpp
+    description: content/descriptions/data_structures__policy_data_structures.tex
+    file: content/data_structures/policy_data_structures.cpp
     example:
-      file: data_structures/policy_data_structures_usage_example.cpp
+      file: content/data_structures/policy_data_structures_usage_example.cpp
     editions:
     - contest
     - full
   - title: PBDS Priority Queue (Heaps)
-    description: latex/descriptions/data_structures__pbds_priority_queue_heaps.tex
-    file: data_structures/pbds_heap.cpp
+    description: content/descriptions/data_structures__pbds_priority_queue_heaps.tex
+    file: content/data_structures/pbds_heap.cpp
     editions:
     - full
   - title: Indexed Min Heap
-    description: latex/descriptions/data_structures__indexed_min_heap.tex
-    file: data_structures/indexed_min_heap.cpp
+    description: content/descriptions/data_structures__indexed_min_heap.tex
+    file: content/data_structures/indexed_min_heap.cpp
     example:
-      file: data_structures/indexed_min_heap_usage_example.cpp
+      file: content/data_structures/indexed_min_heap_usage_example.cpp
     editions:
     - full
   - title: Persistent Heap (Randomized Meldable Heap)
-    description: latex/descriptions/data_structures__persistent_heap_randomized_meldable_heap.tex
-    file: data_structures/persistent_heap.cpp
+    description: content/descriptions/data_structures__persistent_heap_randomized_meldable_heap.tex
+    file: content/data_structures/persistent_heap.cpp
     example:
-      file: data_structures/persistent_heap_usage_example.cpp
+      file: content/data_structures/persistent_heap_usage_example.cpp
     editions:
     - full
   - title: Generalized KD-Tree
-    description: latex/descriptions/data_structures__generalized_kd_tree.tex
-    file: data_structures/kd_tree.cpp
+    description: content/descriptions/data_structures__generalized_kd_tree.tex
+    file: content/data_structures/kd_tree.cpp
     example:
-      file: data_structures/kd_tree_usage_example.cpp
+      file: content/data_structures/kd_tree_usage_example.cpp
     extras:
-    - file: data_structures/kd_tree_distances.cpp
+    - file: content/data_structures/kd_tree_distances.cpp
       title: Distances
     editions:
     - full
   - title: BIT
-    file: data_structures/bit.cpp
+    file: content/data_structures/bit.cpp
     editions:
     - contest
     - full
   - title: BIT Search (Binary Lifting)
-    file: data_structures/bit_search.cpp
+    file: content/data_structures/bit_search.cpp
     editions:
     - full
   - title: BIT 2D
-    file: data_structures/bit_2d.cpp
+    file: content/data_structures/bit_2d.cpp
     editions:
     - contest
     - full
   - title: Sparse Table
-    file: data_structures/sparse_table.cpp
+    file: content/data_structures/sparse_table.cpp
     editions:
     - contest
     - full
   - title: Segment Tree
-    file: data_structures/segment_tree.cpp
+    file: content/data_structures/segment_tree.cpp
     editions:
     - contest
     - full
   - title: Segment Tree Lazy
-    file: data_structures/segment_tree_lazy.cpp
+    file: content/data_structures/segment_tree_lazy.cpp
     editions:
     - contest
     - full
   - title: Merge Sort Segment Tree
-    file: data_structures/merge_sort_segment_tree.cpp
+    file: content/data_structures/merge_sort_segment_tree.cpp
     editions:
     - full
   - title: Segment Tree Subarray queries
-    file: data_structures/segment_tree_subarray_queries.cpp
+    file: content/data_structures/segment_tree_subarray_queries.cpp
     editions:
     - full
   - title: Sparse Segment Tree
-    file: data_structures/sparse_segment_tree.cpp
+    file: content/data_structures/sparse_segment_tree.cpp
     editions:
     - full
   - title: Sparse Segment Tree Lazy (Array Based)
-    file: data_structures/sparse_segment_tree_array_based.cpp
+    file: content/data_structures/sparse_segment_tree_array_based.cpp
     editions:
     - full
   - title: Segment Tree 2D
-    file: data_structures/segment_tree_2d.cpp
+    file: content/data_structures/segment_tree_2d.cpp
     editions:
     - full
   - title: ImplicitTreap (range queries + support remove elements)
-    file: data_structures/implicittreap_range_queries_support_remove_elements.cpp
+    file: content/data_structures/implicittreap_range_queries_support_remove_elements.cpp
     editions:
     - full
   - title: Wavelet Tree
-    file: data_structures/wavelet_tree.cpp
+    file: content/data_structures/wavelet_tree.cpp
     example:
-      file: data_structures/wavelet_tree_usage_example.cpp
+      file: content/data_structures/wavelet_tree_usage_example.cpp
     editions:
     - full
   - title: Persistent Segment Tree
-    file: data_structures/persistent_segment_tree.cpp
+    file: content/data_structures/persistent_segment_tree.cpp
     editions:
     - contest
     - full
   - title: Segment Tree with Hashing
-    file: data_structures/segment_tree_with_hashing.cpp
+    file: content/data_structures/segment_tree_with_hashing.cpp
     editions:
     - full
   - title: Segment Tree Beats
-    file: data_structures/sgtbeats.cpp
+    file: content/data_structures/sgtbeats.cpp
     editions:
     - contest
     - full
   - title: Median Finder (Two heaps)
-    file: data_structures/median_finder.cpp
+    file: content/data_structures/median_finder.cpp
     editions:
     - full
   - title: Li-Chao Tree (Convex Hull Trick)
-    file: data_structures/li_chao_tree.cpp
+    file: content/data_structures/li_chao_tree.cpp
     example:
-      file: data_structures/li_chao_tree_usage_example.cpp
+      file: content/data_structures/li_chao_tree_usage_example.cpp
     editions:
     - contest
     - full
   - title: Link-Cut Tree
-    file: data_structures/link_cut_tree.cpp
+    file: content/data_structures/link_cut_tree.cpp
     example:
-      file: data_structures/link_cut_tree_usage_example.cpp
+      file: content/data_structures/link_cut_tree_usage_example.cpp
     editions:
     - full
   - title: Custom Hash for Unordered Map/Set
-    file: data_structures/custom_hash.cpp
+    file: content/data_structures/custom_hash.cpp
     editions:
     - contest
     - full
 - section: Range queries
   items:
   - title: Prefix and Partial 2D
-    file: range_queries/prefix_and_partial_2d.cpp
+    file: content/range_queries/prefix_and_partial_2d.cpp
     editions:
     - contest
     - full
   - title: Higher-Order Difference Array Range Update
-    description: latex/descriptions/range_queries__higher_order_difference_array_range_update.tex
-    file: range_queries/higher_order_difference_array.cpp
+    description: content/descriptions/range_queries__higher_order_difference_array_range_update.tex
+    file: content/range_queries/higher_order_difference_array.cpp
     editions:
     - contest
     - full
   - title: Mo
-    file: range_queries/mo.cpp
+    file: content/range_queries/mo.cpp
     editions:
     - contest
     - full
   - title: Mo with Hilbert Curve
-    file: range_queries/mo_with_hilbert_curve.cpp
+    file: content/range_queries/mo_with_hilbert_curve.cpp
     example:
-      file: range_queries/mo_with_hilbert_curve_usage_example.cpp
+      file: content/range_queries/mo_with_hilbert_curve_usage_example.cpp
     editions:
     - contest
     - full
   - title: Mo with Updates (3D Mo)
-    file: range_queries/mos_updates.cpp
+    file: content/range_queries/mos_updates.cpp
     example:
-      file: range_queries/mos_updates_usage_example.cpp
+      file: content/range_queries/mos_updates_usage_example.cpp
     editions:
     - full
   - title: Mo on Trees
-    file: range_queries/mos_on_trees.cpp
+    file: content/range_queries/mos_on_trees.cpp
     example:
-      file: range_queries/mos_on_trees_usage_example.cpp
+      file: content/range_queries/mos_on_trees_usage_example.cpp
     editions:
     - contest
     - full
   - title: Sqrt Decomposition
-    file: range_queries/sqrt_decomposition.cpp
+    file: content/range_queries/sqrt_decomposition.cpp
     editions:
     - contest
     - full
   - title: Distinct Elements in range
-    file: range_queries/distinct_elements_in_range.cpp
+    file: content/range_queries/distinct_elements_in_range.cpp
     example:
-      file: range_queries/distinct_elements_in_range_usage_example.cpp
+      file: content/range_queries/distinct_elements_in_range_usage_example.cpp
       title: Usage Example
     editions:
     - full
   - title: Number of subarrays in intervals with (add \& remove) interval
-    file: range_queries/number_of_subarrays_in_intervals_with_add_remove_interval.cpp
+    file: content/range_queries/number_of_subarrays_in_intervals_with_add_remove_interval.cpp
     editions:
     - full
   - title: Most frequent element in L, R in array
-    file: range_queries/most_frequent_element_in_l_r_in_array.cpp
+    file: content/range_queries/most_frequent_element_in_l_r_in_array.cpp
     editions:
     - full
   - title: MEX Online Queries
-    file: range_queries/mex_online_queries.cpp
+    file: content/range_queries/mex_online_queries.cpp
     editions:
     - full
 - section: Geometry
   items:
   - title: define some struct
-    file: geometry/define_some_struct.cpp
+    file: content/geometry/define_some_struct.cpp
     editions:
     - contest
     - full
   - title: Maximum Manhattan Distance
-    file: geometry/manhattan_distance.cpp
+    file: content/geometry/manhattan_distance.cpp
     editions:
     - contest
     - full
   - title: relation between two lines
-    file: geometry/relation_between_two_lines.cpp
+    file: content/geometry/relation_between_two_lines.cpp
     editions:
     - contest
     - full
   - title: distance from point to (line | segment)
-    file: geometry/distance_from_point_to_line_segment.cpp
+    file: content/geometry/distance_from_point_to_line_segment.cpp
     editions:
     - contest
     - full
   - title: Check if point on segment
-    file: geometry/check_if_point_on_segment.cpp
+    file: content/geometry/check_if_point_on_segment.cpp
     editions:
     - contest
     - full
   - title: Check if two segments intersect
-    file: geometry/check_if_two_segments_intersect.cpp
+    file: content/geometry/check_if_two_segments_intersect.cpp
     editions:
     - contest
     - full
   - title: Intersection between two lines
-    file: geometry/intersection_between_two_lines.cpp
+    file: content/geometry/intersection_between_two_lines.cpp
     editions:
     - contest
     - full
   - title: Angle between two lines
-    file: geometry/angle_between_two_lines.cpp
+    file: content/geometry/angle_between_two_lines.cpp
     editions:
     - contest
     - full
   - title: Find points at dist a from p1 and dist b from p2
-    file: geometry/find_points_at_dist_a_from_p1_and_dist_b_from_p2.cpp
+    file: content/geometry/find_points_at_dist_a_from_p1_and_dist_b_from_p2.cpp
     editions:
     - full
   - title: Triangle area
     extras:
-    - file: geometry/triangle_area_triangle_area_from_points.cpp
+    - file: content/geometry/triangle_area_triangle_area_from_points.cpp
       title: Triangle area from points
-    - file: geometry/triangle_area_triangle_area_from_sides.cpp
+    - file: content/geometry/triangle_area_triangle_area_from_sides.cpp
       title: Triangle area from sides
     editions:
     - contest
     - full
   - title: Classify triangle \& Angle type
-    file: geometry/classify_triangle_angle_type.cpp
+    file: content/geometry/classify_triangle_angle_type.cpp
     editions:
     - full
   - title: Centroid of triangle
-    file: geometry/centroid_of_triangle.cpp
+    file: content/geometry/centroid_of_triangle.cpp
     editions:
     - full
   - title: Circle inside triangle
-    file: geometry/circle_inside_triangle.cpp
+    file: content/geometry/circle_inside_triangle.cpp
     editions:
     - full
   - title: Circle outside triangle
-    file: geometry/circle_outside_triangle.cpp
+    file: content/geometry/circle_outside_triangle.cpp
     editions:
     - full
   - title: Check if point inside triangle
-    file: geometry/check_if_point_inside_triangle.cpp
+    file: content/geometry/check_if_point_inside_triangle.cpp
     editions:
     - full
   - title: Point to circle relation
-    file: geometry/point_to_circle_relation.cpp
+    file: content/geometry/point_to_circle_relation.cpp
     editions:
     - contest
     - full
   - title: Circle to Circle relation
-    file: geometry/circle_to_circle_relation.cpp
+    file: content/geometry/circle_to_circle_relation.cpp
     editions:
     - contest
     - full
   - title: intersection between line \& circle
-    file: geometry/intersection_between_line_circle.cpp
+    file: content/geometry/intersection_between_line_circle.cpp
     editions:
     - contest
     - full
   - title: Tangents from point to circle
-    file: geometry/tangents_from_point_to_circle.cpp
+    file: content/geometry/tangents_from_point_to_circle.cpp
     editions:
     - contest
     - full
   - title: intersection area between two circles
-    file: geometry/intersection_area_between_two_circles.cpp
+    file: content/geometry/intersection_area_between_two_circles.cpp
     editions:
     - contest
     - full
   - title: Polygon area
-    file: geometry/polygon_area.cpp
+    file: content/geometry/polygon_area.cpp
     editions:
     - contest
     - full
   - title: Polygon perimeter
-    file: geometry/polygon_perimeter.cpp
+    file: content/geometry/polygon_perimeter.cpp
     editions:
     - contest
     - full
   - title: Check Polygon is convex
-    file: geometry/check_polygon_is_convex.cpp
+    file: content/geometry/check_polygon_is_convex.cpp
     editions:
     - contest
     - full
   - title: Check point in polygon
-    file: geometry/check_point_in_polygon.cpp
+    file: content/geometry/check_point_in_polygon.cpp
     editions:
     - contest
     - full
   - title: Clip convex polygon
-    file: geometry/clip_convex_polygon.cpp
+    file: content/geometry/clip_convex_polygon.cpp
     editions:
     - full
   - title: Convex Hull
-    file: geometry/convex_hull.cpp
+    file: content/geometry/convex_hull.cpp
     editions:
     - contest
     - full
 - section: Tricks
   items:
   - title: XOR from 1 to \( R \) with inc \( X \)
-    file: tricks/xor_from_1_to_r_with_inc_x.cpp
+    file: content/tricks/xor_from_1_to_r_with_inc_x.cpp
     editions:
     - full
   - title: XOR numbers from 1 to R
-    file: tricks/xor_numbers_from_1_to_r.cpp
+    file: content/tricks/xor_numbers_from_1_to_r.cpp
     editions:
     - contest
     - full
   - title: XOR from 1 to \( R \), skipping numbers where \( N \bmod 2^x \ne y \)
-    file: tricks/xor_from_1_to_r_skipping_numbers_where_n_bmod_2_x_ne_y.cpp
+    file: content/tricks/xor_from_1_to_r_skipping_numbers_where_n_bmod_2_x_ne_y.cpp
     editions:
     - full
   - title: AND For range L to R
-    file: tricks/and_for_range_l_to_r.cpp
+    file: content/tricks/and_for_range_l_to_r.cpp
     editions:
     - contest
     - full
   - title: Count ones in k-th bit from 0 to n
-    file: tricks/count_ones_in_kth_bit.cpp
+    file: content/tricks/count_ones_in_kth_bit.cpp
     editions:
     - full
   - title: Cyclic Median
-    file: tricks/cyclic_median.cpp
+    file: content/tricks/cyclic_median.cpp
     editions:
     - contest
     - full
   - title: Get K-th Permutation
-    file: tricks/get_kth_permutation.cpp
+    file: content/tricks/get_kth_permutation.cpp
     editions:
     - contest
     - full
   - title: Get K-th Permutation (Optimized - PBDS) for hudge K
-    file: tricks/get_kth_permutation_optimized.cpp
+    file: content/tricks/get_kth_permutation_optimized.cpp
     example:
-      file: tricks/get_kth_permutation_optimized_usage_example.cpp
+      file: content/tricks/get_kth_permutation_optimized_usage_example.cpp
     editions:
     - full
   - title: Get Permutation Rank (PBDS)
-    file: tricks/get_permutation_rank.cpp
+    file: content/tricks/get_permutation_rank.cpp
     example:
-      file: tricks/get_permutation_rank_usage_example.cpp
+      file: content/tricks/get_permutation_rank_usage_example.cpp
     editions:
     - full
   - title: Get Next M Permutation (Lehmer Code)
-    file: tricks/get_next_m_permutation.cpp
+    file: content/tricks/get_next_m_permutation.cpp
     example:
-      file: tricks/get_next_m_permutation_usage_example.cpp
+      file: content/tricks/get_next_m_permutation_usage_example.cpp
     editions:
     - full
   - title: Sum of Remainders $\sum_{i=1}^n (n \bmod i)$
-    description: latex/descriptions/tricks__sum_of_remainders_sum_i_1_n_n_bmod_i.tex
-    file: tricks/sum_of_remainders.cpp
+    description: content/descriptions/tricks__sum_of_remainders_sum_i_1_n_n_bmod_i.tex
+    file: content/tricks/sum_of_remainders.cpp
     editions:
     - contest
     - full
   - title: Total Divisors $\sum_{i=1}^n d(i) = \sum_{i=1}^n \lfloor \frac{n}{i} \rfloor$
-    file: tricks/total_divisors.cpp
+    file: content/tricks/total_divisors.cpp
     editions:
     - contest
     - full
   - title: GCC Pragma Optimizations
-    file: tricks/pragma_optimizations.cpp
+    file: content/tricks/pragma_optimizations.cpp
     editions:
     - contest
     - full
 - section: Number Theory
   items:
   - title: Bezout's Identity (Extended Euclidean Algorithm)
-    description: latex/descriptions/number_theory__bezout_s_identity_extended_euclidean_algorithm.tex
-    file: number_theory/extended_euclidean_algorithm.cpp
+    description: content/descriptions/number_theory__bezout_s_identity_extended_euclidean_algorithm.tex
+    file: content/number_theory/extended_euclidean_algorithm.cpp
     editions:
     - contest
     - full
   - title: is Prime
-    file: number_theory/is_prime.cpp
+    file: content/number_theory/is_prime.cpp
     editions:
     - full
   - title: is Prime Miller-Rabin
-    file: number_theory/is_prime_miller_rabin.cpp
+    file: content/number_theory/is_prime_miller_rabin.cpp
     editions:
     - contest
     - full
   - title: Sieve
-    file: number_theory/sieve.cpp
+    file: content/number_theory/sieve.cpp
     editions:
     - contest
     - full
   - title: Optimized Sieve (up to 1e9)
-    file: number_theory/sieve_optimized.cpp
+    file: content/number_theory/sieve_optimized.cpp
     editions:
     - full
   - title: SPF
-    file: number_theory/spf.cpp
+    file: content/number_theory/spf.cpp
     editions:
     - contest
     - full
   - title: Prime factorizations
-    file: number_theory/prime_factorizations.cpp
+    file: content/number_theory/prime_factorizations.cpp
     editions:
     - full
   - title: Prime factorizations + SPF
-    file: number_theory/prime_factorizations_spf.cpp
+    file: content/number_theory/prime_factorizations_spf.cpp
     editions:
     - contest
     - full
   - title: Get Divisors from Prime Factorization up to 1e9
-    file: number_theory/divisors_from_factorization.cpp
+    file: content/number_theory/divisors_from_factorization.cpp
     editions:
     - contest
     - full
   - title: Prime factorization (Big numbers)
-    file: number_theory/prime_factorization_big_numbers.cpp
+    file: content/number_theory/prime_factorization_big_numbers.cpp
     example:
-      file: number_theory/prime_factorization_big_numbers_usage_example.cpp
+      file: content/number_theory/prime_factorization_big_numbers_usage_example.cpp
     editions:
     - full
   - title: Prime factorization (Big numbers) V2
-    file: number_theory/prime_factorization_big_numbers_v2.cpp
+    file: content/number_theory/prime_factorization_big_numbers_v2.cpp
     example:
-      file: number_theory/prime_factorization_big_numbers_v2_usage_example.cpp
+      file: content/number_theory/prime_factorization_big_numbers_v2_usage_example.cpp
     editions:
     - contest
     - full
   - title: Segmented Sieve
-    file: number_theory/segmented_sieve.cpp
+    file: content/number_theory/segmented_sieve.cpp
     editions:
     - contest
     - full
   - title: Check Primitive Root
-    file: number_theory/check_primitive_root.cpp
+    file: content/number_theory/check_primitive_root.cpp
     editions:
     - full
   - title: Baby Step Giant Step (BSGS)
-    description: latex/descriptions/number_theory__baby_step_giant_step_bsgs.tex
-    file: number_theory/bsgs.cpp
+    description: content/descriptions/number_theory__baby_step_giant_step_bsgs.tex
+    file: content/number_theory/bsgs.cpp
     editions:
     - contest
     - full
   - title: Tonelli-Shanks (Modular Square Root)
-    description: latex/descriptions/number_theory__tonelli_shanks_modular_square_root.tex
-    file: number_theory/tonelli_shanks.cpp
+    description: content/descriptions/number_theory__tonelli_shanks_modular_square_root.tex
+    file: content/number_theory/tonelli_shanks.cpp
     editions:
     - contest
     - full
   - title: K-th Root Modulo P
-    description: latex/descriptions/number_theory__k_th_root_modulo_p.tex
-    file: number_theory/kth_roots_mod_p.cpp
+    description: content/descriptions/number_theory__k_th_root_modulo_p.tex
+    file: content/number_theory/kth_roots_mod_p.cpp
     editions:
     - full
 - section: Combinatorics
   items:
   - title: nCr \& nPr
-    file: combinatorics/ncr_npr.cpp
+    file: content/combinatorics/ncr_npr.cpp
     editions:
     - full
   - title: nCr \& nPr with Precompute
-    file: combinatorics/ncr_npr_with_precompute.cpp
+    file: content/combinatorics/ncr_npr_with_precompute.cpp
     editions:
     - contest
     - full
   - title: nCr with mod – Lucas Theorem
-    file: combinatorics/lucas_theorem.cpp
+    file: content/combinatorics/lucas_theorem.cpp
     example:
-      file: combinatorics/lucas_theorem_usage_example.cpp
+      file: content/combinatorics/lucas_theorem_usage_example.cpp
     editions:
     - contest
     - full
   - title: Mobius Function ($\mu(n)$)
-    description: latex/descriptions/combinatorics__mobius_function_mu_n.tex
-    file: number_theory/mobius_function.cpp
+    description: content/descriptions/combinatorics__mobius_function_mu_n.tex
+    file: content/number_theory/mobius_function.cpp
     editions:
     - contest
     - full
   - title: Euler's Totient Function ($\phi(n)$)
-    description: latex/descriptions/combinatorics__euler_s_totient_function_phi_n.tex
+    description: content/descriptions/combinatorics__euler_s_totient_function_phi_n.tex
     extras:
-    - file: number_theory/phi_standard.cpp
+    - file: content/number_theory/phi_standard.cpp
       title: Three Phi Templates
-      description: latex/descriptions/combinatorics__euler_s_totient_function_phi_n_sub1_1.tex
-    - file: number_theory/phi_linear_sieve.cpp
-      description: latex/descriptions/combinatorics__euler_s_totient_function_phi_n_sub1_2.tex
-    - file: number_theory/phi_du_sieve.cpp
-      description: latex/descriptions/combinatorics__euler_s_totient_function_phi_n_sub1_3.tex
+      description: content/descriptions/combinatorics__euler_s_totient_function_phi_n_sub1_1.tex
+    - file: content/number_theory/phi_linear_sieve.cpp
+      description: content/descriptions/combinatorics__euler_s_totient_function_phi_n_sub1_2.tex
+    - file: content/number_theory/phi_du_sieve.cpp
+      description: content/descriptions/combinatorics__euler_s_totient_function_phi_n_sub1_3.tex
     editions:
     - contest
     - full
   - title: Power Tower \& Extended Euler's Theorem
-    description: latex/descriptions/combinatorics__power_tower_extended_euler_s_theorem.tex
-    file: number_theory/power_tower.cpp
+    description: content/descriptions/combinatorics__power_tower_extended_euler_s_theorem.tex
+    file: content/number_theory/power_tower.cpp
     example:
-      file: number_theory/power_tower_usage.cpp
+      file: content/number_theory/power_tower_usage.cpp
     editions:
     - contest
     - full
   - title: Stars and Bars
-    description: latex/descriptions/combinatorics__stars_and_bars.tex
-    file: combinatorics/stars_and_bars.cpp
+    description: content/descriptions/combinatorics__stars_and_bars.tex
+    file: content/combinatorics/stars_and_bars.cpp
     editions:
     - contest
     - full
   - title: Catalan Numbers
-    description: latex/descriptions/combinatorics__catalan_numbers.tex
-    file: combinatorics/catalan_numbers.cpp
+    description: content/descriptions/combinatorics__catalan_numbers.tex
+    file: content/combinatorics/catalan_numbers.cpp
     editions:
     - contest
     - full
 - section: Math
   items:
   - title: Dinkelbach's Algorithm (Fractional Programming)
-    file: math/dinkelbach.cpp
+    file: content/math/dinkelbach.cpp
     example:
-      file: math/dinkelbach_usage_example.cpp
+      file: content/math/dinkelbach_usage_example.cpp
     editions:
     - contest
     - full
   - title: Floor Sum (Blocks \& AtCoder Library)
-    file: math/floor_sum.cpp
+    file: content/math/floor_sum.cpp
     editions:
     - contest
     - full
   - title: Operaions under mod
-    file: math/operations_under_mod.cpp
+    file: content/math/operations_under_mod.cpp
     editions:
     - contest
     - full
   - title: Barrett Reduction (Fast Modulo)
-    file: math/barrett_reduction.cpp
+    file: content/math/barrett_reduction.cpp
     example:
-      file: math/barrett_reduction_usage_example.cpp
+      file: content/math/barrett_reduction_usage_example.cpp
     editions:
     - contest
     - full
   - title: Recursive Formula (Fast Precomputation) for mod inverse
-    file: math/recursive_mod_inverse.cpp
+    file: content/math/recursive_mod_inverse.cpp
     editions:
     - contest
     - full
   - title: Base-K Mask
-    file: math/base_k_mask.cpp
+    file: content/math/base_k_mask.cpp
     editions:
     - full
   - title: Generate Formula for $\sum_{i=1}^{n} i^k$
-    file: math/generate_formula_for_sum_i_1.cpp
+    file: content/math/generate_formula_for_sum_i_1.cpp
     editions:
     - full
   - title: Convert from base to another
-    file: math/convert_from_base_to_another.cpp
+    file: content/math/convert_from_base_to_another.cpp
     editions:
     - full
   - title: Exact Integer and Real $x$-th Roots
-    file: math/kth_root_binary_search.cpp
+    file: content/math/kth_root_binary_search.cpp
     example:
-      file: math/kth_root_binary_search_usage_example.cpp
+      file: content/math/kth_root_binary_search_usage_example.cpp
     editions:
     - full
   - title: Divisibility Rules
-    description: latex/descriptions/math__divisibility_rules.tex
+    description: content/descriptions/math__divisibility_rules.tex
     editions:
     - full
 - section: Convolution
   items:
   - title: FFT
-    file: convolution/fft.cpp
+    file: content/convolution/fft.cpp
     editions:
     - contest
     - full
   - title: NTT with MOD
-    file: convolution/ntt_with_mod.cpp
+    file: content/convolution/ntt_with_mod.cpp
     editions:
     - contest
     - full
   - title: FWHT (AND, OR, XOR)
-    file: convolution/fwht_and_or_xor.cpp
+    file: content/convolution/fwht_and_or_xor.cpp
     editions:
     - contest
     - full
   - title: (LCM , GCD) Convolution
-    file: convolution/lcm_gcd_convolution.cpp
+    file: content/convolution/lcm_gcd_convolution.cpp
     editions:
     - full
   - title: Subset Sum Convolution $G(S) = \sum_{A \uplus B = S} F(A)G(B)$
-    description: latex/descriptions/convolution__subset_sum_convolution_g_s_sum_a_uplus_b_s_f_a_g_b.tex
-    file: convolution/subset_sum_convolution_g_s_sum_a_uplus_b_s.cpp
+    description: content/descriptions/convolution__subset_sum_convolution_g_s_sum_a_uplus_b_s_f_a_g_b.tex
+    file: content/convolution/subset_sum_convolution_g_s_sum_a_uplus_b_s.cpp
     editions:
     - contest
     - full
   - title: Min Plus Convolution
-    file: convolution/min_plus_convolution.cpp
+    file: content/convolution/min_plus_convolution.cpp
     editions:
     - full
   - title: Online Convolution
-    file: convolution/online_convolution.cpp
+    file: content/convolution/online_convolution.cpp
     editions:
     - full
 - section: Dynamic Programming
   items:
   - title: Longest Increasing / Non-Decreasing Subsequence (LIS / LNDS)
-    file: dynamic_programming/longest_increasing_subsequence.cpp
+    file: content/dynamic_programming/longest_increasing_subsequence.cpp
     editions:
     - contest
     - full
   - title: Divide and Conquer Optimization
-    file: dynamic_programming/divide_and_conquer_optimization.cpp
+    file: content/dynamic_programming/divide_and_conquer_optimization.cpp
     example:
-      file: dynamic_programming/divide_and_conquer_optimization_usage_example.cpp
+      file: content/dynamic_programming/divide_and_conquer_optimization_usage_example.cpp
       title: Usage example (Make It M / Codeforces 868F)
-      description: latex/descriptions/dynamic_programming__divide_and_conquer_optimization_sub1.tex
+      description: content/descriptions/dynamic_programming__divide_and_conquer_optimization_sub1.tex
     editions:
     - contest
     - full
   - title: SOS DP (Zeta / Möbius Transforms on Submasks and Supermasks)
-    file: dynamic_programming/sos_dp_zeta_m_bius_transforms_on_submasks_and_supermasks.cpp
+    file: content/dynamic_programming/sos_dp_zeta_m_bius_transforms_on_submasks_and_supermasks.cpp
     editions:
     - contest
     - full
   - title: Digit DP
-    file: dynamic_programming/digit_dp.cpp
+    file: content/dynamic_programming/digit_dp.cpp
     editions:
     - contest
     - full
   - title: Bitset DP + Binary Splitting (Subset Sum)
-    file: dynamic_programming/bitset_with_binary_splitting.cpp
+    file: content/dynamic_programming/bitset_with_binary_splitting.cpp
     editions:
     - contest
     - full
   - title: Alien's Trick (WQS Binary Search)
-    file: dynamic_programming/aliens_trick.cpp
+    file: content/dynamic_programming/aliens_trick.cpp
     example:
-      file: dynamic_programming/aliens_trick_usage_example.cpp
+      file: content/dynamic_programming/aliens_trick_usage_example.cpp
     editions:
     - contest
     - full
   - title: Deque-Based Convex Hull Trick (CHT)
-    file: dynamic_programming/convex_hull_trick.cpp
+    file: content/dynamic_programming/convex_hull_trick.cpp
     example:
-      file: dynamic_programming/convex_hull_trick_usage_example.cpp
+      file: content/dynamic_programming/convex_hull_trick_usage_example.cpp
       title: Usage example (Frog 3)
-      description: latex/descriptions/dynamic_programming__deque_based_convex_hull_trick_cht_sub1.tex
+      description: content/descriptions/dynamic_programming__deque_based_convex_hull_trick_cht_sub1.tex
     editions:
     - contest
     - full
   - title: Knuth Optimization
-    file: dynamic_programming/knuth_optimization.cpp
+    file: content/dynamic_programming/knuth_optimization.cpp
     example:
-      file: dynamic_programming/knuth_optimization_usage_example.cpp
+      file: content/dynamic_programming/knuth_optimization_usage_example.cpp
       title: Usage example (Optimal Stone Merge / Slimes)
-      description: latex/descriptions/dynamic_programming__knuth_optimization_sub1.tex
+      description: content/descriptions/dynamic_programming__knuth_optimization_sub1.tex
     editions:
     - contest
     - full
 - section: Game Theory
   items:
   - title: Grundy with fixed moves
-    file: game_theory/grundy_with_fixed_moves.cpp
+    file: content/game_theory/grundy_with_fixed_moves.cpp
     editions:
     - contest
     - full
 - section: Miscellaneous
   items:
   - title: Halazona
-    file: miscellaneous/halazona.cpp
+    file: content/miscellaneous/halazona.cpp
     editions:
     - full
   - title: Random number in Range
-    file: miscellaneous/random_number_in_range.cpp
+    file: content/miscellaneous/random_number_in_range.cpp
     editions:
     - contest
     - full
   - title: Josephus Problem
-    file: miscellaneous/josephus.cpp
+    file: content/miscellaneous/josephus.cpp
     editions:
     - contest
     - full
   - title: Fast I/O
-    file: miscellaneous/fast_io.cpp
+    file: content/miscellaneous/fast_io.cpp
     editions:
     - contest
     - full
   - title: Knight Move Distance
-    file: miscellaneous/knight_move.cpp
+    file: content/miscellaneous/knight_move.cpp
     editions:
     - contest
     - full
 - section: Fibonacci Tricks
   items:
   - title: Definition
-    description: latex/descriptions/fibonacci_tricks__definition.tex
+    description: content/descriptions/fibonacci_tricks__definition.tex
     editions:
     - contest
     - full
   - title: Binet Formula
-    description: latex/descriptions/fibonacci_tricks__binet_formula.tex
+    description: content/descriptions/fibonacci_tricks__binet_formula.tex
     editions:
     - contest
     - full
   - title: Fast Doubling (\cpx{O(\log n)}, BEST)
-    description: latex/descriptions/fibonacci_tricks__fast_doubling_o_log_n_best.tex
-    file: fibonacci_tricks/fast_doubling_mathcal_o.cpp
+    description: content/descriptions/fibonacci_tricks__fast_doubling_o_log_n_best.tex
+    file: content/fibonacci_tricks/fast_doubling_mathcal_o.cpp
     editions:
     - contest
     - full
   - title: Matrix Form
-    description: latex/descriptions/fibonacci_tricks__matrix_form.tex
-    file: fibonacci_tricks/matrix_form.cpp
+    description: content/descriptions/fibonacci_tricks__matrix_form.tex
+    file: content/fibonacci_tricks/matrix_form.cpp
     editions:
     - contest
     - full
   - title: Digits in $F_n$
-    description: latex/descriptions/fibonacci_tricks__digits_in_f_n.tex
-    file: fibonacci_tricks/digits_in_f_n.cpp
+    description: content/descriptions/fibonacci_tricks__digits_in_f_n.tex
+    file: content/fibonacci_tricks/digits_in_f_n.cpp
     editions:
     - full
   - title: Index From Huge String
-    file: fibonacci_tricks/index_from_huge_string.cpp
+    file: content/fibonacci_tricks/index_from_huge_string.cpp
     editions:
     - full
   - title: Leading K Digits
-    file: fibonacci_tricks/leading_k_digits.cpp
+    file: content/fibonacci_tricks/leading_k_digits.cpp
     editions:
     - full
   - title: Sum Identities
-    description: latex/descriptions/fibonacci_tricks__sum_identities.tex
-    file: fibonacci_tricks/sum_identities.cpp
+    description: content/descriptions/fibonacci_tricks__sum_identities.tex
+    file: content/fibonacci_tricks/sum_identities.cpp
     editions:
     - contest
     - full
   - title: GCD Property
-    description: latex/descriptions/fibonacci_tricks__gcd_property.tex
-    file: fibonacci_tricks/gcd_property.cpp
+    description: content/descriptions/fibonacci_tricks__gcd_property.tex
+    file: content/fibonacci_tricks/gcd_property.cpp
     editions:
     - contest
     - full
   - title: Cassini Identity
-    description: latex/descriptions/fibonacci_tricks__cassini_identity.tex
+    description: content/descriptions/fibonacci_tricks__cassini_identity.tex
     editions:
     - contest
     - full
   - title: Doubling Identities
-    description: latex/descriptions/fibonacci_tricks__doubling_identities.tex
+    description: content/descriptions/fibonacci_tricks__doubling_identities.tex
     editions:
     - full
   - title: Check if Number is Fibonacci
-    description: latex/descriptions/fibonacci_tricks__check_if_number_is_fibonacci.tex
-    file: fibonacci_tricks/check_if_number_is_fibonacci.cpp
+    description: content/descriptions/fibonacci_tricks__check_if_number_is_fibonacci.tex
+    file: content/fibonacci_tricks/check_if_number_is_fibonacci.cpp
     editions:
     - full
   - title: Pisano Period
-    description: latex/descriptions/fibonacci_tricks__pisano_period.tex
-    file: fibonacci_tricks/pisano_period.cpp
+    description: content/descriptions/fibonacci_tricks__pisano_period.tex
+    file: content/fibonacci_tricks/pisano_period.cpp
     extras:
-    - file: fibonacci_tricks/get_pisano_prime.cpp
+    - file: content/fibonacci_tricks/get_pisano_prime.cpp
       title: Fast Pisano Period for Prime
     editions:
     - full
   - title: Modulo Prime Property
-    description: latex/descriptions/fibonacci_tricks__modulo_prime_property.tex
+    description: content/descriptions/fibonacci_tricks__modulo_prime_property.tex
     editions:
     - full
   - title: Golden Ratio Limits
-    description: latex/descriptions/fibonacci_tricks__golden_ratio_limits.tex
+    description: content/descriptions/fibonacci_tricks__golden_ratio_limits.tex
     editions:
     - full
   - title: Useful Small Values
-    description: latex/descriptions/fibonacci_tricks__useful_small_values.tex
-    file: fibonacci_tricks/useful_small_values.cpp
+    description: content/descriptions/fibonacci_tricks__useful_small_values.tex
+    file: content/fibonacci_tricks/useful_small_values.cpp
     editions:
     - full
 - section: Linear Algebra
   items:
   - title: Basis Vector
-    file: linear_algebra/basis_vector.cpp
+    file: content/linear_algebra/basis_vector.cpp
     editions:
     - contest
     - full
   - title: Linear Recurrence (Berlekamp-Massey)
-    file: linear_algebra/berlekamp_massey.cpp
+    file: content/linear_algebra/berlekamp_massey.cpp
     example:
-      file: linear_algebra/berlekamp_massey_usage_example.cpp
+      file: content/linear_algebra/berlekamp_massey_usage_example.cpp
     editions:
     - contest
     - full
   - title: Matrix Exponentiation
-    file: linear_algebra/matrix_exponentiation.cpp
+    file: content/linear_algebra/matrix_exponentiation.cpp
     editions:
     - contest
     - full
   - title: Matrix Exponentiation Many Queries
-    file: linear_algebra/matrix_exponentiation_many_queries.cpp
+    file: content/linear_algebra/matrix_exponentiation_many_queries.cpp
     editions:
     - full
   - title: Solve equation
-    file: linear_algebra/solve_equation.cpp
+    file: content/linear_algebra/solve_equation.cpp
     editions:
     - full
   - title: Gaussian elimination
-    file: linear_algebra/gaussian_elimination.cpp
+    file: content/linear_algebra/gaussian_elimination.cpp
     example:
-      file: linear_algebra/gaussian_elimination_usage_example.cpp
+      file: content/linear_algebra/gaussian_elimination_usage_example.cpp
     editions:
     - contest
     - full
   - title: Gaussian Elimination GF(2)
-    file: linear_algebra/gaussian_elimination_gf2.cpp
+    file: content/linear_algebra/gaussian_elimination_gf2.cpp
     example:
-      file: linear_algebra/gaussian_elimination_gf2_usage_example.cpp
+      file: content/linear_algebra/gaussian_elimination_gf2_usage_example.cpp
     editions:
     - contest
     - full
 - section: Big Numbers
   items:
   - title: add
-    file: big_numbers/add.cpp
+    file: content/big_numbers/add.cpp
     editions:
     - full
   - title: subtract
-    file: big_numbers/subtract.cpp
+    file: content/big_numbers/subtract.cpp
     editions:
     - full
   - title: compare
-    file: big_numbers/compare.cpp
+    file: content/big_numbers/compare.cpp
     editions:
     - full
   - title: multiply with int
-    file: big_numbers/multiply_with_int.cpp
+    file: content/big_numbers/multiply_with_int.cpp
     editions:
     - full
   - title: divide by int
-    file: big_numbers/divide_by_int.cpp
+    file: content/big_numbers/divide_by_int.cpp
     editions:
     - full
   - title: int prime MOD
-    file: big_numbers/int_prime_mod.cpp
+    file: content/big_numbers/int_prime_mod.cpp
     editions:
     - full
   - title: Mod with big number
-    file: big_numbers/mod_with_big_number.cpp
+    file: content/big_numbers/mod_with_big_number.cpp
     editions:
     - full
   - title: Big Numeric Base
-    file: big_numbers/big_numeric_base.cpp
+    file: content/big_numbers/big_numeric_base.cpp
     editions:
     - full
 - section: Summation Formulas
   items:
   - title: Binomial Expansion of $(i+1)^k$
-    description: latex/descriptions/summation_formulas__binomial_expansion_of_i_1_k.tex
+    description: content/descriptions/summation_formulas__binomial_expansion_of_i_1_k.tex
     editions:
     - full
   - title: Natural Number Sums
-    description: latex/descriptions/summation_formulas__natural_number_sums.tex
+    description: content/descriptions/summation_formulas__natural_number_sums.tex
     editions:
     - contest
     - full
   - title: Even \& Odd Number sums
-    description: latex/descriptions/summation_formulas__even_odd_number_sums.tex
+    description: content/descriptions/summation_formulas__even_odd_number_sums.tex
     editions:
     - full
   - title: Arithmetic Sequence Sum
-    description: latex/descriptions/summation_formulas__arithmetic_sequence_sum.tex
+    description: content/descriptions/summation_formulas__arithmetic_sequence_sum.tex
     editions:
     - contest
     - full
   - title: Geometric Sequence Sum
-    description: latex/descriptions/summation_formulas__geometric_sequence_sum.tex
+    description: content/descriptions/summation_formulas__geometric_sequence_sum.tex
     editions:
     - contest
     - full
   - title: Bitwise Identities
-    description: latex/descriptions/summation_formulas__bitwise_identities.tex
+    description: content/descriptions/summation_formulas__bitwise_identities.tex
     editions:
     - contest
     - full
 - section: Binomial Coefficients and Lucas’s Theorem
   items:
   - title: Lucas’s Theorem
-    description: latex/descriptions/binomial_coefficients_and_lucas_s_theorem__lucas_s_theorem.tex
+    description: content/descriptions/binomial_coefficients_and_lucas_s_theorem__lucas_s_theorem.tex
     editions:
     - contest
     - full
   - title: Basic Binomial Identities
-    description: latex/descriptions/binomial_coefficients_and_lucas_s_theorem__basic_binomial_identities.tex
+    description: content/descriptions/binomial_coefficients_and_lucas_s_theorem__basic_binomial_identities.tex
     editions:
     - contest
     - full
