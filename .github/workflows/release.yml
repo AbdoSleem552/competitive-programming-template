@@ -52,25 +52,31 @@ jobs:
           pip install pygments latexminted setuptools
           pip install --no-build-isolation -e .
 
-      - name: Install TeX Live packages
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            texlive-latex-recommended \
-            texlive-latex-extra \
-            texlive-fonts-recommended \
-            texlive-fonts-extra \
-            texlive-pictures \
-            texlive-luatex
+      - name: Install TeX Live (minted v3)
+        uses: zauguin/install-texlive@v4
+        with:
+          packages: >
+            scheme-basic
+            collection-latexrecommended
+            collection-latexextra
+            collection-fontsrecommended
+            collection-pictures
+            inconsolata
 
       - name: Build PDF (${{ matrix.theme }})
-        run: python .github/scripts/build_pdf.py --theme "${{ matrix.theme }}" --out "dist/template_${{ matrix.theme }}.pdf"
+        run: |
+          if [ "${{ matrix.theme }}" = "modern_light" ]; then
+            OUT="dist/template.pdf"
+          else
+            OUT="dist/template_${{ matrix.theme }}.pdf"
+          fi
+          python .github/scripts/build_pdf.py --theme "${{ matrix.theme }}" --out "$OUT"
 
       - name: Upload PDF artifact (${{ matrix.theme }})
         uses: actions/upload-artifact@v4
         with:
           name: template-${{ matrix.theme }}
-          path: dist/template_${{ matrix.theme }}.pdf
+          path: dist/*.pdf
 
   release:
     needs: build

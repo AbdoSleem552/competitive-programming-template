@@ -131,7 +131,8 @@ def main() -> None:
     if args.all_themes:
         themes = sorted(p.stem for p in (args.root / "themes").glob("*.tex"))
         for theme in themes:
-            out_path = args.out_dir / f"template_{theme}.pdf"
+            filename = "template.pdf" if theme == "modern_light" else f"template_{theme}.pdf"
+            out_path = args.out_dir / filename
             build_pdf(args.root, theme, out_path, dry_run=args.dry_run)
         return
 
