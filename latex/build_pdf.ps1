@@ -1,4 +1,4 @@
-# build_pdf.ps1
+﻿# build_pdf.ps1
 # This script creates a temporary build directory, copies the project there,
 # modifies the .cpp files to fix the empty-line indent guides, builds the PDF,
 # and copies the final PDF back to the root folder.
@@ -14,12 +14,12 @@
 #   one_dark_pro, monokai, vscode_dark_modern
 
 param(
-    [string]$RootDir = $PSScriptRoot,
+    [string]$RootDir = (Split-Path -Parent $PSScriptRoot),
     [string]$Theme = ""
 )
 
 $TempDir = Join-Path $RootDir ".temp_build"
-$ThemesDir = Join-Path $RootDir "themes"
+$ThemesDir = Join-Path $PSScriptRoot "themes"
 
 # ── Theme validation ────────────────────────────────────────────────
 $availableThemes = (Get-ChildItem "$ThemesDir\*.tex" | ForEach-Object { $_.BaseName })
@@ -61,15 +61,15 @@ $roboArgs = @(
 
 # ── Apply theme override (patches the temp copy only) ───────────────
 if ($Theme) {
-    $cppFmt = Join-Path $TempDir "cpp_format.tex"
+    $cppFmt = Join-Path $TempDir "latex\cpp_format.tex"
     $content = [System.IO.File]::ReadAllText($cppFmt)
-    $content = $content -replace '\\input\{themes/[^}]+\}', "\input{themes/$Theme}"
+    $content = $content -replace '\\input\{(?:latex/)?themes/[^}]+\}', "\input{latex/themes/$Theme}"
     [System.IO.File]::WriteAllText($cppFmt, $content)
     Write-Host "   Theme: $Theme" -ForegroundColor Magenta
 } else {
     # Show which theme is currently set in cpp_format.tex
-    $cppFmt = Join-Path $TempDir "cpp_format.tex"
-    $match = Select-String -Path $cppFmt -Pattern '\\input\{themes/([^}]+)\}'
+    $cppFmt = Join-Path $TempDir "latex\cpp_format.tex"
+    $match = Select-String -Path $cppFmt -Pattern '\\input\{(?:latex/)?themes/([^}]+)\}'
     if ($match) {
         $currentTheme = $match.Matches[0].Groups[1].Value
         Write-Host "   Theme: $currentTheme (default)" -ForegroundColor DarkMagenta
@@ -157,19 +157,19 @@ Push-Location $TempDir
 $env:TEXSYSTEM = "miktex"
 $env:TEXMF_OUTPUT_DIRECTORY = $TempDir
 
-& pdflatex -shell-escape -interaction=nonstopmode template.tex 2>$null | Out-Null
+& pdflatex -shell-escape -interaction=nonstopmode latex/template.tex 2>$null | Out-Null
 $p1Time = $sw.Elapsed.TotalSeconds
 Write-Host "   Pass 1 took $($p1Time.ToString('0.0'))s" -ForegroundColor DarkCyan
 
 Write-Host "3. Building PDF with pdflatex (Pass 2)..." -ForegroundColor Cyan
 $sw.Restart()
-& pdflatex -shell-escape -interaction=nonstopmode template.tex 2>$null | Out-Null
+& pdflatex -shell-escape -interaction=nonstopmode latex/template.tex 2>$null | Out-Null
 $p2Time = $sw.Elapsed.TotalSeconds
 Write-Host "   Pass 2 took $($p2Time.ToString('0.0'))s" -ForegroundColor DarkCyan
 
 Write-Host "3. Building PDF with pdflatex (Pass 3 - Final TOC resolution)..." -ForegroundColor Cyan
 $sw.Restart()
-& pdflatex -shell-escape -interaction=nonstopmode template.tex 2>$null | Out-Null
+& pdflatex -shell-escape -interaction=nonstopmode latex/template.tex 2>$null | Out-Null
 $p3Time = $sw.Elapsed.TotalSeconds
 Write-Host "   Pass 3 took $($p3Time.ToString('0.0'))s" -ForegroundColor DarkCyan
 

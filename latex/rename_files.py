@@ -1,8 +1,8 @@
 import os
 import re
 
-workspace = r"c:\Users\Abdo\Desktop\competitive-programming-template"
-tex_file = os.path.join(workspace, "template.tex")
+workspace = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+tex_file = os.path.join(workspace, "latex", "template.tex")
 
 with open(tex_file, "r", encoding="utf-8") as f:
     content = f.read()
@@ -32,7 +32,7 @@ for root, dirs, files in os.walk(workspace, topdown=False):
                 os.rename(temp_path, new_path)
                 
     for dir_name in dirs:
-        if dir_name.startswith(".") or dir_name.startswith("_") or dir_name in ["pygments_styles", "themes", "cp_pygments_styles.egg-info"]:
+        if dir_name.startswith(".") or dir_name.startswith("_") or dir_name in ["latex", "pygments_styles", "themes", "assets", "cp_pygments_styles.egg-info"]:
             continue
         old_path = os.path.join(root, dir_name)
         new_path = os.path.join(root, dir_name.lower())

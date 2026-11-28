@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 
-EXCLUDED_DIRS = {".git", ".github", ".temp_build", "_minted"}
+EXCLUDED_DIRS = {".git", ".github", ".temp_build", "_minted", "dist", "cp_pygments_styles.egg-info"}
 EXCLUDED_SUFFIXES = (".pdf", ".ps1", ".minted", ".aux", ".log", ".toc", ".out", ".fls", ".fdb_latexmk")
 
 
@@ -82,11 +82,11 @@ def build_pdf(root_dir: Path, theme: str, output_path: Path, dry_run: bool = Fal
         copy_project(root_dir, tmp_dir)
 
         if theme:
-            cpp_fmt = tmp_dir / "cpp_format.tex"
+            cpp_fmt = tmp_dir / "latex" / "cpp_format.tex"
             text = cpp_fmt.read_text(encoding="utf-8")
             updated = re.sub(
-                r"\\input\{themes/[^}]+\}",
-                lambda _: f"\\input{{themes/{theme}}}",
+                r"\\input\{(?:latex/)?themes/[^}]+\}",
+                lambda _: f"\\input{{latex/themes/{theme}}}",
                 text,
             )
             cpp_fmt.write_text(updated, encoding="utf-8")
@@ -100,7 +100,7 @@ def build_pdf(root_dir: Path, theme: str, output_path: Path, dry_run: bool = Fal
         for pass_num in range(1, 4):
             print(f"Running pdflatex pass {pass_num}/3 (theme={theme or 'default'})...")
             proc = subprocess.run(
-                ["pdflatex", "-shell-escape", "-interaction=nonstopmode", "template.tex"],
+                ["pdflatex", "-shell-escape", "-interaction=nonstopmode", "latex/template.tex"],
                 cwd=tmp_dir,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
@@ -129,7 +129,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.all_themes:
-        themes = sorted(p.stem for p in (args.root / "themes").glob("*.tex"))
+        themes = sorted(p.stem for p in (args.root / "latex" / "themes").glob("*.tex"))
         for theme in themes:
             filename = "template.pdf" if theme == "modern_light" else f"template_{theme}.pdf"
             out_path = args.out_dir / filename

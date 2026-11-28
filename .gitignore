@@ -13,3 +13,6 @@ dist/
 *.pdf
 *.pyc
 *.minted
+*.data.minted
+_minted*/
+*.egg-info/

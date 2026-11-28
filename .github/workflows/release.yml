@@ -26,7 +26,7 @@ jobs:
       - name: Discover themes
         id: discover
         run: |
-          THEMES=$(python3 -c 'import json, pathlib; print(json.dumps(sorted(p.stem for p in pathlib.Path("themes").glob("*.tex"))))')
+          THEMES=$(python3 -c 'import json, pathlib; print(json.dumps(sorted(p.stem for p in pathlib.Path("latex/themes").glob("*.tex"))))')
           echo "themes=$THEMES" >> "$GITHUB_OUTPUT"
 
   build:
@@ -50,7 +50,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install pygments latexminted setuptools
-          pip install --no-build-isolation -e .
+          pip install --no-build-isolation -e ./latex
 
       - name: Install TeX Live (minted v3)
         uses: zauguin/install-texlive@v4
