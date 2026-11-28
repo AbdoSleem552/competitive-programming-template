@@ -4,10 +4,11 @@ on:
   push:
     tags:
       - "v*"
+      - "!v*-contest"
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v1.0) to publish a GitHub Release (leave empty for artifact-only build)"
+        description: "Release tag (e.g. v1.0) to publish separate Full & Contest GitHub Releases (leave empty for artifact-only build)"
         required: false
         type: string
 
@@ -38,13 +39,26 @@ jobs:
         run: |
           BUILDS=$(python3 -c '
           import json, pathlib
-          themes = sorted(p.stem for p in pathlib.Path("latex/themes").glob("*.tex"))
+          preferred = [
+              "modern_light",
+              "github_light",
+              "solarized_light",
+              "light_high_contrast",
+              "vscode_dark_modern",
+              "one_dark_pro",
+              "monokai",
+              "dark_high_contrast",
+          ]
+          existing = {p.stem for p in pathlib.Path("latex/themes").glob("*.tex")}
+          ordered = [t for t in preferred if t in existing] + sorted(existing - set(preferred))
+
           matrix = []
-          for t in themes:
-              out = "template.pdf" if t == "modern_light" else f"template_{t}.pdf"
-              matrix.append({"edition": "full", "theme": t, "out": out})
-          matrix.append({"edition": "light", "theme": "modern_light", "out": "template_contest.pdf"})
-          matrix.append({"edition": "light", "theme": "vscode_dark_modern", "out": "template_contest_dark.pdf"})
+          for edition in ("full", "contest"):
+              prefix = "template" if edition == "full" else "template-contest"
+              for idx, t in enumerate(ordered, start=1):
+                  slug = t.replace("_", "-")
+                  out = f"{idx:02d}-{prefix}.pdf" if t == "modern_light" else f"{idx:02d}-{prefix}-{slug}.pdf"
+                  matrix.append({"edition": edition, "theme": t, "out": out})
           print(json.dumps(matrix))
           ')
           echo "builds=$BUILDS" >> "$GITHUB_OUTPUT"
@@ -92,23 +106,48 @@ jobs:
           name: pdf-${{ matrix.edition }}-${{ matrix.theme }}
           path: dist/*.pdf
 
-  release:
+  release-full:
     needs: build
     if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download all built PDFs
+      - name: Download Full Edition PDFs
         uses: actions/download-artifact@v4
         with:
-          pattern: pdf-*
+          pattern: pdf-full-*
           merge-multiple: true
           path: dist
 
-      - name: Create GitHub Release
+      - name: Create Full Edition Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}
+          name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }} — Full Reference Edition"
           target_commitish: ${{ github.sha }}
+          prerelease: false
+          generate_release_notes: true
+          files: dist/*.pdf
+
+  release-contest:
+    needs: [build, release-full]
+    if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Contest Edition PDFs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: pdf-contest-*
+          merge-multiple: true
+          path: dist
+
+      - name: Create Contest Edition Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }}-contest"
+          name: "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || inputs.tag }} — Contest Edition (2-Column Compact)"
+          target_commitish: ${{ github.sha }}
+          prerelease: true
           generate_release_notes: true
           files: dist/*.pdf

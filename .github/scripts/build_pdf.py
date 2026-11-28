@@ -130,7 +130,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build competitive programming template PDF.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--theme", default="", help="Theme name inside latex/themes/ (e.g. modern_light)")
-    parser.add_argument("--edition", default="full", help="Edition name in latex/editions.yaml (e.g. full, light)")
+    parser.add_argument("--edition", default="full", help="Edition name in latex/editions.yaml (e.g. full, contest)")
     parser.add_argument("--out", type=Path, help="Destination PDF path (used with --theme)")
     parser.add_argument("--all-themes", action="store_true", help="Build all themes inside latex/themes/")
     parser.add_argument("--out-dir", type=Path, default=Path("dist"), help="Output directory for --all-themes")
@@ -138,10 +138,25 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.all_themes:
-        themes = sorted(p.stem for p in (args.root / "latex" / "themes").glob("*.tex"))
-        prefix = "template" if args.edition == "full" else f"template_{args.edition}"
-        for theme in themes:
-            filename = f"{prefix}.pdf" if theme == "modern_light" else f"{prefix}_{theme}.pdf"
+        preferred = [
+            "modern_light",
+            "github_light",
+            "solarized_light",
+            "light_high_contrast",
+            "vscode_dark_modern",
+            "one_dark_pro",
+            "monokai",
+            "dark_high_contrast",
+        ]
+        existing = {p.stem for p in (args.root / "latex" / "themes").glob("*.tex")}
+        themes = [t for t in preferred if t in existing] + sorted(existing - set(preferred))
+        prefix = "template" if args.edition == "full" else f"template-{args.edition}"
+        for idx, theme in enumerate(themes, start=1):
+            theme_slug = theme.replace("_", "-")
+            if theme == "modern_light":
+                filename = f"{idx:02d}-{prefix}.pdf"
+            else:
+                filename = f"{idx:02d}-{prefix}-{theme_slug}.pdf"
             out_path = args.out_dir / filename
             build_pdf(args.root, theme, args.edition, out_path, dry_run=args.dry_run)
         return

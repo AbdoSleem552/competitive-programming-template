@@ -4,11 +4,11 @@
 # builds the PDF, and copies the output PDF back to the root folder.
 #
 # USAGE:
-#   .\latex\build_pdf.ps1                                    # full edition, default theme (modern_light -> template.pdf)
-#   .\latex\build_pdf.ps1 -Edition light                     # lightweight contest edition -> template_contest.pdf
-#   .\latex\build_pdf.ps1 -Theme vscode_dark_modern          # full edition, specific theme
-#   .\latex\build_pdf.ps1 -Edition light -Theme modern_light # lightweight contest edition, specific theme
-#   .\latex\build_pdf.ps1 -Theme list                        # show available themes
+#   .\latex\build_pdf.ps1                                      # full edition, default theme (modern_light -> template.pdf)
+#   .\latex\build_pdf.ps1 -Edition contest                     # compact 2-col contest edition -> template-contest.pdf
+#   .\latex\build_pdf.ps1 -Theme vscode_dark_modern            # full edition, specific theme
+#   .\latex\build_pdf.ps1 -Edition contest -Theme modern_light # contest edition, specific theme
+#   .\latex\build_pdf.ps1 -Theme list                          # show available themes
 
 param(
     [string]$RootDir = (Split-Path -Parent $PSScriptRoot),
@@ -173,7 +173,8 @@ Remove-Item Env:TEXMF_OUTPUT_DIRECTORY -ErrorAction SilentlyContinue
 
 Pop-Location
 
-$outName = if ($Edition -eq "light") { "template_contest.pdf" } else { "template.pdf" }
+$outName = & python -c "import yaml; print(yaml.safe_load(open(r'$RootDir\latex\editions.yaml', encoding='utf-8'))['$Edition']['output_name'])"
+if (-not $outName) { $outName = "template.pdf" }
 Write-Host "4. Copying generated PDF back to root ($outName)..." -ForegroundColor Cyan
 if (Test-Path "$TempDir\template.pdf") {
     Copy-Item -Path "$TempDir\template.pdf" -Destination "$RootDir\$outName" -Force
