@@ -1,4 +1,4 @@
-﻿# build_pdf.ps1
+# build_pdf.ps1
 # This script creates a temporary build directory, copies the project there,
 # modifies the .cpp files to fix the empty-line indent guides, builds the PDF,
 # and copies the final PDF back to the root folder.
