@@ -9,5 +9,7 @@
 
 # Ignore the temporary build folder
 .temp_build/
+dist/
+*.pdf
 *.pyc
 *.minted
