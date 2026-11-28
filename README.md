@@ -4,66 +4,144 @@
 
 **A comprehensive C++ & LaTeX ICPC reference notebook — *Tired But Not Retired***
 
-[![Download Latest PDF](https://img.shields.io/badge/Download_Latest_PDF-01--template.pdf_(Full)-2ea44f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/01-template.pdf)
-[![Contest Releases](https://img.shields.io/badge/Contest_Edition-2--Column_Releases-0969da?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases?q=contest)
+<p>
+  <a href="https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/01-template.pdf">
+    <img src="https://img.shields.io/badge/Download_Full_Edition-01--template.pdf-2ea44f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Full Edition PDF">
+  </a>
+  <a href="https://github.com/AbdoSleem552/competitive-programming-template/releases?q=contest">
+    <img src="https://img.shields.io/badge/Download_Contest_Edition-2--Column_PDFs-0969da?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Contest Edition PDFs">
+  </a>
+</p>
 
-[![All Release Editions](https://img.shields.io/badge/All_Editions_%26_Themes-Latest_Release-6e40c9?style=flat-square&logo=github)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest)
-[![Build & Release PDFs](https://github.com/AbdoSleem552/competitive-programming-template/actions/workflows/release.yml/badge.svg)](https://github.com/AbdoSleem552/competitive-programming-template/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+<p>
+  <a href="https://github.com/AbdoSleem552/competitive-programming-template/releases/latest">
+    <img src="https://img.shields.io/badge/Latest_Release-All_8_Themes-6e40c9?style=flat-square&logo=github" alt="Latest Release">
+  </a>
+  <a href="https://github.com/AbdoSleem552/competitive-programming-template/actions/workflows/release.yml">
+    <img src="https://github.com/AbdoSleem552/competitive-programming-template/actions/workflows/release.yml/badge.svg" alt="Build & Release PDFs">
+  </a>
+  <a href="CONTRIBUTING.md">
+    <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square&logo=git&logoColor=white" alt="Contributing Guide">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="License: MIT">
+  </a>
+</p>
 
-**266 C++ implementations & usage examples** across **17 algorithm categories**, driven by a single-source catalog (`latex/catalog.yaml`) that builds both a **Full Reference Edition** and a **Compact 2-Column Contest Edition**.
+<p>
+  <b>264 C++ files</b> &middot; <b>17 topic folders</b> &middot; <b>19 notebook sections</b> &middot; <b>8 Light &amp; Dark themes</b> &middot; <b>2 editions</b>
+</p>
+
+<p>
+  <a href="#quick-downloads">Quick Downloads</a> &bull;
+  <a href="#theme-gallery">Theme Gallery</a> &bull;
+  <a href="#contents">Contents</a> &bull;
+  <a href="#building-locally">Build Locally</a> &bull;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
 </div>
 
 ---
 
-## Editions & Themes (Latest Release)
+## Quick Downloads
 
-Every GitHub Release tag (e.g., `v1.0`) automatically publishes **two separate GitHub Releases** from [latex/catalog.yaml](latex/catalog.yaml) and [latex/editions.yaml](latex/editions.yaml):
+Every release tag (e.g., `v1.0`) is compiled automatically by GitHub Actions into **two separate GitHub Releases** driven by a single catalog ([latex/catalog.yaml](latex/catalog.yaml)) and edition config ([latex/editions.yaml](latex/editions.yaml)). Pick the edition that matches your workflow:
 
-- **Full Reference Edition (`v1.0` — Latest Release):** 1-column layout, cover page, full mathematical derivations, complexity notes, and all usage examples across all **8 themes** (`01-template.pdf` defaults to **Modern Light**).
-- **Contest Edition (`v1.0-contest` — Separate Release):** Compact 2-column layout without cover page, usage examples, or long prose across all **8 themes** (`01-template-contest.pdf` defaults to **Modern Light**).
-
-### Full Edition Assets (`releases/latest`)
-
-| # | Theme | Mode | File | Direct Download |
-| :---: | :--- | :--- | :--- | :--- |
-| `01` | **Modern Light** *(Default)* | Light / Print | `01-template.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/01-template.pdf) |
-| `02` | **GitHub Light** | Light / Print | `02-template-github-light.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/02-template-github-light.pdf) |
-| `03` | **Solarized Light** | Light / Print | `03-template-solarized-light.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/03-template-solarized-light.pdf) |
-| `04` | **High Contrast Light** | Light / Print | `04-template-light-high-contrast.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/04-template-light-high-contrast.pdf) |
-| `05` | **VS Code Dark Modern** | Dark / Screen | `05-template-vscode-dark-modern.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/05-template-vscode-dark-modern.pdf) |
-| `06` | **One Dark Pro** | Dark / Screen | `06-template-one-dark-pro.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/06-template-one-dark-pro.pdf) |
-| `07` | **Monokai** | Dark / Screen | `07-template-monokai.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/07-template-monokai.pdf) |
-| `08` | **High Contrast Dark** | Dark / Screen | `08-template-dark-high-contrast.pdf` | [Download](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/08-template-dark-high-contrast.pdf) |
-
-> **Contest Edition (2-Column Compact):** Available in its own dedicated `<tag>-contest` release on the [Releases page](https://github.com/AbdoSleem552/competitive-programming-template/releases?q=contest) with all 8 themes (`01-template-contest.pdf` through `08-template-contest-dark-high-contrast.pdf`).
+<table>
+  <thead>
+    <tr>
+      <th width="50%">Full Reference Edition</th>
+      <th width="50%">Contest Edition (2-Column Compact)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>Best for:</strong> Study, practice, and deep math reference<br><br>
+        &bull; <b>Layout:</b> 1-column A4, cover page &amp; detailed TOC<br>
+        &bull; <b>Content:</b> All <b>231</b> catalog items, <b>61</b> LaTeX notes, derivations &amp; usage examples<br>
+        &bull; <b>Channel:</b> Latest Release (<code>releases/latest</code>)
+      </td>
+      <td>
+        <strong>Best for:</strong> Live ICPC / team contests &amp; compact printing<br><br>
+        &bull; <b>Layout:</b> 2-column A4, tight margins (<code>0.4in</code>), compact <code>\scriptsize</code> code<br>
+        &bull; <b>Content:</b> <b>137</b> core contest algorithms &amp; math formulas (no cover or examples)<br>
+        &bull; <b>Channel:</b> Dedicated Contest Release (<code>&lt;tag&gt;-contest</code>)
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/01-template.pdf">
+          <img src="https://img.shields.io/badge/Get_Default_Full_PDF-Modern_Light-2ea44f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Download Full Edition">
+        </a>
+        <br>
+        <sub>Direct download: <code>01-template.pdf</code> &bull; <a href="#theme-gallery">Pick another theme &darr;</a></sub>
+      </td>
+      <td align="center">
+        <a href="https://github.com/AbdoSleem552/competitive-programming-template/releases?q=contest">
+          <img src="https://img.shields.io/badge/Get_Contest_PDFs-2--Column_Releases-0969da?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Open Contest Releases">
+        </a>
+        <br>
+        <sub>Includes <code>01-template-contest.pdf</code> + 7 themes &bull; <a href="#contest-edition-assets">See all files &darr;</a></sub>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
-## Standard Workflow to Update the Template
+## Theme Gallery
 
-All sections, ordering, and edition memberships are managed in [latex/catalog.yaml](latex/catalog.yaml) (and validated automatically in CI):
+All **8 syntax-highlighted themes** are powered by custom Pygments styles ([latex/pygments_styles/](latex/pygments_styles)) and `minted` v3, complete with indent guides and bracket-pair colorization.
 
-1. **Add your C++ file** inside the topic folder (e.g., `data_structures/my_algo.cpp` and optional `my_algo_usage_example.cpp`).
-2. **Add LaTeX notes (optional)** in `latex/descriptions/<name>.tex` if the algorithm needs formulas, tables, or complexity notes.
-3. **Register it in [latex/catalog.yaml](latex/catalog.yaml)** with `editions: [contest, full]` or `[full]`:
-   ```yaml
-   - title: My Algorithm
-     file: data_structures/my_algo.cpp
-     description: latex/descriptions/my_algo.tex        # optional
-     example:
-       file: data_structures/my_algo_usage_example.cpp  # optional
-     editions: [contest, full]
-   ```
-4. **Validate before pushing** (ensures all files exist and no `.cpp` file is left uncatalogued):
-   ```powershell
-   python latex/scripts/generate_tex.py --check
-   ```
+### Full Edition — Direct 1-Click Downloads (`releases/latest`)
+
+#### Light Themes (Print-Friendly)
+
+| # | Theme | Description | Asset Name | Direct Download |
+| :---: | :--- | :--- | :--- | :---: |
+| `01` | **Modern Light** *(Default)* | VS Code accent colors on crisp white | `01-template.pdf` | [![Download Modern Light](https://img.shields.io/badge/Download-Default_PDF-2ea44f?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/01-template.pdf) |
+| `02` | **GitHub Light** | Classic GitHub light syntax palette | `02-template-github-light.pdf` | [![Download GitHub Light](https://img.shields.io/badge/Download-Light_PDF-0969da?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/02-template-github-light.pdf) |
+| `03` | **Solarized Light** | Warm low-glare Solarized Light palette | `03-template-solarized-light.pdf` | [![Download Solarized Light](https://img.shields.io/badge/Download-Light_PDF-0969da?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/03-template-solarized-light.pdf) |
+| `04` | **High Contrast Light** | Maximum contrast for clean laser printing | `04-template-light-high-contrast.pdf` | [![Download High Contrast Light](https://img.shields.io/badge/Download-Light_PDF-0969da?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/04-template-light-high-contrast.pdf) |
+
+#### Dark Themes (Screen Reading)
+
+| # | Theme | Description | Asset Name | Direct Download |
+| :---: | :--- | :--- | :--- | :---: |
+| `05` | **VS Code Dark Modern** | Exact VS Code Dark Modern palette | `05-template-vscode-dark-modern.pdf` | [![Download VS Code Dark Modern](https://img.shields.io/badge/Download-Dark_PDF-6e40c9?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/05-template-vscode-dark-modern.pdf) |
+| `06` | **One Dark Pro** | Classic VS Code One Dark Pro palette | `06-template-one-dark-pro.pdf` | [![Download One Dark Pro](https://img.shields.io/badge/Download-Dark_PDF-6e40c9?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/06-template-one-dark-pro.pdf) |
+| `07` | **Monokai** | Vibrant Monokai dark color scheme | `07-template-monokai.pdf` | [![Download Monokai](https://img.shields.io/badge/Download-Dark_PDF-6e40c9?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/07-template-monokai.pdf) |
+| `08` | **High Contrast Dark** | Maximum contrast dark theme | `08-template-dark-high-contrast.pdf` | [![Download High Contrast Dark](https://img.shields.io/badge/Download-Dark_PDF-6e40c9?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases/latest/download/08-template-dark-high-contrast.pdf) |
+
+<a id="contest-edition-assets"></a>
+<details>
+<summary><b>Contest Edition Assets (2-Column Compact — All 8 Themes)</b></summary>
+<br>
+
+Contest builds are published under dedicated `<tag>-contest` releases (marked as separate non-`latest` releases so `/releases/latest` always resolves to the Full Edition). Open the latest Contest release below and download your preferred theme:
+
+[![Browse Contest Releases](https://img.shields.io/badge/Open_Contest_Releases-Choose_Any_Theme-0969da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AbdoSleem552/competitive-programming-template/releases?q=contest)
+
+| # | Theme | Mode | Contest Release Asset |
+| :---: | :--- | :--- | :--- |
+| `01` | **Modern Light** *(Default)* | Light / Print | `01-template-contest.pdf` |
+| `02` | **GitHub Light** | Light / Print | `02-template-contest-github-light.pdf` |
+| `03` | **Solarized Light** | Light / Print | `03-template-contest-solarized-light.pdf` |
+| `04` | **High Contrast Light** | Light / Print | `04-template-contest-light-high-contrast.pdf` |
+| `05` | **VS Code Dark Modern** | Dark / Screen | `05-template-contest-vscode-dark-modern.pdf` |
+| `06` | **One Dark Pro** | Dark / Screen | `06-template-contest-one-dark-pro.pdf` |
+| `07` | **Monokai** | Dark / Screen | `07-template-contest-monokai.pdf` |
+| `08` | **High Contrast Dark** | Dark / Screen | `08-template-contest-dark-high-contrast.pdf` |
+
+</details>
 
 ---
 
-## Contents (17 Topic Folders · 266 Files)
+## Contents
+
+**17 Topic Folders · 264 C++ Files**
 
 | Topic | Files | Highlights |
 | :--- | :---: | :--- |
@@ -82,10 +160,26 @@ All sections, ordering, and edition memberships are managed in [latex/catalog.ya
 | [big_numbers/](big_numbers) | 8 | Arbitrary-Precision Add, Subtract, Compare, Multiply, Divide, Modulo, Big Numeric Base |
 | [convolution/](convolution) | 7 | FFT, NTT with Mod, FWHT (AND/OR/XOR), LCM/GCD Convolution, Subset Sum Convolution, Min-Plus Convolution, Online Convolution |
 | [combinatorics/](combinatorics) | 6 | `nCr`/`nPr` (with Precompute & Overflow Handling), Lucas's Theorem, Stars and Bars, Catalan Numbers |
-| [miscellaneous/](miscellaneous) | 6 | Fast I/O, Knight Move Distance, Josephus Problem, Random in Range, Halazona |
+| [miscellaneous/](miscellaneous) | 5 | Fast I/O, Knight Move Distance, Josephus Problem, Random in Range, Halazona |
 | [game_theory/](game_theory) | 1 | Grundy Numbers with Fixed Moves |
 
 Plus dedicated LaTeX reference sections: **Divisibility Rules**, **Summation Formulas**, and **Binomial Coefficients & Lucas's Theorem**.
+
+---
+
+## Contributing
+
+Want to add a new algorithm, optimize an existing implementation, or add LaTeX complexity notes?
+
+1. Add or update the `.cpp` file inside its topic folder (4-space indentation).
+2. *(Optional)* Add modular LaTeX notes in `latex/descriptions/<name>.tex`.
+3. Register or update the entry in [latex/catalog.yaml](latex/catalog.yaml) with `editions: [contest, full]` or `[full]`.
+4. Validate before opening a PR:
+   ```bash
+   python latex/scripts/generate_tex.py --check
+   ```
+
+Read the full step-by-step guide in **[CONTRIBUTING.md](CONTRIBUTING.md)** for the complete `catalog.yaml` schema, LaTeX macros (`\fn{}`, `\cpx{}`), edition tagging rules, and local build testing instructions.
 
 ---
 
@@ -93,7 +187,7 @@ Plus dedicated LaTeX reference sections: **Divisibility Rules**, **Summation For
 
 ```text
 .
-├── .github/                  # GitHub Actions CI & cross-platform PDF builder
+├── .github/                  # GitHub Actions release workflow & cross-platform PDF builder
 ├── latex/                    # Single-source catalog, editions, descriptions, themes & scripts
 │   ├── assets/               # Cover artwork
 │   ├── descriptions/         # Modular LaTeX descriptions & math reference sections
@@ -106,6 +200,7 @@ Plus dedicated LaTeX reference sections: **Divisibility Rules**, **Summation For
 │   ├── editions.yaml         # Edition definitions (full, contest)
 │   ├── setup.py              # Editable Python package for custom Pygments styles/lexer
 │   └── template_base.tex     # LaTeX preamble & layout shell
+├── CONTRIBUTING.md           # Step-by-step contributor guide
 ├── LICENSE                   # MIT License
 └── <topic>/                  # 17 competitive programming topic directories (*.cpp)
 ```
@@ -116,21 +211,25 @@ Plus dedicated LaTeX reference sections: **Divisibility Rules**, **Summation For
 
 ### Prerequisites
 - A TeX distribution with **`minted` v3** (e.g., MiKTeX on Windows or up-to-date TeX Live)
-- Python 3.10+ with `pygments`, `latexminted`, and `pyyaml`:
+- Python 3.10+ with `pygments`, `latexminted`, `setuptools`, and `pyyaml`:
   ```powershell
   pip install pygments latexminted setuptools pyyaml
   pip install --no-build-isolation -e ./latex
   ```
 
-### Windows (PowerShell)
+<details>
+<summary><b>Windows (PowerShell) &amp; Cross-Platform (Python) Build Commands</b></summary>
+<br>
+
+**Windows (PowerShell):**
 ```powershell
-# Build full edition with default theme (modern_light -> template.pdf)
+# Full edition with default theme (modern_light -> template.pdf)
 .\latex\build_pdf.ps1
 
-# Build compact 2-column contest edition (-> template-contest.pdf)
+# Compact 2-column contest edition (-> template-contest.pdf)
 .\latex\build_pdf.ps1 -Edition contest
 
-# Build with a specific theme
+# Specific theme
 .\latex\build_pdf.ps1 -Theme vscode_dark_modern
 .\latex\build_pdf.ps1 -Edition contest -Theme vscode_dark_modern
 
@@ -138,18 +237,21 @@ Plus dedicated LaTeX reference sections: **Divisibility Rules**, **Summation For
 .\latex\build_pdf.ps1 -Theme list
 ```
 
-### Cross-Platform (Python)
+**Cross-Platform (Python):**
 ```bash
 # Validate catalog
 python latex/scripts/generate_tex.py --check
 
-# Build full or contest edition
+# Build a single PDF
 python .github/scripts/build_pdf.py --edition full --theme modern_light --out dist/template.pdf
 python .github/scripts/build_pdf.py --edition contest --theme modern_light --out dist/template-contest.pdf
 
 # Build all 8 themes for an edition
 python .github/scripts/build_pdf.py --edition full --all-themes --out-dir dist
+python .github/scripts/build_pdf.py --edition contest --all-themes --out-dir dist
 ```
+
+</details>
 
 ---
 
